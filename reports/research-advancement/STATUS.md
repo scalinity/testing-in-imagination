@@ -123,7 +123,7 @@ writing to e1c/out-backup so the two never share a file. Whichever finishes seco
 no GPU-hours.
 UFRC request 85688 ("Time extension for job 51313205", submitted 9:22 AM EST November 16, status New)
 asks an administrator to raise E1-C's limit to the QOS maximum of 4 days.
-Granted: by 9:45 AM EST E1-C's limit reads 4-00:00:00, so it now ends 10:19 AM EST November 18. The backup
+Granted by UFRC at 9:37 AM EST; at 9:45 AM EST E1-C's limit reads 4-00:00:00, so it now ends 10:19 AM EST November 18. The backup
 stays queued in case E1-C needs longer than 4 days.
 
 Every attempt so far: RESEARCH_LEDGER.md section 5.
