@@ -1080,3 +1080,6 @@ other is cancelled.
 
 November 16, 2026, 9:22 AM EST: UFRC request 85688, "Time extension for job 51313205", asks to raise
 E1-C's limit from 3 days to the cai6734-b maximum of 4 days (status New at submission).
+
+November 16, 2026, 9:45 AM EST: request 85688 granted. E1-C's limit reads 4-00:00:00 (ends 10:19 AM EST
+November 18); backup 51586271 stays queued (QOSGrpMemLimit).

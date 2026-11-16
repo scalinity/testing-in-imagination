@@ -1,6 +1,6 @@
 # STATUS, study TII-CEE-1
 
-Updated November 16, 2026, about 9:15 AM EST. Times are US Eastern.
+Updated November 16, 2026, about 9:50 AM EST. Times are US Eastern.
 
 ## 1. Where the study is
 
@@ -123,6 +123,8 @@ writing to e1c/out-backup so the two never share a file. Whichever finishes seco
 no GPU-hours.
 UFRC request 85688 ("Time extension for job 51313205", submitted 9:22 AM EST November 16, status New)
 asks an administrator to raise E1-C's limit to the QOS maximum of 4 days.
+Granted: by 9:45 AM EST E1-C's limit reads 4-00:00:00, so it now ends 10:19 AM EST November 18. The backup
+stays queued in case E1-C needs longer than 4 days.
 
 Every attempt so far: RESEARCH_LEDGER.md section 5.
 Every stage of the training graph has completed: at its 5:30 AM EST cycle on November 15 the
