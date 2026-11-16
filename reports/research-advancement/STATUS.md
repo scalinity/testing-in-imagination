@@ -112,7 +112,7 @@ Updated November 16, 2026, about 9:50 AM EST. Times are US Eastern.
 | Stage | Job ID | Account | State | Since |
 |---|---|---|---|---|
 | E1-C interval (outside the graph) | 51313205 | cai6734-b | RUNNING | Nov 14, 10:18 AM EST |
-| E1-C interval, backup (outside the graph) | 51586271 | cai6734 | PENDING (class memory) | Nov 16, 9:12 AM EST |
+| E1-C interval, backup (outside the graph) | 51586271 | cai6734 | RUNNING | Nov 16, 12:41 PM EST |
 
 E1-C's limit is 3 days, ending 10:19 AM EST November 17, on burst QOS cai6734-b (4-day maximum). Its
 c-intervals stage keeps both bootstraps in memory and writes c_intervals.json only at the end, so a
@@ -124,7 +124,8 @@ no GPU-hours.
 UFRC request 85688 ("Time extension for job 51313205", submitted 9:22 AM EST November 16, status New)
 asks an administrator to raise E1-C's limit to the QOS maximum of 4 days.
 Granted by UFRC at 9:37 AM EST; at 9:45 AM EST E1-C's limit reads 4-00:00:00, so it now ends 10:19 AM EST November 18. The backup
-stays queued in case E1-C needs longer than 4 days.
+waited on class memory until 12:41 PM EST November 16, then started on c0704a-s4; it covers the case
+that E1-C needs longer than 4 days, and its own 7-day limit ends 12:41 PM EST November 23.
 
 Every attempt so far: RESEARCH_LEDGER.md section 5.
 Every stage of the training graph has completed: at its 5:30 AM EST cycle on November 15 the

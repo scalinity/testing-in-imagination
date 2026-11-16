@@ -223,7 +223,7 @@ sacct.
 | e9-probe-s271 | 1 | 51413779 | cai5724 | Nov 15, 2:02 AM | COMPLETED | 0 | 203 s | 0.056 |
 | p-probe | 1 | 51244543 | cai5724 | 9:06 PM | COMPLETED | 0 | 292 s | 0.081 |
 | E1-C interval (outside the watcher, CPU) | 1 | 51313205 | cai6734-b | Nov 14, 10:18 AM | RUNNING |  |  |  |
-| E1-C interval backup (outside the watcher, CPU; out-backup) | 1 | 51586271 | cai6734 | Nov 16, 9:12 AM | PENDING |  |  |  |
+| E1-C interval backup (outside the watcher, CPU; out-backup) | 1 | 51586271 | cai6734 | Nov 16, 9:12 AM | RUNNING (started 12:41 PM) |  |  |  |
 
 ## 6. Recorded design decisions
 
@@ -1084,3 +1084,6 @@ E1-C's limit from 3 days to the cai6734-b maximum of 4 days (status New at submi
 November 16, 2026, 9:37 AM EST: request 85688 granted (UFRC staff comment: "The time limit for the job has
 been extended to 4 days."); confirmed in Slurm at 9:45 AM EST. E1-C's limit reads 4-00:00:00 (ends 10:19 AM EST
 November 18); backup 51586271 stays queued (QOSGrpMemLimit).
+
+November 16, 2026, 12:41 PM EST: backup 51586271 left the queue and started on c0704a-s4 (7-day limit,
+ends 12:41 PM EST November 23). At 1:25 PM EST E1-C had 1-20:53:12 left; out and out-backup were both empty.
