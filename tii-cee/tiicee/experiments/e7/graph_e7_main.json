@@ -1,0 +1,585 @@
+{
+  "study": "TII-CEE-1",
+  "milestone": "M3",
+  "notes": [
+    "E7 (EXPERIMENT_CARDS/E7.md with amendments A1, A2 and A3). Written by the E7 implementation; not installed. The loader ignores the keys 'notes' and 'note'.",
+    "GPU stages take one gpu:rtx_pro_6000 (tiicee/pipeline/authorization.py, GPU_GRES) and are charged to the allowance key E7 (estimate 150, allowance 300).",
+    "Bench: six stages of half an hour, 3 GPU-hours in all, the card's limit. Slurm warns a job ten minutes before its limit, so a bench has twenty minutes: 3 minutes of scoring per dataset (--minutes 3) leave about ten to load the model. A bench loads its model from the cache; if it is the first job to load a model, the download counts against its half hour.",
+    "OPENBLAS_NUM_THREADS and OMP_NUM_THREADS equal the stage's CPUs: numpy's OpenBLAS otherwise starts one thread per core of the node inside a four-CPU job.",
+    "GPU stages run with CUBLAS_WORKSPACE_CONFIG=:4096:8, the setting of every evaluation stage of the study (tiicee/pipeline/graph.py).",
+    "graph_e7_bench.json's stages unchanged, then one main stage per reader and the analysis.",
+    "The main stages' estimates are the card's assumed 150 GPU-hours less the benches' 3, split by model size (8, 9, 18, 20, 32, 60). They are placeholders: each bench's approved report (E7/bench_<reader>.json, projected_gpu_hours) replaces its reader's estimate before this file is installed.",
+    "A main stage runs in parts of at most 24 hours and continues with the next patient.",
+    "The analysis waits for all six readers. If a model is blocked, drop its stages and its records_ role here; the verdict then says how many of the 36 cells it rests on."
+  ],
+  "stage_modules": [
+    "tiicee.experiments.e7.stages"
+  ],
+  "stages": [
+    {
+      "id": "e7-download",
+      "note": "The official files of tiicee/experiments/e7/data.py (SOURCES): UCI 336 and 571, figshare 20043374 version 15. Needs the network from a compute node. Writes each file's SHA-256 to downloads.json; a DDXPlus file whose size or MD5 differs from the figshare record is refused.",
+      "experiment": "E7",
+      "kind": "normal",
+      "command": [
+        "e7_download"
+      ],
+      "resources": {
+        "gpus": 0,
+        "cpus": 1,
+        "mem_gb": 4,
+        "time_hours": 1
+      },
+      "depends_on": [],
+      "allowance_key": "E7",
+      "estimate_gpu_hours": 0,
+      "manifest": {
+        "intervention": "new intervention",
+        "pairing_unit": "patient"
+      }
+    },
+    {
+      "id": "e7-prepare",
+      "note": "Splits (seed 0), encodings, the scored patients with their orders and folds, and the empirical model of each dataset. DDXPlus is fitted on 20,000 patients of the official training split.",
+      "experiment": "E7",
+      "kind": "normal",
+      "command": [
+        "e7_prepare"
+      ],
+      "resources": {
+        "gpus": 0,
+        "cpus": 4,
+        "mem_gb": 32,
+        "time_hours": 4
+      },
+      "depends_on": [
+        "e7-download"
+      ],
+      "allowance_key": "E7",
+      "estimate_gpu_hours": 0,
+      "env": {
+        "OPENBLAS_NUM_THREADS": "4",
+        "OMP_NUM_THREADS": "4"
+      },
+      "manifest": {
+        "intervention": "new intervention",
+        "pairing_unit": "patient",
+        "bind": {
+          "downloads": "$TII/private/stages/e7-download/out"
+        },
+        "seeds": {
+          "seed": 0
+        }
+      }
+    },
+    {
+      "id": "e7-bench-m1",
+      "note": "About 3 minutes of the main stage's own code per dataset (--minutes 3), DDXPlus first. Reports the measurement and the rollouts separately (seconds, states, projected GPU-hours of the card's configuration, the rollouts' share) and how much of a state's prompts is shared.",
+      "experiment": "E7",
+      "kind": "normal",
+      "command": [
+        "e7_bench",
+        "--reader",
+        "m1",
+        "--minutes",
+        "3"
+      ],
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem_gb": 40,
+        "time_hours": 0.5
+      },
+      "depends_on": [
+        "e7-prepare"
+      ],
+      "allowance_key": "E7",
+      "estimate_gpu_hours": 0.5,
+      "env": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "OPENBLAS_NUM_THREADS": "4",
+        "OMP_NUM_THREADS": "4"
+      },
+      "manifest": {
+        "intervention": "new intervention",
+        "pairing_unit": "patient",
+        "bind": {
+          "prepared": "$TII/private/stages/e7-prepare/out"
+        },
+        "seeds": {
+          "seed": 0
+        }
+      }
+    },
+    {
+      "id": "e7-bench-m2",
+      "note": "About 3 minutes of the main stage's own code per dataset (--minutes 3), DDXPlus first. Reports the measurement and the rollouts separately (seconds, states, projected GPU-hours of the card's configuration, the rollouts' share) and how much of a state's prompts is shared.",
+      "experiment": "E7",
+      "kind": "normal",
+      "command": [
+        "e7_bench",
+        "--reader",
+        "m2",
+        "--minutes",
+        "3"
+      ],
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem_gb": 40,
+        "time_hours": 0.5
+      },
+      "depends_on": [
+        "e7-prepare"
+      ],
+      "allowance_key": "E7",
+      "estimate_gpu_hours": 0.5,
+      "env": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "OPENBLAS_NUM_THREADS": "4",
+        "OMP_NUM_THREADS": "4"
+      },
+      "manifest": {
+        "intervention": "new intervention",
+        "pairing_unit": "patient",
+        "bind": {
+          "prepared": "$TII/private/stages/e7-prepare/out"
+        },
+        "seeds": {
+          "seed": 0
+        }
+      }
+    },
+    {
+      "id": "e7-bench-m4",
+      "note": "About 3 minutes of the main stage's own code per dataset (--minutes 3), DDXPlus first. Reports the measurement and the rollouts separately (seconds, states, projected GPU-hours of the card's configuration, the rollouts' share) and how much of a state's prompts is shared.",
+      "experiment": "E7",
+      "kind": "normal",
+      "command": [
+        "e7_bench",
+        "--reader",
+        "m4",
+        "--minutes",
+        "3"
+      ],
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem_gb": 40,
+        "time_hours": 0.5
+      },
+      "depends_on": [
+        "e7-prepare"
+      ],
+      "allowance_key": "E7",
+      "estimate_gpu_hours": 0.5,
+      "env": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "OPENBLAS_NUM_THREADS": "4",
+        "OMP_NUM_THREADS": "4"
+      },
+      "manifest": {
+        "intervention": "new intervention",
+        "pairing_unit": "patient",
+        "bind": {
+          "prepared": "$TII/private/stages/e7-prepare/out"
+        },
+        "seeds": {
+          "seed": 0
+        }
+      }
+    },
+    {
+      "id": "e7-bench-m6",
+      "note": "About 3 minutes of the main stage's own code per dataset (--minutes 3), DDXPlus first. Reports the measurement and the rollouts separately (seconds, states, projected GPU-hours of the card's configuration, the rollouts' share) and how much of a state's prompts is shared.",
+      "experiment": "E7",
+      "kind": "normal",
+      "command": [
+        "e7_bench",
+        "--reader",
+        "m6",
+        "--minutes",
+        "3"
+      ],
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem_gb": 40,
+        "time_hours": 0.5
+      },
+      "depends_on": [
+        "e7-prepare"
+      ],
+      "allowance_key": "E7",
+      "estimate_gpu_hours": 0.5,
+      "env": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "OPENBLAS_NUM_THREADS": "4",
+        "OMP_NUM_THREADS": "4"
+      },
+      "manifest": {
+        "intervention": "new intervention",
+        "pairing_unit": "patient",
+        "bind": {
+          "prepared": "$TII/private/stages/e7-prepare/out"
+        },
+        "seeds": {
+          "seed": 0
+        }
+      }
+    },
+    {
+      "id": "e7-bench-m8",
+      "note": "About 3 minutes of the main stage's own code per dataset (--minutes 3), DDXPlus first. Reports the measurement and the rollouts separately (seconds, states, projected GPU-hours of the card's configuration, the rollouts' share) and how much of a state's prompts is shared.",
+      "experiment": "E7",
+      "kind": "normal",
+      "command": [
+        "e7_bench",
+        "--reader",
+        "m8",
+        "--minutes",
+        "3"
+      ],
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem_gb": 40,
+        "time_hours": 0.5
+      },
+      "depends_on": [
+        "e7-prepare"
+      ],
+      "allowance_key": "E7",
+      "estimate_gpu_hours": 0.5,
+      "env": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "OPENBLAS_NUM_THREADS": "4",
+        "OMP_NUM_THREADS": "4"
+      },
+      "manifest": {
+        "intervention": "new intervention",
+        "pairing_unit": "patient",
+        "bind": {
+          "prepared": "$TII/private/stages/e7-prepare/out"
+        },
+        "seeds": {
+          "seed": 0
+        }
+      }
+    },
+    {
+      "id": "e7-bench-m9",
+      "note": "About 3 minutes of the main stage's own code per dataset (--minutes 3), DDXPlus first. Reports the measurement and the rollouts separately (seconds, states, projected GPU-hours of the card's configuration, the rollouts' share) and how much of a state's prompts is shared.",
+      "experiment": "E7",
+      "kind": "normal",
+      "command": [
+        "e7_bench",
+        "--reader",
+        "m9",
+        "--minutes",
+        "3"
+      ],
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem_gb": 40,
+        "time_hours": 0.5
+      },
+      "depends_on": [
+        "e7-prepare"
+      ],
+      "allowance_key": "E7",
+      "estimate_gpu_hours": 0.5,
+      "env": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "OPENBLAS_NUM_THREADS": "4",
+        "OMP_NUM_THREADS": "4"
+      },
+      "manifest": {
+        "intervention": "new intervention",
+        "pairing_unit": "patient",
+        "bind": {
+          "prepared": "$TII/private/stages/e7-prepare/out"
+        },
+        "seeds": {
+          "seed": 0
+        }
+      }
+    },
+    {
+      "id": "e7-main-m1",
+      "note": "Every scored patient of the three datasets under this reader, both pairings; one completed item per patient.",
+      "experiment": "E7",
+      "kind": "normal",
+      "command": [
+        "e7_main",
+        "--reader",
+        "m1"
+      ],
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem_gb": 40,
+        "time_hours": 24
+      },
+      "depends_on": [
+        "e7-prepare",
+        "e7-bench-m1"
+      ],
+      "allowance_key": "E7",
+      "estimate_gpu_hours": 8,
+      "env": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "OPENBLAS_NUM_THREADS": "4",
+        "OMP_NUM_THREADS": "4"
+      },
+      "manifest": {
+        "intervention": "new intervention",
+        "pairing_unit": "patient",
+        "bind": {
+          "prepared": "$TII/private/stages/e7-prepare/out"
+        },
+        "seeds": {
+          "seed": 0
+        }
+      }
+    },
+    {
+      "id": "e7-main-m2",
+      "note": "Every scored patient of the three datasets under this reader, both pairings; one completed item per patient.",
+      "experiment": "E7",
+      "kind": "normal",
+      "command": [
+        "e7_main",
+        "--reader",
+        "m2"
+      ],
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem_gb": 40,
+        "time_hours": 24
+      },
+      "depends_on": [
+        "e7-prepare",
+        "e7-bench-m2"
+      ],
+      "allowance_key": "E7",
+      "estimate_gpu_hours": 9,
+      "env": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "OPENBLAS_NUM_THREADS": "4",
+        "OMP_NUM_THREADS": "4"
+      },
+      "manifest": {
+        "intervention": "new intervention",
+        "pairing_unit": "patient",
+        "bind": {
+          "prepared": "$TII/private/stages/e7-prepare/out"
+        },
+        "seeds": {
+          "seed": 0
+        }
+      }
+    },
+    {
+      "id": "e7-main-m4",
+      "note": "Every scored patient of the three datasets under this reader, both pairings; one completed item per patient.",
+      "experiment": "E7",
+      "kind": "normal",
+      "command": [
+        "e7_main",
+        "--reader",
+        "m4"
+      ],
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem_gb": 40,
+        "time_hours": 24
+      },
+      "depends_on": [
+        "e7-prepare",
+        "e7-bench-m4"
+      ],
+      "allowance_key": "E7",
+      "estimate_gpu_hours": 18,
+      "env": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "OPENBLAS_NUM_THREADS": "4",
+        "OMP_NUM_THREADS": "4"
+      },
+      "manifest": {
+        "intervention": "new intervention",
+        "pairing_unit": "patient",
+        "bind": {
+          "prepared": "$TII/private/stages/e7-prepare/out"
+        },
+        "seeds": {
+          "seed": 0
+        }
+      }
+    },
+    {
+      "id": "e7-main-m6",
+      "note": "Every scored patient of the three datasets under this reader, both pairings; one completed item per patient.",
+      "experiment": "E7",
+      "kind": "normal",
+      "command": [
+        "e7_main",
+        "--reader",
+        "m6"
+      ],
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem_gb": 40,
+        "time_hours": 24
+      },
+      "depends_on": [
+        "e7-prepare",
+        "e7-bench-m6"
+      ],
+      "allowance_key": "E7",
+      "estimate_gpu_hours": 20,
+      "env": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "OPENBLAS_NUM_THREADS": "4",
+        "OMP_NUM_THREADS": "4"
+      },
+      "manifest": {
+        "intervention": "new intervention",
+        "pairing_unit": "patient",
+        "bind": {
+          "prepared": "$TII/private/stages/e7-prepare/out"
+        },
+        "seeds": {
+          "seed": 0
+        }
+      }
+    },
+    {
+      "id": "e7-main-m8",
+      "note": "Every scored patient of the three datasets under this reader, both pairings; one completed item per patient.",
+      "experiment": "E7",
+      "kind": "normal",
+      "command": [
+        "e7_main",
+        "--reader",
+        "m8"
+      ],
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem_gb": 40,
+        "time_hours": 24
+      },
+      "depends_on": [
+        "e7-prepare",
+        "e7-bench-m8"
+      ],
+      "allowance_key": "E7",
+      "estimate_gpu_hours": 32,
+      "env": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "OPENBLAS_NUM_THREADS": "4",
+        "OMP_NUM_THREADS": "4"
+      },
+      "manifest": {
+        "intervention": "new intervention",
+        "pairing_unit": "patient",
+        "bind": {
+          "prepared": "$TII/private/stages/e7-prepare/out"
+        },
+        "seeds": {
+          "seed": 0
+        }
+      }
+    },
+    {
+      "id": "e7-main-m9",
+      "note": "Every scored patient of the three datasets under this reader, both pairings; one completed item per patient.",
+      "experiment": "E7",
+      "kind": "normal",
+      "command": [
+        "e7_main",
+        "--reader",
+        "m9"
+      ],
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem_gb": 40,
+        "time_hours": 24
+      },
+      "depends_on": [
+        "e7-prepare",
+        "e7-bench-m9"
+      ],
+      "allowance_key": "E7",
+      "estimate_gpu_hours": 60,
+      "env": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "OPENBLAS_NUM_THREADS": "4",
+        "OMP_NUM_THREADS": "4"
+      },
+      "manifest": {
+        "intervention": "new intervention",
+        "pairing_unit": "patient",
+        "bind": {
+          "prepared": "$TII/private/stages/e7-prepare/out"
+        },
+        "seeds": {
+          "seed": 0
+        }
+      }
+    },
+    {
+      "id": "e7-analysis",
+      "note": "Cells, baselines, intervals and the decision rule; approves cells.json, verdict.json and manifest.json.",
+      "experiment": "E7",
+      "kind": "normal",
+      "command": [
+        "e7_analysis"
+      ],
+      "resources": {
+        "gpus": 0,
+        "cpus": 4,
+        "mem_gb": 32,
+        "time_hours": 12
+      },
+      "depends_on": [
+        "e7-main-m1",
+        "e7-main-m2",
+        "e7-main-m4",
+        "e7-main-m6",
+        "e7-main-m8",
+        "e7-main-m9"
+      ],
+      "allowance_key": "E7",
+      "estimate_gpu_hours": 0,
+      "env": {
+        "OPENBLAS_NUM_THREADS": "4",
+        "OMP_NUM_THREADS": "4"
+      },
+      "manifest": {
+        "intervention": "new intervention",
+        "pairing_unit": "patient",
+        "bind": {
+          "prepared": "$TII/private/stages/e7-prepare/out",
+          "records_m1": "$TII/private/stages/e7-main-m1/out",
+          "records_m2": "$TII/private/stages/e7-main-m2/out",
+          "records_m4": "$TII/private/stages/e7-main-m4/out",
+          "records_m6": "$TII/private/stages/e7-main-m6/out",
+          "records_m8": "$TII/private/stages/e7-main-m8/out",
+          "records_m9": "$TII/private/stages/e7-main-m9/out"
+        },
+        "seeds": {
+          "seed": 0,
+          "analysis": 20261113
+        }
+      }
+    }
+  ],
+  "gates": []
+}

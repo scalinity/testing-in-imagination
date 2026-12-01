@@ -1,0 +1,102 @@
+{
+ "study": "TII-CEE-1",
+ "milestone": "M3",
+ "notes": [
+  "Written by tiicee/experiments/e2/graph.py; see its docstring. The loader ignores the keys 'notes' and 'note'."
+ ],
+ "stage_modules": [
+  "tiicee.experiments.e2.stages"
+ ],
+ "stages": [
+  {
+   "id": "e2-paths",
+   "experiment": "E2",
+   "kind": "normal",
+   "command": [
+    "e2_paths"
+   ],
+   "resources": {
+    "gpus": 0,
+    "cpus": 1,
+    "mem_gb": 8,
+    "time_hours": 0.5
+   },
+   "depends_on": [],
+   "allowance_key": "E2",
+   "estimate_gpu_hours": 0,
+   "env": {},
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {},
+    "seeds": {
+     "environment": 0,
+     "analysis": 20261113
+    },
+    "pairing_unit": "patient"
+   }
+  },
+  {
+   "id": "e2-fetch",
+   "experiment": "E2",
+   "kind": "normal",
+   "command": [
+    "e2_fetch"
+   ],
+   "resources": {
+    "gpus": 0,
+    "cpus": 2,
+    "mem_gb": 8,
+    "time_hours": 8
+   },
+   "depends_on": [],
+   "allowance_key": "E2",
+   "estimate_gpu_hours": 0,
+   "env": {},
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {},
+    "seeds": {
+     "environment": 0,
+     "analysis": 20261113
+    },
+    "pairing_unit": "patient"
+   }
+  },
+  {
+   "id": "e2-bench",
+   "experiment": "E2",
+   "kind": "normal",
+   "command": [
+    "e2_bench"
+   ],
+   "resources": {
+    "gpus": 1,
+    "cpus": 4,
+    "mem_gb": 48,
+    "time_hours": 3.0
+   },
+   "depends_on": [
+    "e2-paths",
+    "e2-fetch"
+   ],
+   "allowance_key": "E2",
+   "estimate_gpu_hours": 3.0,
+   "env": {
+    "HF_HUB_OFFLINE": "1"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "paths": "$TII/private/stages/e2-paths/out/paths.json",
+     "fetch": "$TII/private/stages/e2-fetch/out/fetch.json"
+    },
+    "seeds": {
+     "environment": 0,
+     "analysis": 20261113
+    },
+    "pairing_unit": "patient"
+   }
+  }
+ ],
+ "gates": []
+}

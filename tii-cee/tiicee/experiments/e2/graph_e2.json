@@ -1,0 +1,575 @@
+{
+ "study": "TII-CEE-1",
+ "milestone": "M3",
+ "notes": [
+  "Written by tiicee/experiments/e2/graph.py; see its docstring. The loader ignores the keys 'notes' and 'note'.",
+  "Estimates are the card's 90 GPU-hours less the bench, by parameter count, scaled for the distinct beliefs of the configuration's random order: not measured. Not to be installed."
+ ],
+ "stage_modules": [
+  "tiicee.experiments.e2.stages"
+ ],
+ "stages": [
+  {
+   "id": "e2-paths",
+   "experiment": "E2",
+   "kind": "normal",
+   "command": [
+    "e2_paths"
+   ],
+   "resources": {
+    "gpus": 0,
+    "cpus": 1,
+    "mem_gb": 8,
+    "time_hours": 0.5
+   },
+   "depends_on": [],
+   "allowance_key": "E2",
+   "estimate_gpu_hours": 0,
+   "env": {},
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {},
+    "seeds": {
+     "environment": 0,
+     "analysis": 20261113
+    },
+    "pairing_unit": "patient"
+   }
+  },
+  {
+   "id": "e2-fetch",
+   "experiment": "E2",
+   "kind": "normal",
+   "command": [
+    "e2_fetch"
+   ],
+   "resources": {
+    "gpus": 0,
+    "cpus": 2,
+    "mem_gb": 8,
+    "time_hours": 8
+   },
+   "depends_on": [],
+   "allowance_key": "E2",
+   "estimate_gpu_hours": 0,
+   "env": {},
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {},
+    "seeds": {
+     "environment": 0,
+     "analysis": 20261113
+    },
+    "pairing_unit": "patient"
+   }
+  },
+  {
+   "id": "e2-bench",
+   "experiment": "E2",
+   "kind": "normal",
+   "command": [
+    "e2_bench"
+   ],
+   "resources": {
+    "gpus": 1,
+    "cpus": 4,
+    "mem_gb": 48,
+    "time_hours": 3.0
+   },
+   "depends_on": [
+    "e2-paths",
+    "e2-fetch"
+   ],
+   "allowance_key": "E2",
+   "estimate_gpu_hours": 3.0,
+   "env": {
+    "HF_HUB_OFFLINE": "1"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "paths": "$TII/private/stages/e2-paths/out/paths.json",
+     "fetch": "$TII/private/stages/e2-fetch/out/fetch.json"
+    },
+    "seeds": {
+     "environment": 0,
+     "analysis": 20261113
+    },
+    "pairing_unit": "patient"
+   }
+  },
+  {
+   "id": "e2-m1",
+   "experiment": "E2",
+   "kind": "normal",
+   "command": [
+    "e2_reader",
+    "--reader",
+    "m1"
+   ],
+   "resources": {
+    "gpus": 1,
+    "cpus": 4,
+    "mem_gb": 16,
+    "time_hours": 3
+   },
+   "depends_on": [
+    "e2-paths",
+    "e2-bench"
+   ],
+   "allowance_key": "E2",
+   "estimate_gpu_hours": 1.5,
+   "env": {
+    "HF_HUB_OFFLINE": "1"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "paths": "$TII/private/stages/e2-paths/out/paths.json",
+     "bench": "$TII/private/stages/e2-bench/out/bench.json"
+    },
+    "seeds": {
+     "environment": 0,
+     "analysis": 20261113
+    },
+    "pairing_unit": "patient"
+   }
+  },
+  {
+   "id": "e2-m2",
+   "experiment": "E2",
+   "kind": "normal",
+   "command": [
+    "e2_reader",
+    "--reader",
+    "m2"
+   ],
+   "resources": {
+    "gpus": 1,
+    "cpus": 4,
+    "mem_gb": 16,
+    "time_hours": 4
+   },
+   "depends_on": [
+    "e2-paths",
+    "e2-bench"
+   ],
+   "allowance_key": "E2",
+   "estimate_gpu_hours": 2.2,
+   "env": {
+    "HF_HUB_OFFLINE": "1"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "paths": "$TII/private/stages/e2-paths/out/paths.json",
+     "bench": "$TII/private/stages/e2-bench/out/bench.json"
+    },
+    "seeds": {
+     "environment": 0,
+     "analysis": 20261113
+    },
+    "pairing_unit": "patient"
+   }
+  },
+  {
+   "id": "e2-m3",
+   "experiment": "E2",
+   "kind": "normal",
+   "command": [
+    "e2_reader",
+    "--reader",
+    "m3"
+   ],
+   "resources": {
+    "gpus": 1,
+    "cpus": 4,
+    "mem_gb": 16,
+    "time_hours": 6
+   },
+   "depends_on": [
+    "e2-paths",
+    "e2-bench"
+   ],
+   "allowance_key": "E2",
+   "estimate_gpu_hours": 3.4,
+   "env": {
+    "HF_HUB_OFFLINE": "1"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "paths": "$TII/private/stages/e2-paths/out/paths.json",
+     "bench": "$TII/private/stages/e2-bench/out/bench.json"
+    },
+    "seeds": {
+     "environment": 0,
+     "analysis": 20261113
+    },
+    "pairing_unit": "patient"
+   }
+  },
+  {
+   "id": "e2-m4",
+   "experiment": "E2",
+   "kind": "normal",
+   "command": [
+    "e2_reader",
+    "--reader",
+    "m4"
+   ],
+   "resources": {
+    "gpus": 1,
+    "cpus": 4,
+    "mem_gb": 16,
+    "time_hours": 10
+   },
+   "depends_on": [
+    "e2-paths",
+    "e2-bench"
+   ],
+   "allowance_key": "E2",
+   "estimate_gpu_hours": 6.2,
+   "env": {
+    "HF_HUB_OFFLINE": "1"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "paths": "$TII/private/stages/e2-paths/out/paths.json",
+     "bench": "$TII/private/stages/e2-bench/out/bench.json"
+    },
+    "seeds": {
+     "environment": 0,
+     "analysis": 20261113
+    },
+    "pairing_unit": "patient"
+   }
+  },
+  {
+   "id": "e2-m5",
+   "experiment": "E2",
+   "kind": "normal",
+   "command": [
+    "e2_reader",
+    "--reader",
+    "m5"
+   ],
+   "resources": {
+    "gpus": 1,
+    "cpus": 4,
+    "mem_gb": 16,
+    "time_hours": 12
+   },
+   "depends_on": [
+    "e2-paths",
+    "e2-bench"
+   ],
+   "allowance_key": "E2",
+   "estimate_gpu_hours": 7.1,
+   "env": {
+    "HF_HUB_OFFLINE": "1"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "paths": "$TII/private/stages/e2-paths/out/paths.json",
+     "bench": "$TII/private/stages/e2-bench/out/bench.json"
+    },
+    "seeds": {
+     "environment": 0,
+     "analysis": 20261113
+    },
+    "pairing_unit": "patient"
+   }
+  },
+  {
+   "id": "e2-m6",
+   "experiment": "E2",
+   "kind": "normal",
+   "command": [
+    "e2_reader",
+    "--reader",
+    "m6"
+   ],
+   "resources": {
+    "gpus": 1,
+    "cpus": 4,
+    "mem_gb": 16,
+    "time_hours": 12
+   },
+   "depends_on": [
+    "e2-paths",
+    "e2-bench"
+   ],
+   "allowance_key": "E2",
+   "estimate_gpu_hours": 7.1,
+   "env": {
+    "HF_HUB_OFFLINE": "1"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "paths": "$TII/private/stages/e2-paths/out/paths.json",
+     "bench": "$TII/private/stages/e2-bench/out/bench.json"
+    },
+    "seeds": {
+     "environment": 0,
+     "analysis": 20261113
+    },
+    "pairing_unit": "patient"
+   }
+  },
+  {
+   "id": "e2-m7",
+   "experiment": "E2",
+   "kind": "normal",
+   "command": [
+    "e2_reader",
+    "--reader",
+    "m7"
+   ],
+   "resources": {
+    "gpus": 1,
+    "cpus": 4,
+    "mem_gb": 24,
+    "time_hours": 18
+   },
+   "depends_on": [
+    "e2-paths",
+    "e2-bench"
+   ],
+   "allowance_key": "E2",
+   "estimate_gpu_hours": 11.5,
+   "env": {
+    "HF_HUB_OFFLINE": "1"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "paths": "$TII/private/stages/e2-paths/out/paths.json",
+     "bench": "$TII/private/stages/e2-bench/out/bench.json"
+    },
+    "seeds": {
+     "environment": 0,
+     "analysis": 20261113
+    },
+    "pairing_unit": "patient"
+   }
+  },
+  {
+   "id": "e2-m8",
+   "experiment": "E2",
+   "kind": "normal",
+   "command": [
+    "e2_reader",
+    "--reader",
+    "m8"
+   ],
+   "resources": {
+    "gpus": 1,
+    "cpus": 4,
+    "mem_gb": 24,
+    "time_hours": 19
+   },
+   "depends_on": [
+    "e2-paths",
+    "e2-bench"
+   ],
+   "allowance_key": "E2",
+   "estimate_gpu_hours": 12.3,
+   "env": {
+    "HF_HUB_OFFLINE": "1"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "paths": "$TII/private/stages/e2-paths/out/paths.json",
+     "bench": "$TII/private/stages/e2-bench/out/bench.json"
+    },
+    "seeds": {
+     "environment": 0,
+     "analysis": 20261113
+    },
+    "pairing_unit": "patient"
+   }
+  },
+  {
+   "id": "e2-m9",
+   "experiment": "E2",
+   "kind": "normal",
+   "command": [
+    "e2_reader",
+    "--reader",
+    "m9"
+   ],
+   "resources": {
+    "gpus": 1,
+    "cpus": 4,
+    "mem_gb": 48,
+    "time_hours": 24
+   },
+   "depends_on": [
+    "e2-paths",
+    "e2-bench"
+   ],
+   "allowance_key": "E2",
+   "estimate_gpu_hours": 28.1,
+   "env": {
+    "HF_HUB_OFFLINE": "1"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "paths": "$TII/private/stages/e2-paths/out/paths.json",
+     "bench": "$TII/private/stages/e2-bench/out/bench.json"
+    },
+    "seeds": {
+     "environment": 0,
+     "analysis": 20261113
+    },
+    "pairing_unit": "patient"
+   }
+  },
+  {
+   "id": "e2-m4v",
+   "experiment": "E2",
+   "kind": "normal",
+   "command": [
+    "e2_reader",
+    "--reader",
+    "m4v"
+   ],
+   "resources": {
+    "gpus": 1,
+    "cpus": 4,
+    "mem_gb": 16,
+    "time_hours": 24
+   },
+   "depends_on": [
+    "e2-paths",
+    "e2-bench"
+   ],
+   "allowance_key": "E2",
+   "estimate_gpu_hours": 18.5,
+   "env": {
+    "HF_HUB_OFFLINE": "1"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "paths": "$TII/private/stages/e2-paths/out/paths.json",
+     "bench": "$TII/private/stages/e2-bench/out/bench.json"
+    },
+    "seeds": {
+     "environment": 0,
+     "analysis": 20261113
+    },
+    "pairing_unit": "patient"
+   }
+  },
+  {
+   "id": "e2-m9v",
+   "experiment": "E2",
+   "kind": "normal",
+   "command": [
+    "e2_reader",
+    "--reader",
+    "m9v"
+   ],
+   "resources": {
+    "gpus": 1,
+    "cpus": 4,
+    "mem_gb": 48,
+    "time_hours": 24
+   },
+   "depends_on": [
+    "e2-paths",
+    "e2-bench"
+   ],
+   "allowance_key": "E2",
+   "estimate_gpu_hours": 84.3,
+   "env": {
+    "HF_HUB_OFFLINE": "1"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "paths": "$TII/private/stages/e2-paths/out/paths.json",
+     "bench": "$TII/private/stages/e2-bench/out/bench.json"
+    },
+    "seeds": {
+     "environment": 0,
+     "analysis": 20261113
+    },
+    "pairing_unit": "patient"
+   }
+  },
+  {
+   "id": "e2-analysis",
+   "experiment": "E2",
+   "kind": "normal",
+   "command": [
+    "e2_analysis",
+    "--readers",
+    "m1",
+    "m2",
+    "m3",
+    "m4",
+    "m5",
+    "m6",
+    "m7",
+    "m8",
+    "m9",
+    "m4v",
+    "m9v"
+   ],
+   "resources": {
+    "gpus": 0,
+    "cpus": 2,
+    "mem_gb": 8,
+    "time_hours": 2
+   },
+   "depends_on": [
+    "e2-paths",
+    "e2-m1",
+    "e2-m2",
+    "e2-m3",
+    "e2-m4",
+    "e2-m5",
+    "e2-m6",
+    "e2-m7",
+    "e2-m8",
+    "e2-m9",
+    "e2-m4v",
+    "e2-m9v"
+   ],
+   "allowance_key": "E2",
+   "estimate_gpu_hours": 0,
+   "env": {},
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "paths": "$TII/private/stages/e2-paths/out/paths.json",
+     "reader_m1": "$TII/private/stages/e2-m1/out",
+     "reader_m2": "$TII/private/stages/e2-m2/out",
+     "reader_m3": "$TII/private/stages/e2-m3/out",
+     "reader_m4": "$TII/private/stages/e2-m4/out",
+     "reader_m5": "$TII/private/stages/e2-m5/out",
+     "reader_m6": "$TII/private/stages/e2-m6/out",
+     "reader_m7": "$TII/private/stages/e2-m7/out",
+     "reader_m8": "$TII/private/stages/e2-m8/out",
+     "reader_m9": "$TII/private/stages/e2-m9/out",
+     "reader_m4v": "$TII/private/stages/e2-m4v/out",
+     "reader_m9v": "$TII/private/stages/e2-m9v/out"
+    },
+    "seeds": {
+     "environment": 0,
+     "analysis": 20261113
+    },
+    "pairing_unit": "patient"
+   }
+  }
+ ],
+ "gates": []
+}
