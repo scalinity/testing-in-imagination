@@ -1,0 +1,477 @@
+{
+  "study": "TII-CEE-1",
+  "milestone": "M3",
+  "stage_modules": [
+    "tiicee.experiments.e2.stages",
+    "tiicee.experiments.e7.stages",
+    "tiicee.experiments.e4.fit",
+    "tiicee.experiments.e4.bench"
+  ],
+  "stages": [
+    {
+      "id": "e2-paths",
+      "experiment": "E2",
+      "kind": "normal",
+      "command": [
+        "e2_paths"
+      ],
+      "resources": {
+        "gpus": 0,
+        "cpus": 1,
+        "mem_gb": 8,
+        "time_hours": 0.5
+      },
+      "depends_on": [],
+      "allowance_key": "E2",
+      "estimate_gpu_hours": 0,
+      "env": {},
+      "manifest": {
+        "intervention": "new intervention",
+        "bind": {},
+        "seeds": {
+          "environment": 0,
+          "analysis": 20261113
+        },
+        "pairing_unit": "patient"
+      }
+    },
+    {
+      "id": "e2-fetch",
+      "experiment": "E2",
+      "kind": "normal",
+      "command": [
+        "e2_fetch"
+      ],
+      "resources": {
+        "gpus": 0,
+        "cpus": 2,
+        "mem_gb": 8,
+        "time_hours": 8
+      },
+      "depends_on": [],
+      "allowance_key": "E2",
+      "estimate_gpu_hours": 0,
+      "env": {},
+      "manifest": {
+        "intervention": "new intervention",
+        "bind": {},
+        "seeds": {
+          "environment": 0,
+          "analysis": 20261113
+        },
+        "pairing_unit": "patient"
+      }
+    },
+    {
+      "id": "e2-bench",
+      "experiment": "E2",
+      "kind": "normal",
+      "command": [
+        "e2_bench"
+      ],
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem_gb": 48,
+        "time_hours": 3.0
+      },
+      "depends_on": [
+        "e2-paths",
+        "e2-fetch"
+      ],
+      "allowance_key": "E2",
+      "estimate_gpu_hours": 3.0,
+      "env": {
+        "HF_HUB_OFFLINE": "1"
+      },
+      "manifest": {
+        "intervention": "new intervention",
+        "bind": {
+          "paths": "$TII/private/stages/e2-paths/out/paths.json",
+          "fetch": "$TII/private/stages/e2-fetch/out/fetch.json"
+        },
+        "seeds": {
+          "environment": 0,
+          "analysis": 20261113
+        },
+        "pairing_unit": "patient"
+      }
+    },
+    {
+      "id": "e7-download",
+      "note": "The official files of tiicee/experiments/e7/data.py (SOURCES): UCI 336 and 571, figshare 20043374 version 15. Needs the network from a compute node. Writes each file's SHA-256 to downloads.json; a DDXPlus file whose size or MD5 differs from the figshare record is refused.",
+      "experiment": "E7",
+      "kind": "normal",
+      "command": [
+        "e7_download"
+      ],
+      "resources": {
+        "gpus": 0,
+        "cpus": 1,
+        "mem_gb": 4,
+        "time_hours": 1
+      },
+      "depends_on": [],
+      "allowance_key": "E7",
+      "estimate_gpu_hours": 0,
+      "manifest": {
+        "intervention": "new intervention",
+        "pairing_unit": "patient"
+      }
+    },
+    {
+      "id": "e7-prepare",
+      "note": "Splits (seed 0), encodings, the scored patients with their orders and folds, and the empirical model of each dataset. DDXPlus is fitted on 20,000 patients of the official training split.",
+      "experiment": "E7",
+      "kind": "normal",
+      "command": [
+        "e7_prepare"
+      ],
+      "resources": {
+        "gpus": 0,
+        "cpus": 4,
+        "mem_gb": 32,
+        "time_hours": 4
+      },
+      "depends_on": [
+        "e7-download"
+      ],
+      "allowance_key": "E7",
+      "estimate_gpu_hours": 0,
+      "env": {
+        "OPENBLAS_NUM_THREADS": "4",
+        "OMP_NUM_THREADS": "4"
+      },
+      "manifest": {
+        "intervention": "new intervention",
+        "pairing_unit": "patient",
+        "bind": {
+          "downloads": "$TII/private/stages/e7-download/out"
+        },
+        "seeds": {
+          "seed": 0
+        }
+      }
+    },
+    {
+      "id": "e7-bench-m1",
+      "note": "About 3 minutes of the main stage's own code per dataset (--minutes 3), DDXPlus first. Reports the measurement and the rollouts separately (seconds, states, projected GPU-hours of the card's configuration, the rollouts' share) and how much of a state's prompts is shared.",
+      "experiment": "E7",
+      "kind": "normal",
+      "command": [
+        "e7_bench",
+        "--reader",
+        "m1",
+        "--minutes",
+        "3"
+      ],
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem_gb": 40,
+        "time_hours": 0.5
+      },
+      "depends_on": [
+        "e7-prepare"
+      ],
+      "allowance_key": "E7",
+      "estimate_gpu_hours": 0.5,
+      "env": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "OPENBLAS_NUM_THREADS": "4",
+        "OMP_NUM_THREADS": "4"
+      },
+      "manifest": {
+        "intervention": "new intervention",
+        "pairing_unit": "patient",
+        "bind": {
+          "prepared": "$TII/private/stages/e7-prepare/out"
+        },
+        "seeds": {
+          "seed": 0
+        }
+      }
+    },
+    {
+      "id": "e7-bench-m2",
+      "note": "About 3 minutes of the main stage's own code per dataset (--minutes 3), DDXPlus first. Reports the measurement and the rollouts separately (seconds, states, projected GPU-hours of the card's configuration, the rollouts' share) and how much of a state's prompts is shared.",
+      "experiment": "E7",
+      "kind": "normal",
+      "command": [
+        "e7_bench",
+        "--reader",
+        "m2",
+        "--minutes",
+        "3"
+      ],
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem_gb": 40,
+        "time_hours": 0.5
+      },
+      "depends_on": [
+        "e7-prepare"
+      ],
+      "allowance_key": "E7",
+      "estimate_gpu_hours": 0.5,
+      "env": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "OPENBLAS_NUM_THREADS": "4",
+        "OMP_NUM_THREADS": "4"
+      },
+      "manifest": {
+        "intervention": "new intervention",
+        "pairing_unit": "patient",
+        "bind": {
+          "prepared": "$TII/private/stages/e7-prepare/out"
+        },
+        "seeds": {
+          "seed": 0
+        }
+      }
+    },
+    {
+      "id": "e7-bench-m4",
+      "note": "About 3 minutes of the main stage's own code per dataset (--minutes 3), DDXPlus first. Reports the measurement and the rollouts separately (seconds, states, projected GPU-hours of the card's configuration, the rollouts' share) and how much of a state's prompts is shared.",
+      "experiment": "E7",
+      "kind": "normal",
+      "command": [
+        "e7_bench",
+        "--reader",
+        "m4",
+        "--minutes",
+        "3"
+      ],
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem_gb": 40,
+        "time_hours": 0.5
+      },
+      "depends_on": [
+        "e7-prepare"
+      ],
+      "allowance_key": "E7",
+      "estimate_gpu_hours": 0.5,
+      "env": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "OPENBLAS_NUM_THREADS": "4",
+        "OMP_NUM_THREADS": "4"
+      },
+      "manifest": {
+        "intervention": "new intervention",
+        "pairing_unit": "patient",
+        "bind": {
+          "prepared": "$TII/private/stages/e7-prepare/out"
+        },
+        "seeds": {
+          "seed": 0
+        }
+      }
+    },
+    {
+      "id": "e7-bench-m6",
+      "note": "About 3 minutes of the main stage's own code per dataset (--minutes 3), DDXPlus first. Reports the measurement and the rollouts separately (seconds, states, projected GPU-hours of the card's configuration, the rollouts' share) and how much of a state's prompts is shared.",
+      "experiment": "E7",
+      "kind": "normal",
+      "command": [
+        "e7_bench",
+        "--reader",
+        "m6",
+        "--minutes",
+        "3"
+      ],
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem_gb": 40,
+        "time_hours": 0.5
+      },
+      "depends_on": [
+        "e7-prepare"
+      ],
+      "allowance_key": "E7",
+      "estimate_gpu_hours": 0.5,
+      "env": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "OPENBLAS_NUM_THREADS": "4",
+        "OMP_NUM_THREADS": "4"
+      },
+      "manifest": {
+        "intervention": "new intervention",
+        "pairing_unit": "patient",
+        "bind": {
+          "prepared": "$TII/private/stages/e7-prepare/out"
+        },
+        "seeds": {
+          "seed": 0
+        }
+      }
+    },
+    {
+      "id": "e7-bench-m8",
+      "note": "About 3 minutes of the main stage's own code per dataset (--minutes 3), DDXPlus first. Reports the measurement and the rollouts separately (seconds, states, projected GPU-hours of the card's configuration, the rollouts' share) and how much of a state's prompts is shared.",
+      "experiment": "E7",
+      "kind": "normal",
+      "command": [
+        "e7_bench",
+        "--reader",
+        "m8",
+        "--minutes",
+        "3"
+      ],
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem_gb": 40,
+        "time_hours": 0.5
+      },
+      "depends_on": [
+        "e7-prepare"
+      ],
+      "allowance_key": "E7",
+      "estimate_gpu_hours": 0.5,
+      "env": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "OPENBLAS_NUM_THREADS": "4",
+        "OMP_NUM_THREADS": "4"
+      },
+      "manifest": {
+        "intervention": "new intervention",
+        "pairing_unit": "patient",
+        "bind": {
+          "prepared": "$TII/private/stages/e7-prepare/out"
+        },
+        "seeds": {
+          "seed": 0
+        }
+      }
+    },
+    {
+      "id": "e7-bench-m9",
+      "note": "About 3 minutes of the main stage's own code per dataset (--minutes 3), DDXPlus first. Reports the measurement and the rollouts separately (seconds, states, projected GPU-hours of the card's configuration, the rollouts' share) and how much of a state's prompts is shared.",
+      "experiment": "E7",
+      "kind": "normal",
+      "command": [
+        "e7_bench",
+        "--reader",
+        "m9",
+        "--minutes",
+        "3"
+      ],
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem_gb": 40,
+        "time_hours": 0.5
+      },
+      "depends_on": [
+        "e7-prepare"
+      ],
+      "allowance_key": "E7",
+      "estimate_gpu_hours": 0.5,
+      "env": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "OPENBLAS_NUM_THREADS": "4",
+        "OMP_NUM_THREADS": "4"
+      },
+      "manifest": {
+        "intervention": "new intervention",
+        "pairing_unit": "patient",
+        "bind": {
+          "prepared": "$TII/private/stages/e7-prepare/out"
+        },
+        "seeds": {
+          "seed": 0
+        }
+      }
+    },
+    {
+      "id": "e4-fit-val",
+      "note": "E4 fit over E8's training split (cohorts P, S and B): R3 and the B-held-out table from the whole training file; W3's retrieval index from its original-training-split admissions only. The evaluated, monitored and original-validation files are read for fingerprints alone. CPU.",
+      "experiment": "E4",
+      "kind": "normal",
+      "command": [
+        "e4_fit"
+      ],
+      "resources": {
+        "gpus": 0,
+        "cpus": 4,
+        "mem_gb": 16,
+        "time_hours": 4
+      },
+      "depends_on": [],
+      "allowance_key": "E4",
+      "estimate_gpu_hours": 0,
+      "env": {
+        "OPENBLAS_NUM_THREADS": "4",
+        "OMP_NUM_THREADS": "4"
+      },
+      "manifest": {
+        "intervention": "new intervention",
+        "bind": {
+          "train_csv": "$TII/private/stages/e8-data/out/train.csv",
+          "lab_test_mapping": "$TII/private/stages/e8-data/out/lab_test_mapping.csv",
+          "excluded_evaluated": "$TII/private/stages/e8-data/out/val.csv",
+          "excluded_monitored": "$TII/private/stages/e8-data/out/val.csv",
+          "excluded_original_validation": "$TII/private/stages/e8-data/out/val.csv"
+        },
+        "seeds": {
+          "fitting": 2026112602
+        },
+        "pairing_unit": "admission"
+      }
+    },
+    {
+      "id": "e4-bench",
+      "note": "E4 bench: the replay's two phases on the first 16 admissions of P's validation rollout, timed; the stage stops itself inside 3 GPU-hours (bench.BUDGET_SECONDS) and reports the GPU-hours each cohort would take.",
+      "experiment": "E4",
+      "kind": "normal",
+      "command": [
+        "e4_bench"
+      ],
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem_gb": 24,
+        "time_hours": 1.5
+      },
+      "depends_on": [
+        "e4-fit-val"
+      ],
+      "allowance_key": "E4",
+      "estimate_gpu_hours": 3.0,
+      "env": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "OPENBLAS_NUM_THREADS": "4"
+      },
+      "manifest": {
+        "intervention": "new intervention",
+        "bind": {
+          "split_p": "$TII/private/stages/e8-data/out/val.csv",
+          "lab_test_mapping_p": "$TII/private/stages/e8-data/out/lab_test_mapping.csv",
+          "adapter_p": "/blue/cai6734/daniel.escalante/private/cdm-work/mimic-v1.1-hpg-bw-7fcd9e5/models/parity/269/primary/adapter",
+          "steps_p": "$TII/private/stages/p-rollout-val/out/steps.jsonl",
+          "v0_rows_p": "$TII/private/stages/p-rollout-val/out/rows.jsonl",
+          "v1_rows_p": "$TII/private/stages/p-rollout-val/out/v1_rows.jsonl",
+          "probe_report_p": "$TII/export/approved/p-probe.json",
+          "probe_scores_p": "$TII/private/stages/p-probe/out/scores.jsonl",
+          "fit_p": "$TII/private/stages/e4-fit-val/out",
+          "card": "reports/research-advancement/EXPERIMENT_CARDS/E4.md",
+          "data_use_check": "reports/research-advancement/DATA_USE_CHECK.md",
+          "e1_verdicts": "tii-cee/results/E1/verdicts.json"
+        },
+        "seeds": {
+          "sampler": 2026112601
+        },
+        "pairing_unit": "admission"
+      }
+    }
+  ],
+  "gates": [],
+  "notes": [
+    "M3 benches for E2, E7 and E4 (EXPERIMENT_CARDS E2 A1-A3, E4 A1-A2, E7 A1-A3).",
+    "Assembled from graph_e2_bench.json, graph_e7_bench.json and graph_e4.json's e4-fit-val and e4-bench, unchanged. Each experiment's bench is at most 3 GPU-hours; the main graphs are written from the benches' reports."
+  ]
+}
