@@ -328,7 +328,8 @@
         "time_hours": 0.5
       },
       "depends_on": [
-        "e7-prepare"
+        "e7-prepare",
+        "e2-fetch"
       ],
       "allowance_key": "E7",
       "estimate_gpu_hours": 0.5,
@@ -367,7 +368,8 @@
         "time_hours": 0.5
       },
       "depends_on": [
-        "e7-prepare"
+        "e7-prepare",
+        "e2-fetch"
       ],
       "allowance_key": "E7",
       "estimate_gpu_hours": 0.5,
@@ -472,6 +474,7 @@
   "gates": [],
   "notes": [
     "M3 benches for E2, E7 and E4 (EXPERIMENT_CARDS E2 A1-A3, E4 A1-A2, E7 A1-A3).",
-    "Assembled from graph_e2_bench.json, graph_e7_bench.json and graph_e4.json's e4-fit-val and e4-bench, unchanged. Each experiment's bench is at most 3 GPU-hours; the main graphs are written from the benches' reports."
+    "Assembled from graph_e2_bench.json, graph_e7_bench.json and graph_e4.json's e4-fit-val and e4-bench, unchanged. Each experiment's bench is at most 3 GPU-hours; the main graphs are written from the benches' reports.",
+    "e7-bench-m8 (microsoft/phi-4) and e7-bench-m9 (OLMo-2-0325-32B) also wait on e2-fetch, which downloads the panel's models; the other E7 readers were already in the model cache."
   ]
 }
