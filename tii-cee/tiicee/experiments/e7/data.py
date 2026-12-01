@@ -10,7 +10,8 @@ Sources (DATA_USE_CHECK.md section 5; each is CC BY 4.0 and is used with attribu
     ddxplus   DDXPlus, figshare 20043374 version 15 (Fansi Tchango, Goel, Wen, Martel, Ghosn, 2022; the
               original release, with French names): release_evidences.json, release_conditions.json and
               one zipped CSV of patients per split. English text comes from the release's own
-              question_en, value_meaning.en and cond-name-eng entries
+              question_en, value_meaning.en and cond-name-eng entries. The patient files name a
+              pathology in English (cond-name-eng); a class is labelled by its condition_name
 
 A loader returns a Table: the records of one official file as the file states them. A value is a
 float (numeric), a string (categorical), a tuple of strings (a multi-choice answer) or None (missing
@@ -233,11 +234,25 @@ def load_ddxplus(folder, split: str, n: int, rng: np.random.Generator) -> Table:
 
     Binary evidence becomes yes or no; categorical evidence its value, or a number when every possible
     value is one; multi-choice evidence the tuple of its values. Evidence absent from a patient's list
-    has the release's default value. Age and sex are context.
+    has the release's default value. Age and sex are context. A patient's pathology is labelled by
+    its condition_name, whichever of the condition's two names the patient file gives.
     """
     folder = Path(folder)
     evidences = _named(json.loads((folder / "release_evidences.json").read_text(encoding="utf-8")), "name")
     conditions = _named(json.loads((folder / "release_conditions.json").read_text(encoding="utf-8")), "condition_name")
+    english = {}                            # English name -> the conditions that carry it
+    for name, entry in conditions.items():
+        english.setdefault(entry["cond-name-eng"], set()).add(name)
+
+    def condition(found: str) -> str:
+        """The condition_name of the pathology a patient file names. The files give cond-name-eng, which for a few
+        conditions is also their condition_name. A name that is no condition's, or that two conditions answer to, is refused."""
+        named = ({found} & conditions.keys()) | english.get(found, set())
+        if len(named) != 1:
+            raise ValueError("a patient's pathology is not in release_conditions.json" if not named
+                             else "a patient's pathology names two conditions of release_conditions.json")
+        return next(iter(named))
+
     features, kinds, defaults = ["AGE", "SEX"], ["numeric", "categorical"], {}
     text = {"features": {"AGE": "Age (years)", "SEX": "Sex"}, "values": {"SEX": SEX},
             "classes": {name: entry["cond-name-eng"] for name, entry in conditions.items()}}
@@ -277,10 +292,8 @@ def load_ddxplus(folder, split: str, n: int, rng: np.random.Generator) -> Table:
         with archive.open(member) as handle:
             for position, row in enumerate(csv.DictReader(io.TextIOWrapper(handle, encoding="utf-8", newline=""))):
                 if position in keep:
-                    if row["PATHOLOGY"] not in conditions:
-                        raise ValueError("a patient's pathology is not in release_conditions.json")
                     ids.append(position)
-                    labels.append(row["PATHOLOGY"])
+                    labels.append(condition(row["PATHOLOGY"]))
                     values.append(record(row))
     return _table("ddxplus", features, kinds, sorted(conditions), labels, values, text, ("AGE", "SEX"), defaults, ids)
 

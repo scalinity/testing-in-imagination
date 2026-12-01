@@ -122,25 +122,27 @@ EVIDENCES = {
                                                    "joue_D_": {"fr": "joue(D)", "en": "cheek(R)"}, "tempe_G_": {"fr": "tempe(G)", "en": "temple(L)"}},
                                  "possible-values": ["nulle_part", "front", "joue_D_", "tempe_G_"], "data_type": "M"},
 }
-CONDITIONS = {
+CONDITIONS = {      # keyed by condition_name, as the release is; Croup has the same name in English
     "IVRS ou virémie": {"condition_name": "IVRS ou virémie", "cond-name-fr": "IVRS ou virémie", "cond-name-eng": "URTI", "icd10-id": "j06.9",
                         "symptoms": {}, "antecedents": {}, "severity": 5},
     "Bronchite": {"condition_name": "Bronchite", "cond-name-fr": "Bronchite", "cond-name-eng": "Bronchitis", "icd10-id": "j20.9",
                   "symptoms": {}, "antecedents": {}, "severity": 4},
+    "Croup": {"condition_name": "Croup", "cond-name-fr": "Croup", "cond-name-eng": "Croup", "icd10-id": "j05.0",
+              "symptoms": {}, "antecedents": {}, "severity": 1},
 }
-PATIENTS = (
+PATIENTS = (        # the release's patient files name a pathology in English
     "AGE,DIFFERENTIAL_DIAGNOSIS,SEX,PATHOLOGY,EVIDENCES,INITIAL_EVIDENCE\n"
-    "18,\"[['Bronchite', 0.6], ['IVRS ou virémie', 0.4]]\",M,IVRS ou virémie,"
+    "18,\"[['Bronchitis', 0.6], ['URTI', 0.4]]\",M,URTI,"
     "\"['douleurxx_endroitducorps_@_front', 'douleurxx_endroitducorps_@_tempe_G_', 'douleurxx_intens_@_4', 'fievre', 'lesions_peau_couleur_@_rose']\",fievre\n"
-    "55,\"[['Bronchite', 1.0]]\",F,Bronchite,\"['douleurxx_endroitducorps_@_nulle_part', 'lesions_peau_couleur_@_NA']\",fievre\n"
-    "71,\"[['Bronchite', 1.0]]\",F,Bronchite,\"['fievre']\",fievre\n"
+    "55,\"[['Bronchitis', 1.0]]\",F,Bronchitis,\"['douleurxx_endroitducorps_@_nulle_part', 'lesions_peau_couleur_@_NA']\",fievre\n"
+    "71,\"[['Croup', 1.0]]\",F,Croup,\"['fievre']\",fievre\n"
 )
 
 
-def release(folder, evidences=EVIDENCES, patients=PATIENTS, as_list=False):
+def release(folder, evidences=EVIDENCES, patients=PATIENTS, as_list=False, conditions=CONDITIONS):
     folder.mkdir(exist_ok=True)
     (folder / "release_evidences.json").write_text(json.dumps(list(evidences.values()) if as_list else evidences, ensure_ascii=False), encoding="utf-8")
-    (folder / "release_conditions.json").write_text(json.dumps(CONDITIONS, ensure_ascii=False), encoding="utf-8")
+    (folder / "release_conditions.json").write_text(json.dumps(conditions, ensure_ascii=False), encoding="utf-8")
     for split in ("train", "test"):
         with zipfile.ZipFile(folder / f"release_{split}_patients.zip", "w") as archive:
             archive.writestr(f"release_{split}_patients", patients.encode("utf-8"))
@@ -151,12 +153,12 @@ def test_ddxplus_evidence_becomes_one_value_per_question(tmp_path):
     table = data.load_ddxplus(release(tmp_path / "r"), "test", 10, np.random.default_rng(0))
     assert table.features == ("AGE", "SEX", "fievre", "douleurxx_intens", "lesions_peau_couleur", "douleurxx_endroitducorps")
     assert table.kinds == ("numeric", "categorical", "categorical", "numeric", "categorical", "set")    # all-number values are numeric
-    assert table.context == ("AGE", "SEX") and table.classes == ("Bronchite", "IVRS ou virémie")
+    assert table.context == ("AGE", "SEX") and table.classes == ("Bronchite", "Croup", "IVRS ou virémie")
     assert table.values[0] == (18.0, "M", "yes", 4.0, "rose", ("front", "tempe_G_"))
     assert table.values[1] == (55.0, "F", "no", 0.0, "NA", ("nulle_part",))        # defaults given explicitly
     assert table.values[2] == (71.0, "F", "yes", 0.0, "NA", ("nulle_part",))       # defaults left out
-    assert table.labels == ("IVRS ou virémie", "Bronchite", "Bronchite") and table.ids == (0, 1, 2)
-    assert table.text["classes"] == {"IVRS ou virémie": "URTI", "Bronchite": "Bronchitis"}
+    assert table.labels == ("IVRS ou virémie", "Bronchite", "Croup") and table.ids == (0, 1, 2)   # by condition_name
+    assert table.text["classes"] == {"IVRS ou virémie": "URTI", "Bronchite": "Bronchitis", "Croup": "Croup"}
     assert table.text["features"]["lesions_peau_couleur"] == "What color is the rash?"
     assert table.text["values"]["douleurxx_endroitducorps"]["joue_D_"] == "cheek(R)"
     assert table == data.load_ddxplus(release(tmp_path / "as_list", as_list=True), "test", 10, np.random.default_rng(0))
@@ -165,10 +167,27 @@ def test_ddxplus_evidence_becomes_one_value_per_question(tmp_path):
     assert bare.kinds[-1] == "categorical" and bare.values[0][-1] == "NA"         # no listed value is no sign of a number
 
 
+def test_a_ddxplus_pathology_is_labelled_by_its_condition_name_whichever_name_the_patients_give(tmp_path):
+    """The release's patient files name a pathology by cond-name-eng; release_conditions.json is keyed by condition_name."""
+    load = lambda folder: data.load_ddxplus(folder, "test", 10, np.random.default_rng(0))
+    english = load(release(tmp_path / "english"))
+    assert english.labels == ("IVRS ou virémie", "Bronchite", "Croup")            # the file says URTI, Bronchitis, Croup
+    by_key = PATIENTS.replace(",URTI,", ",IVRS ou virémie,").replace(",Bronchitis,", ",Bronchite,")
+    assert by_key.count("IVRS ou virémie") == by_key.count(",Bronchite,") == 1 and load(release(tmp_path / "by_key", patients=by_key)) == english
+    twin = {"Bronchite aigue": dict(CONDITIONS["Bronchite"], condition_name="Bronchite aigue")}          # two conditions share an English name
+    crossed = {"Bronchitis": dict(CONDITIONS["Croup"], condition_name="Bronchitis", **{"cond-name-eng": "Acute bronchitis"})}   # one's key, another's English name
+    for name, extra in (("twin", twin), ("crossed", crossed)):
+        with pytest.raises(ValueError, match="pathology names two conditions"):
+            load(release(tmp_path / name, conditions={**CONDITIONS, **extra}))
+    with pytest.raises(ValueError, match="pathology is not in release_conditions.json"):
+        load(release(tmp_path / "unknown", patients=PATIENTS.replace(",Croup,", ",Grippe,")))
+
+
 def test_ddxplus_sample_is_a_seeded_draw_without_replacement(tmp_path):
     folder = synthetic.write(tmp_path / "files") / "ddxplus"
     everyone = data.load_ddxplus(folder, "test", 10 ** 6, np.random.default_rng(0))
     assert everyone.ids == tuple(range(40))
+    assert set(everyone.labels) == {key for key, _ in synthetic.CONDITIONS} == set(everyone.classes)   # keys, from English names in the file
     drawn = data.load_ddxplus(folder, "test", 12, np.random.default_rng(5))
     again = data.load_ddxplus(folder, "test", 12, np.random.default_rng(5))
     other = data.load_ddxplus(folder, "test", 12, np.random.default_rng(6))
@@ -185,7 +204,7 @@ def test_ddxplus_loader_refuses_a_broken_release(tmp_path):
     with pytest.raises(ValueError, match="takes one"):
         data.load_ddxplus(release(tmp_path / "b", patients=twice), "test", 10, np.random.default_rng(0))
     with pytest.raises(ValueError, match="pathology"):
-        data.load_ddxplus(release(tmp_path / "c", patients=PATIENTS.replace(",Bronchite,", ",Grippe,", 1)), "test", 10, np.random.default_rng(0))
+        data.load_ddxplus(release(tmp_path / "c", patients=PATIENTS.replace(",Bronchitis,", ",Grippe,", 1)), "test", 10, np.random.default_rng(0))
     piped = json.loads(json.dumps(EVIDENCES))
     piped["douleurxx_endroitducorps"]["possible-values"].append("a|b")
     with pytest.raises(ValueError, match="containing"):
@@ -325,7 +344,8 @@ def test_a_dataset_carries_classes_unit_costs_and_its_horizon(files):
         assert data.Dataset.from_dict(json.loads(json.dumps(dataset.as_dict()))) == dataset
         assert all(set(f.outcomes) == {f.token(row[fit.features.index(f.name)]) for row in fit.values} for f in dataset.tests)
     assert data.fit_encoding(fit, config.tiny(horizon={"ddxplus": 99})).horizon == 8          # never more steps than tests
-    assert dataset.classes == ("Anemia", "Bronchitis", "URTI", "Pneumonia")                   # English names, in the source's sorted order
+    assert dataset.classes == ("Anemia", "Bronchitis", "URTI", "Pneumothorax")                # English names, in the source's sorted order
+    assert dataset.class_labels == ("Anémie", "Bronchite", "IVRS ou virémie", "Pneumothorax")  # each labelled by its condition_name
     assert dataset.by_name["douleurxx_carac"].kind == "set"
 
 

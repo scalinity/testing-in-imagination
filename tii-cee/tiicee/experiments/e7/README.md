@@ -52,7 +52,11 @@ Data
    which Python cannot open; the ARFF format is read too, for a file extracted by hand). HCV:
    `hcvdat0.csv` inside UCI's zip for dataset 571. DDXPlus: figshare 20043374 version 15, the release
    DATA_USE_CHECK.md records; it carries French names, and the English text is the release's own
-   (`question_en`, `value_meaning.en`, `cond-name-eng`). The validation split is not read.
+   (`question_en`, `value_meaning.en`, `cond-name-eng`). The validation split is not read. The
+   patient files name a pathology in English, while `release_conditions.json` is keyed by the
+   French `condition_name`: a patient's class is the condition whose `condition_name` or
+   `cond-name-eng` the file gives, labelled by its `condition_name`. A name that is no
+   condition's, or that two conditions answer to, is refused.
 2. Classes are the source's own: `ckd` and `notckd`; the five categories of HCV, "suspect blood donor"
    included; the 49 pathologies of DDXPlus.
 3. DDXPlus's age and sex are not evidence questions. They are context: known from the start, never a

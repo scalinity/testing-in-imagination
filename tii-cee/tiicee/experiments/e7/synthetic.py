@@ -3,7 +3,8 @@
 Every value is drawn here from a seeded generator; nothing is copied from a real record. The files
 have the layout the download stage leaves (one folder per dataset, the official file names) and the
 quirks the loaders must survive: stray whitespace and "?" in the kidney file, quoted fields and NA
-in the hepatitis file, default values given explicitly or left out in the DDXPlus patient lists.
+in the hepatitis file, default values given explicitly or left out in the DDXPlus patient lists, and
+DDXPlus pathologies named in English by the patients and by condition_name in release_conditions.json.
 """
 from __future__ import annotations
 
@@ -32,7 +33,8 @@ EVIDENCES = [       # (name, data_type, question_en, possible values with Englis
     ("trav1", "C", "Have you traveled out of the country in the last 4 weeks?", {"N": "no", "Afrique": "Africa", "Asie": "Asia"}, "N"),
 ]
 HCV_CYCLE = (0, 0, 2, 3, 4, 0, 1, 2, 3, 4)          # class index of successive records: donors most often
-CONDITIONS = [("IVRS ou virémie", "URTI"), ("Pneumonie", "Pneumonia"), ("Bronchite", "Bronchitis"), ("Anémie", "Anemia")]
+# (condition_name, cond-name-eng). The patient files name a pathology in English, and one name is the same in both.
+CONDITIONS = [("IVRS ou virémie", "URTI"), ("Pneumothorax", "Pneumothorax"), ("Bronchite", "Bronchitis"), ("Anémie", "Anemia")]
 
 
 def _ckd_records(rng, n: int) -> list:
@@ -95,7 +97,7 @@ def _ddxplus_patients(rng, n: int) -> str:
         if rng.random() < 0.3:
             found.append("lesions_peau_couleur_@_%s" % rng.choice(["pale", "rose", "rouge"]))
         found.append("trav1_@_%s" % rng.choice(["N", "Afrique", "Asie"], p=[0.7, 0.15, 0.15]))
-        name = CONDITIONS[k][0]
+        name = CONDITIONS[k][1]                                 # as the release's patient files do: the English name
         fields = [str(18 + int(rng.integers(0, 60))), '"%s"' % json.dumps([[name, 1.0]], ensure_ascii=False).replace('"', "'"),
                   "MF"[i % 2], name, '"%s"' % repr(found), found[0]]
         lines.append(",".join(fields))
