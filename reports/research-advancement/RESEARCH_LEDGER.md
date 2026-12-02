@@ -1202,3 +1202,19 @@ Daniel chose every pending recommendation ("do all recommendations waiting on me
   long-lived helpers). The specification is bound by SHA-256 in AUTHORIZATION.md section 12, and
   changing it would void the authorization by that section's terms, so the rule stands in
   memory and this ledger, not in the specification.
+
+### Operations, December 2, 2026, 3:50 to 4:05 PM EST: E2 and E7 main graphs installed
+
+- The SSH relogin of about 3:38 PM opened its master on the Tailscale host name, so status commands
+  now use daniel.escalante@hpg.rc.ufl.edu. S273 completed at 12:52 PM EST (13.981 GPU-hours); 8 of
+  E4's 13 replays are done and F0 to F4 run.
+- 03143dc deployed; pipeline/graph.json became graph_m3_main.json (E4 unchanged, then E2's main
+  graph written from e2-bench's report: 260.6 GPU-hours with the bench). The previous graph is kept
+  as pipeline/graph.e4-main.json.bak. The 4:00 PM cycle submitted all eleven E2 reader stages.
+- E7 amendment A4 code (1121d5d): config.n_scored caps DDXPlus at the first 200 of the 2,000
+  prepared, in prepare()'s order (ascending position in the official test file). Before accepting
+  that order, the class mix was checked from counts only: the first 200 cover 45 of 49
+  pathologies, total variation 0.197 from the 2,000's mix against 0.13 to 0.20 for five random
+  draws of 200; the file is not sorted by pathology. Main-stage estimates are the benches'
+  projections under A4 (213.8 GPU-hours). 1121d5d deployed and graph_m3_main.json reinstalled with
+  E7's main graph (51 stages); E7's download, prepare and six benches stay completed.
