@@ -25,6 +25,13 @@ A reader R is a panel name of config.READERS, loaded by tiicee.lm at its pinned 
 starting with "fake", which is tiicee.lm's FakeScorer. tiicee.lm, and with it torch and
 transformers, is imported only inside scorer() and build().
 
+Scored patients (amendment A4). prepare() lists every patient it prepared, DDXPlus's in ascending
+position in the official test file. Where the configuration names a number for a dataset
+(config.n_scored: DDXPlus, 200), the first that many of the list are scored and no reader sees the
+others. load_prepared() makes the cut, so collect, bench and analyze see the same patients. A kept
+patient keeps its place in the list, and with it its order, its fold and its draws. prepare() and
+what it writes are as they were: n_scored in prepare.json counts the patients prepared.
+
 Everything approved for export holds names, counts and numbers only (the export guard): a patient
 record never leaves the stage's private folder.
 """
@@ -124,11 +131,15 @@ def prepare(cfg: Config, files, out) -> dict:
     return summary
 
 
-def load_prepared(prepared, name: str) -> tuple:
-    """(Dataset, scored Patients, EmpiricalWorldModel) of one dataset, as prepare() left them."""
+def load_prepared(prepared, name: str, cfg: Config) -> tuple:
+    """(Dataset, scored Patients, EmpiricalWorldModel) of one dataset, as prepare() left them. The scored patients
+    are the first cfg.scored() of those prepare() listed, in its order: all of them unless cfg.n_scored names the dataset."""
     folder = Path(prepared) / name
     dataset = data.Dataset.from_dict(read_json(folder / "spec.json"))
-    return dataset, data.Patients.from_dict(read_json(folder / "patients.json")), empirical.load(dataset, folder / "empirical.npz")
+    listed = read_json(folder / "patients.json")
+    kept = cfg.scored(name, len(listed["ids"]))
+    patients = data.Patients.from_dict({key: per_patient[:kept] for key, per_patient in listed.items()})
+    return dataset, patients, empirical.load(dataset, folder / "empirical.npz")
 
 
 def scorer(reader: str):
@@ -164,7 +175,7 @@ def collect(cfg: Config, prepared, out, scorer, done=None, mark=None, halt=None)
     not marked again. Returns False if `halt` stopped it; the patient in hand is not kept.
     """
     for name in cfg.datasets:
-        dataset, patients, model = load_prepared(prepared, name)
+        dataset, patients, model = load_prepared(prepared, name, cfg)
         reader, w4 = build(scorer, dataset, cfg)
         folder = Path(out) / name
         folder.mkdir(parents=True, exist_ok=True)
@@ -238,7 +249,7 @@ def bench(cfg: Config, prepared, scorer, minutes: float, clock=time.monotonic, s
     counted = hasattr(scorer, "forwarded")
     report = {}
     for name in reversed(cfg.datasets):
-        dataset, patients, model = load_prepared(prepared, name)
+        dataset, patients, model = load_prepared(prepared, name, cfg)
         reader, w4 = build(scorer, dataset, cfg)
         deadline = clock() + 60.0 * minutes
         over = lambda: clock() > deadline or (stop is not None and stop())
@@ -313,7 +324,7 @@ def analyze(cfg: Config, prepared, records: dict, out) -> tuple:
     """
     datasets, found, content_free = {}, {}, {}
     for name in cfg.datasets:
-        dataset, patients, _ = load_prepared(prepared, name)
+        dataset, patients, _ = load_prepared(prepared, name, cfg)
         datasets[name] = (dataset, patients)
         for reader, folder in records.items():
             loaded = load_records(Path(folder) / name, patients)
@@ -384,7 +395,7 @@ def bench_stage(ctx):
 def main_stage(ctx):
     options, cfg = _options(ctx, "e7_main", reader=True)
     prepared = _bound(ctx, "prepared")
-    total = sum(entry["n_scored"] for entry in read_json(prepared / "prepare.json").values())
+    total = sum(cfg.scored(name, entry["n_scored"]) for name, entry in read_json(prepared / "prepare.json").items())
     model = scorer(options.reader)
 
     def mark(key, counts):

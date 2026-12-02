@@ -95,8 +95,9 @@ def build(cfg: Config, command: list, out, prepared, records: dict, code=REPOSIT
     for reader, folder in sorted(records.items()):
         path = Path(folder) / "reader.json"
         readers[reader] = json.loads(path.read_text()) if path.exists() else None
+    summary = json.loads((Path(prepared) / "prepare.json").read_text())
     written = {
-        "study_id": "TII-CEE-1", "experiment_id": "E7", "kind": "new_intervention_measurement", "amendments": ["A1", "A2", "A3"],
+        "study_id": "TII-CEE-1", "experiment_id": "E7", "kind": "new_intervention_measurement", "amendments": ["A1", "A2", "A3", "A4"],
         "written_at": now(), "command": [str(part) for part in command], "config": cfg.as_dict(),
         "seeds": {"seed": cfg.seed, "analysis_seed": cfg.analysis_seed},
         "decisions": {"track": "stateful", "scale_layer": "skipped_g2c_not_met", "cost_source": data.COST_SOURCE,
@@ -107,7 +108,10 @@ def build(cfg: Config, command: list, out, prepared, records: dict, code=REPOSIT
         "card": {"file": CARD, "sha256": sha256(code / CARD)},
         "authorization": [{"file": name, "sha256": sha256(code / name)} for name in AUTHORIZATION],
         "environment": {"python": sys.version.split()[0], "numpy": np.__version__, "platform": re.sub(r"\s+", "_", platform.platform())},
-        "data": json.loads((Path(prepared) / "prepare.json").read_text()),
+        # data is prepare()'s own summary, whose n_scored counts the patients prepared; n_scored here is how many
+        # of them this configuration scores (amendment A4)
+        "data": summary,
+        "n_scored": {name: cfg.scored(name, entry["n_scored"]) for name, entry in summary.items()},
         "readers": readers,
         "outputs": [{"file": name, "sha256": sha256(out / name), "bytes": (out / name).stat().st_size}
                     for name in ("cells.json", "verdict.json") if (out / name).exists()],

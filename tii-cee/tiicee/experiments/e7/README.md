@@ -2,9 +2,10 @@
 
 Loaders, the empirical world model, the per-patient measurement, the analysis and the pipeline stages
 for `reports/research-advancement/EXPERIMENT_CARDS/E7.md`, which is frozen and authoritative, with its
-amendments A1 (three datasets), A2 (descriptive first-decision-point coordinates) and A3 (the kill
-rule, and unit costs). This file says how the code reads the card where the card leaves a choice
-open. Nothing here changes a rule or a threshold of the card.
+amendments A1 (three datasets), A2 (descriptive first-decision-point coordinates), A3 (the kill
+rule, and unit costs) and A4 (DDXPlus: the first 200 of the 2,000 prepared patients are scored).
+This file says how the code reads the card where the card leaves a choice open. Nothing here
+changes a rule or a threshold of the card.
 
 E1 decided two things E7 follows (`tii-cee/results/E1/verdicts.json`): CEE-Read runs on the stateful
 track, and gate G2c is not met, so no CEE-Scale is applied. tau_B is still reported.
@@ -103,8 +104,9 @@ Measurement
     realized gain compares the corrected with the uncorrected update at the patient's own outcome.
 13. A row whose projection did not converge is left out of the gain means and counted (`converged`),
     as the audit card does; the raw update is carried there.
-14. "Training folds": five folds of the scored patients, stratified by class. A patient's secondary
-    predicted gain, gate thresholds and labeled temperature come from the other four.
+14. "Training folds": five folds of the prepared patients, stratified by class. A patient's secondary
+    predicted gain, gate thresholds and labeled temperature come from the scored patients of the
+    other four.
 15. The labeled temperature is fitted per test on the one-step tempered posterior and applied along
     the order by accumulating tempered increments. Its grid runs from 1/8 to 16.
 16. Content-free calibration divides the final raw belief by the reader's belief at the empty history.
@@ -135,10 +137,30 @@ Decision rule
     projections converged has no predicted gain, and the analysis stops and names it.
 24. `verdict.json` names every baseline as an approximation of the cited idea (`baselines`).
 
+## Scored patients (amendment A4)
+
+`e7-prepare` draws 2,000 patients of DDXPlus's official test split with seed 0 and lists them in
+`patients.json` in ascending position in the official test file, each with its random order of the
+tests and its fold. The first 200 of that list are scored, for the measurement and for the rollouts
+(`config.n_scored`); the other 1,800 stay in the file and no reader sees them. CKD and HCV are
+scored whole.
+
+- `stages.load_prepared` makes the cut, so the main stages, the bench and the analysis see the same
+  200 patients. `e7-prepare`, its files and the empirical model are as they were before A4.
+- A kept patient keeps its place in the list, and with it its order, its fold and the streams its
+  draws come from: its record is the one it would have had among the 2,000.
+- The folds were dealt over the 2,000. Among the 200 they are no longer equal in size, and a fold
+  can lack a class.
+- `prepare.json` still says `n_scored` 2,000 for DDXPlus: there it counts the patients prepared. The
+  manifest's own `n_scored` counts the patients scored, and a bench report's the patients its
+  projection is for. A projection is proportional to that number, so a bench report written
+  before A4 (`n_scored` 2,000) projects ten times what DDXPlus takes with 200.
+
 ## Cost
 
 One decision state reads every option of every remaining test, and DDXPlus has 223 tests, 49 classes
-and 2,000 patients over 8 steps. Each bench stage runs the main stage's own code for about three
+and 200 scored patients over 8 steps (2,000 before amendment A4, which the benches' projection
+led to; the card records it). Each bench stage runs the main stage's own code for about three
 minutes per dataset (`--minutes 3` in the graph), DDXPlus first. Slurm warns a job ten minutes
 before its limit, so a half-hour bench has twenty minutes: nine of scoring leave about ten to load
 the model. It writes, for its reader and each dataset:

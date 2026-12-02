@@ -92,7 +92,7 @@ def test_prepare_writes_what_every_later_step_reads(prepared, files):
     assert set(summary) == set(config.DATASETS) and json.loads((out / "prepare.json").read_text()) == summary
     export_guard.check_aggregate(summary)
     for name, entry in summary.items():
-        dataset, patients, model = stages.load_prepared(out, name)
+        dataset, patients, model = stages.load_prepared(out, name, CFG)
         fit, held = data.load(name, files / name, CFG)
         assert dataset == data.fit_encoding(fit, CFG) and patients == data.scored(dataset, held, CFG)
         assert (entry["n_fit"], entry["n_scored"], entry["n_tests"], entry["n_classes"]) == (len(fit.ids), len(held.ids), len(dataset.tests), len(dataset.classes))
@@ -131,7 +131,7 @@ def test_collect_is_resumable_per_patient_and_scores_no_one_twice(tmp_path, prep
             assert set(a.files) == set(b.files) and all(np.array_equal(a[k], b[k], equal_nan=True) for k in a.files)
     assert (whole / "hcv" / "content_free.npz").exists() and not list(parts.rglob(".*.npz"))
     assert stages.collect(CFG, out, parts, Model("fake_a"), mark=lambda key, counts: seen.append("again")) and "again" not in seen
-    dataset, patients, _ = stages.load_prepared(out, "hcv")
+    dataset, patients, _ = stages.load_prepared(out, "hcv", CFG)
     assert len(stages.load_records(whole / "hcv", patients)) == len(patients.ids)
     (parts / "hcv" / f"{patients.ids[0]}.npz").unlink()
     assert stages.load_records(parts / "hcv", patients) is None                           # a cell needs every scored patient
@@ -208,7 +208,7 @@ def test_a_bench_that_runs_out_of_time_has_timed_ddxplus(prepared, monkeypatch):
 def test_bench_reports_how_much_of_a_states_prompts_is_shared(prepared, monkeypatch):
     out, _ = prepared
     cfg = config.tiny(k=32)
-    dataset, patients, model = stages.load_prepared(out, "hcv")
+    dataset, patients, model = stages.load_prepared(out, "hcv", cfg)
 
     class Words:
         """A scorer whose tokens are words, so the counts can be read off the prompts."""
@@ -267,7 +267,7 @@ def test_manifest_keeps_only_what_the_export_guard_accepts(tmp_path, prepared):
                                  "code_repository_commit": "e16a7b59b1fd17f1615f3f51343eeb209cf45fc8"}      # the two sentences stay behind
     as_json = json.loads(json.dumps(written))
     assert {key: value for key, value in exported.items() if key != "costs"} == {key: value for key, value in as_json.items() if key != "costs"}
-    assert (written["study_id"], written["experiment_id"], written["amendments"]) == ("TII-CEE-1", "E7", ["A1", "A2", "A3"])
+    assert (written["study_id"], written["experiment_id"], written["amendments"]) == ("TII-CEE-1", "E7", ["A1", "A2", "A3", "A4"])
     assert written["card"]["sha256"] == hashlib.sha256((REPOSITORY / manifest.CARD).read_bytes()).hexdigest()
     assert [entry["file"] for entry in written["authorization"]] == list(manifest.AUTHORIZATION) and all(e["sha256"] for e in written["authorization"])
     bound = {entry["file"]: entry["sha256"] for entry in written["bound_files"]}
@@ -304,7 +304,9 @@ def test_resources_estimates_and_inputs_follow_the_card():
     benches = [s for s in gpu if s["command"][0] == "e7_bench"]
     assert sum(s["resources"]["time_hours"] for s in benches) <= 3 and sum(s["estimate_gpu_hours"] for s in benches) <= 3
     assert all(s["estimate_gpu_hours"] >= s["resources"]["time_hours"] for s in benches)  # a bench cannot outrun its estimate
-    assert sum(s["estimate_gpu_hours"] for s in main.stages) == 150 <= main.allowances["E7"]["allowance_gpu_hours"]
+    # Main estimates are the benches' projections under amendment A4 (graph notes), within the allowance.
+    assert sum(s["estimate_gpu_hours"] for s in main.stages) == pytest.approx(213.8)
+    assert sum(s["estimate_gpu_hours"] for s in main.stages) <= main.allowances["E7"]["allowance_gpu_hours"]
     assert main.allowances["E7"]["estimate_gpu_hours"] == 150
     prepared = "$TII/private/stages/e7-prepare/out"
     for reader in card.readers:
@@ -407,7 +409,7 @@ def test_the_stages_run_end_to_end_and_export_aggregates_only(study, monkeypatch
     assert written["costs"]["section"] == "4.2" and written["costs"]["code_repository_checked"] is True
     assert written["costs"]["code_repository_commit"] == data.COST_CITATION["code_repository_commit"]
     assert whole["costs"]["code_repository_finding"] == data.COST_CITATION["code_repository_finding"] and "code_repository_finding" not in written["costs"]
-    assert written["amendments"] == ["A1", "A2", "A3"]
+    assert written["amendments"] == ["A1", "A2", "A3", "A4"]
     assert export_guard.file_violations(s.paths) == []                                    # nothing but aggregates where the Mac reads
     exported = sorted(p.name for p in (s.paths.approved / "E7").iterdir())
     assert exported == ["bench_fake_a.json", "cells.json", "downloads.json", "manifest.json", "prepare.json",
@@ -477,7 +479,7 @@ def test_a_step_is_one_score_call_per_kind_through_tiicee_lm(prepared):
 
     out, _ = prepared
     cfg = config.tiny(k=32)
-    dataset, patients, model = stages.load_prepared(out, "ckd")
+    dataset, patients, model = stages.load_prepared(out, "ckd", cfg)
     scorer = FakeScorer(model_id="fake_a")
     reader, w4 = stages.build(scorer, dataset, cfg)
     assert tuple(reader.classes) == dataset.classes

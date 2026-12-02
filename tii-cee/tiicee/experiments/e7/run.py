@@ -58,7 +58,7 @@ def main(argv=None) -> int:
             print(f"  {entry['dataset']}/{entry['name']}: {entry['bytes']} bytes, SHA-256 {entry['sha256']}")
     elif args.step == "prepare":
         for name, entry in stages.prepare(cfg, args.data, work / "prepared").items():
-            print(f"  {name}: {entry['n_fit']} fitted on, {entry['n_scored']} scored, {entry['n_tests']} tests, "
+            print(f"  {name}: {entry['n_fit']} fitted on, {entry['n_scored']} prepared, {cfg.scored(name, entry['n_scored'])} scored, {entry['n_tests']} tests, "
                   f"{entry['drawn_tests']} of them drawn, {entry['options_max']} options at most")
     elif args.step == "bench":
         report = stages.bench(cfg, work / "prepared", stages.scorer(args.reader), args.minutes)

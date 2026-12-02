@@ -1,11 +1,12 @@
-"""Every parameter of E7 in one place. card() is the frozen card with amendments A1 to A3; tiny() is for tests only.
+"""Every parameter of E7 in one place. card() is the frozen card with amendments A1 to A4; tiny() is for tests only.
 
 Random streams are named by purpose, as in the twin (tiicee.twin.env.stream), and never shared:
 
     split        which patients are scored and which are fitted on: the 70/30 stratified split of a
-                 tabular set, the 2,000 scored DDXPlus patients, the DDXPlus fitting sample
-    behavior     each scored patient's one random order of the tests: stream(seed, behavior, dataset, patient)
-    fitting      the empirical model's random prefixes, and the five folds of the scored patients
+                 tabular set, the 2,000 DDXPlus patients prepared for scoring (amendment A4 scores
+                 the first 200 of them), the DDXPlus fitting sample
+    behavior     each prepared patient's one random order of the tests: stream(seed, behavior, dataset, patient)
+    fitting      the empirical model's random prefixes, and the five folds of the prepared patients
     montecarlo   the K draws of a predictive that cannot be enumerated: stream(seed, montecarlo, dataset,
                  patient, pairing, history), so that what is drawn at a history does not depend on what
                  was drawn before it; the bootstrap of every interval: stream(analysis_seed, montecarlo, key)
@@ -40,7 +41,11 @@ class Config:
     readers: tuple = tuple(READERS)
     seed: int = 0                                   # the card's seed 0: split, sample, orders
     train_fraction: float = 0.7                     # tabular sets: 70/30, stratified by class
-    n_eval: dict = field(default_factory=lambda: {"ddxplus": 2000})     # scored patients of the official test split
+    n_eval: dict = field(default_factory=lambda: {"ddxplus": 2000})     # patients of the official test split prepared for scoring
+    # Amendment A4 (December 2, 2026): of the patients prepared, the first this many are scored, in the order
+    # prepare() lists them; a dataset not named here is scored whole. n_eval stays 2,000: a seed-0 draw of 200
+    # is not a subset of the seed-0 draw of 2,000, and e7-prepare had run when this was decided.
+    n_scored: dict = field(default_factory=lambda: {"ddxplus": 200})
     n_fit: dict = field(default_factory=lambda: {"ddxplus": 20000})     # patients of the official training split fitted on
     horizon: dict = field(default_factory=lambda: {"ckd": 5, "hcv": 5, "ddxplus": 8})
     n_bins: int = 5                                 # at most five quantile bins per numeric test
@@ -59,6 +64,10 @@ class Config:
 
     def as_dict(self) -> dict:
         return asdict(self)
+
+    def scored(self, name: str, prepared: int) -> int:
+        """How many of a dataset's `prepared` patients are scored: the first n_scored[name] of them, or all."""
+        return min(prepared, self.n_scored.get(name, prepared))
 
 
 def card() -> Config:
