@@ -48,3 +48,21 @@ It authorizes pushing the committed study branch tii-cee-1/2026-11-13 to origin,
 the existing remote branch, and nothing else in section 9 or 11: no merge, force-push, tag or release,
 and no untracked or ignored file. Before the push the 43 files it adds were checked for patient
 identifiers, secrets and size; they hold code, synthetic-twin rows and aggregate records only.
+
+## Authorization of AUTHORIZATION_ADDENDUM_2.md and the choices of BLOCKED-003, BLOCKED-004 and REVIEW-008
+
+Daniel Escalante's statement in the launch session of December 2, 2026, at about 3:30 PM EST,
+recorded verbatim:
+
+> do all recommendations waiting on me
+
+The recommendations it answers were stated in the session immediately before it: raise E2's
+allowance to 300 GPU-hours (BLOCKED-003, choice 1); score 200 DDXPlus patients in E7 (BLOCKED-004,
+choice 1); start the section 8.5 repair (REVIEW-008) and the section 8.3 verification for gate G3
+now. The statement does not quote a hash. It authorizes the allowance that
+reports/research-advancement/AUTHORIZATION_ADDENDUM_2.md writes down, and the executing agent binds
+it to that file as committed:
+
+| File | Commit | SHA-256 |
+| --- | --- | --- |
+| reports/research-advancement/AUTHORIZATION_ADDENDUM_2.md | 4a317c168346917d6c8676fccaba7e6b7d6c9d1a | 089373b9c68f6a0fae3d2e9ecff50636e7ca3392786f1885b2600e0a975750b6 |
