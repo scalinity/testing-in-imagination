@@ -3,8 +3,8 @@
   "experiment_id": "E1",
   "phase": "phase 2: full run",
   "kind": "new intervention; evaluation provenance: exact (twin); CPU only",
-  "written_at": "2026-11-13T05:57:14-05:00",
-  "command": "python -m tiicee.experiments.e1.run manifest --config card --out results/E1 --figure results/figure1",
+  "written_at": "2026-11-16T19:53:05-05:00",
+  "command": "python -m tiicee.experiments.e1.run manifest --config card --out results/E1 --figure results/figure1 --phase phase 2: full run",
   "config": {
     "name": "card",
     "seeds": [
@@ -126,8 +126,8 @@
     "author": "Edwin Salcedo"
   },
   "code": {
-    "commit": "a4f34bdd156cbc5d5ea731685e6f0281caca5c19",
-    "bound_paths_commit": "a4f34bdd156cbc5d5ea731685e6f0281caca5c19",
+    "commit": "0d2c999708e7a7175868646528c548ceaa756c95",
+    "bound_paths_commit": "d12b2d73a3f7da7d5c6398690ba1a9c20fe695bc",
     "bound_paths_clean": true,
     "uncommitted": []
   },
@@ -139,7 +139,7 @@
     "tiicee/experiments/e1/cells.py": "7031c283f8465eb1bab0f3061c8135f54d82781387044f958a3fd0cb0ae276a2",
     "tiicee/experiments/e1/config.py": "e4eb1055ca61cac6c4b04df7090609d66d268536839c0d9383300350321a6654",
     "tiicee/experiments/e1/context.py": "17d6114a188bf1f16102769b49ea19e020df5059608fc5088a58954afbe3bfbd",
-    "tiicee/experiments/e1/figure1.py": "7f71f39dede402f843498fa54f8c5c866c75165dc1076dd5e0f40d5bd1d7a769",
+    "tiicee/experiments/e1/figure1.py": "47dcd9b07747a2048a765d93019036cf583e6cde5e4862c40fcb55d110c71df6",
     "tiicee/experiments/e1/filters.py": "1fd4ea8abde12959890a80bc426a63081e20f76c2e6a62d531f70fae60b0d8db",
     "tiicee/experiments/e1/heldout.py": "98c431f8eb5b68aa0ac7b76a664360596d757e973ec0631391afb4c6487a2839",
     "tiicee/experiments/e1/intervals.py": "dad9ac69b7806f70b25668e81e24ffa8f1b088ca67bde14436bc3f654ec0e791",
@@ -147,8 +147,8 @@
     "tiicee/experiments/e1/part_a.py": "19f89730ba8d7671fcaf67558cb3d348cccc6faa27595fded6c1d0354e27af03",
     "tiicee/experiments/e1/points.py": "63f4fa4bef1681f47c3695c9efce02271daf7e97a7838e91b0149c210ccb50ed",
     "tiicee/experiments/e1/reduced.py": "7e3eea7a630d04327ce2a26b769960a65acedd3f386aacf45bb0d84e2f95f634",
-    "tiicee/experiments/e1/rules.py": "1e5674434e8272651df2eba35c09944f88fdcd0bcca2f5a77c50f33b1a94459c",
-    "tiicee/experiments/e1/run.py": "1032a87f76ebc5339115ae8da6b325bb647e2a66f847283e26d82d16b19afb42",
+    "tiicee/experiments/e1/rules.py": "79c8ce9d606aa50b5edb3eedb68711c52566bb9deeed203e5d4b0f52371dc2fa",
+    "tiicee/experiments/e1/run.py": "3c3b4da1f50d1e39cc6c56929c11998816bda49bae471fd1bca9e3a9f0a7ca78",
     "tiicee/experiments/e1/tables.py": "60977df521500762880e2eb61c892fb6eda4129a47cb60ad0d2e8e7a1ad9cd1d",
     "tiicee/experiments/e1/tree.py": "dffb039bcfef0b20456ad91ff48bbc6b70e9e66dbe364a91b24e90b20fefa36d",
     "tiicee/twin/__init__.py": "9f179bbb8c3441bde8de3ad176105472ec4d748e12389a94b77463867db6c8fd",
@@ -166,9 +166,9 @@
     "tiicee/cee/gate.py": "aed882ba744a22e9d4ce13b84c511b800fd45f391b8363b4b201f9297d7b4b26",
     "tiicee/cee/identity.py": "920b465083cd3bc5a43e7718b7f2600cb2a7596fd6dd810ca5003f47c2b7f47c",
     "tiicee/cee/measures.py": "5f8e84a1f98afdbafe1d1e5593027aaf8f84f5f0f720c1b3a549a8848f2f352b",
-    "tiicee/cee/multistep.py": "b1de81aaaed2c367850a2593848dfdfd653b11a98bcb420f74cfc36c946c1966",
-    "tiicee/cee/scaling.py": "a5e0d92aef221fe4c17263c12f8f2087a7d7bb57f66b076fca340426e894850d",
-    "tiicee/cee/tracks.py": "40387d17bf1b7a83d3f8cd209199dabff8764bfdedb80ead905b42f5959cb670",
+    "tiicee/cee/multistep.py": "2c2b98ac5ddfbd1524ad1fe0e0343db3966ade01be135cd5bbe0c3c3f77b7ec8",
+    "tiicee/cee/scaling.py": "b29aac6c45ab40660de44de2db670b590c04b9c83233395af4ef0e5ef18f2b0c",
+    "tiicee/cee/tracks.py": "ec7eb92a5c0b36f7b280e800f5b4d272d42edf13e77aa9583b9b3f2e130c0b59",
     "tiicee/stats/__init__.py": "9cbd278474b1905ddc3ad0d4d1d8996cba6f8ad093e67c5ebf5dd625d72e58f1",
     "tiicee/stats/_resample.py": "c309f190b163a503f71f2f2098222c26106ca090215a7d84dc69cb162c3c9250",
     "tiicee/stats/holm.py": "81f368637347534c7ced02e9d7d6770f88117bbeea38302a5dd97bd8a7d96b5c",
@@ -5372,12 +5372,11 @@
     "A": 542.8041237480938
   },
   "files": {
-    "verdicts.json": "d7d8c8e170efc403815b4150255d50a0e1734440818255ed58f7c8ca73f8d890",
+    "verdicts.json": "3b5767008b15ff63c538d8e6e8192bd40837f738e080f3505076081e7401edd4",
+    "c_intervals.json": "203700812c9e729f7c55da22b31aca3a51b5a894d5648509e06e48e85eb948d4",
     "figure1_notes.json": "e1404393b6ed5b89131a5ada794e70806fbcbcf2fd89d560f5a635a232e080fd",
     "regime_map.json": "59a85ff8058b0bc4bcfa0d7eeb76b9a290950b764dc0f4746d3928a11933bf98",
     "regret_attribution.json": "c8ca409660a1964174628176d157c46146266c9a543cf640107d1a175c4043d6"
   },
-  "pending": [
-    "pending interval: part C's bootstrap (c-intervals) has not been run"
-  ]
+  "pending": []
 }

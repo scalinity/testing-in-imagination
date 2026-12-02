@@ -1,6 +1,6 @@
 # STATUS, study TII-CEE-1
 
-Updated November 16, 2026, about 9:50 AM EST. Times are US Eastern.
+Updated November 16, 2026, about 7:55 PM EST. Times are US Eastern.
 
 ## 1. Where the study is
 
@@ -15,16 +15,17 @@ Updated November 16, 2026, about 9:50 AM EST. Times are US Eastern.
   admission at every step as the uninterrupted run. Launch check 7.4a is
   accepted: 240 of 240 final answers and digests match (LAUNCH_CHECKS.md). REVIEW-001 (for E3) and
   REVIEW-008 (for E5) are not started.
-- M2: E0 COMPLETED, PASS. E1 COMPLETED at a4f34bd except the E1-C interval: the Mac stopped it at
-  about 9:08 PM EST on November 13 for low memory, and it runs again on HiPerGator since 10:18 AM EST
-  (job 51313205, cai6734-b, from an exact export of a4f34bd; about 20 hours or more). G2b MET (projection repairs drift); G2c NOT MET (CEE-Scale stays in the twin;
-  charts get projection only, stateful track). G2a waits for E1-C. D-REGIME's coordinate (tau_B at
+- M2: E0 COMPLETED, PASS. E1 COMPLETED at a4f34bd: the E1-C interval (job 51313205) completed at
+  7:10 PM EST November 16. E1-C is not supported and not killed: the Spearman gap is 0.188
+  [0.187, 0.189], below the 0.20 margin, and the matched pair differs. G2a MET
+  (GATE_DECISIONS/G2a.md): the measurement tier (E2, E4, E7) is released. G2b MET (projection repairs drift); G2c NOT MET (CEE-Scale stays in the twin;
+  charts get projection only, stateful track). D-REGIME's coordinate (tau_B at
   the first decision point) is VALIDATED in the twin under W0 and W2 (RESEARCH_LEDGER.md, "D-REGIME
   validation"); for the twin's readers the ordering is an identity. The two open questions are
   decided ("D-REGIME decisions"): E2's scale call is read against R0 with a band of log(1.01), and
   E2, E4 and E7 are amended. The extension with result-dependent readers is SUPPORTED under W0 and
   W2 ("D-REGIME extension"), with a residual dependence on outcome frequencies reported.
-- Experiments: E0 COMPLETED; E1 COMPLETED except E1-C; E8, E9 and E10: every stage COMPLETED; all twelve
+- Experiments: E0 COMPLETED; E1 COMPLETED; E8, E9 and E10: every stage COMPLETED; all twelve
   trainings finished their first parts overnight; their second parts failed at import from 4:18 AM
   EST because graph m4 listed a module their code exports lack, and they stood idle until the fix
   (graph_training_m6.json, 04513dc) and the reinstalled watcher resubmitted them at 1:45 PM EST
@@ -34,13 +35,13 @@ Updated November 16, 2026, about 9:50 AM EST. Times are US Eastern.
   is not yet tabulated;
   E11 SKIPPED (accepted gap, not run); all others PLANNED.
 - Scientific outcome: NOT EVALUATED for every experiment.
-- Open BLOCKED items: none. Accepted gap: BLOCKED-002, no independent cohort, so E11 does not run
+- Open BLOCKED items: BLOCKED-003 (E2's bench projects 257.1 GPU-hours against 200) and
+  BLOCKED-004 (E7's benches project 2,093 against 300), opened December 1, 2026. Accepted gap: BLOCKED-002, no independent cohort, so E11 does not run
   (accepted by Daniel November 13, 2026). BLOCKED-001 is closed.
 - AI workers: the Cloudflare 403 of 4:47 AM was cleared by a fresh login. Fable 5.2 workers are at
   their weekly limit until November 18, 5 AM EST; the lead session and the HiPerGator watcher are
   unaffected.
-- Next executable actions: when E1-C ends, its
-  c_intervals.json comes back, the rules and manifest are re-run and G2a is evaluated; E2's analysis
+- Next executable actions: the code for E2, E4 and E7, which none of them has yet. E2's analysis
   code (the relative scale call, the W4 rules and the per-result-kind slopes of amendment A1);
   E8 and E9's per-seed validation T5 of V0 and V1 (descriptive); REVIEW-001 and REVIEW-008. The
   watcher retired its scrontab entry when its graph completed (5:30 AM EST, November 15); the next
@@ -109,28 +110,15 @@ Updated November 16, 2026, about 9:50 AM EST. Times are US Eastern.
 
 ## 5. Running and queued jobs
 
-| Stage | Job ID | Account | State | Since |
-|---|---|---|---|---|
-| E1-C interval (outside the graph) | 51313205 | cai6734-b | RUNNING | Nov 14, 10:18 AM EST |
-| E1-C interval, backup (outside the graph) | 51586271 | cai6734 | RUNNING | Nov 16, 12:41 PM EST |
-
-E1-C's limit is 3 days, ending 10:19 AM EST November 17, on burst QOS cai6734-b (4-day maximum). Its
-c-intervals stage keeps both bootstraps in memory and writes c_intervals.json only at the end, so a
-timeout loses all of it. A user cannot raise a running job's limit (`scontrol update ... TimeLimit=4-00:00:00`
-returned "Access/permission denied" at 9:06 AM EST November 16). Backup 51586271 runs the same command
-from the same export and cells on the investment QOS cai6734 (1 CPU, 16 GB, 7 days; E1-C's peak is 5.9 GB),
-writing to e1c/out-backup so the two never share a file. Whichever finishes second is cancelled. CPU only:
-no GPU-hours.
-UFRC request 85688 ("Time extension for job 51313205", submitted 9:22 AM EST November 16, status New)
-asks an administrator to raise E1-C's limit to the QOS maximum of 4 days.
-Granted by UFRC at 9:37 AM EST; at 9:45 AM EST E1-C's limit reads 4-00:00:00, so it now ends 10:19 AM EST November 18. The backup
-waited on class memory until 12:41 PM EST November 16, then started on c0704a-s4; it covers the case
-that E1-C needs longer than 4 days, and its own 7-day limit ends 12:41 PM EST November 23.
+None. E1-C (51313205) completed with exit 0 at 7:10 PM EST November 16 after 2 days 8 h 51 min.
+Its c_intervals.json is in tii-cee/results/E1/, and its SHA-256 matches the HiPerGator copy. The
+backup 51586271 had written nothing and was cancelled at 7:53 PM EST. Both were CPU only, with no
+GPU-hours.
 
 Every attempt so far: RESEARCH_LEDGER.md section 5.
 Every stage of the training graph has completed: at its 5:30 AM EST cycle on November 15 the
 watcher recorded "study completed" (44 of 44 stages) and disabled its own scrontab entry, its only
-line. E1-C runs outside the graph and is unaffected. All twelve second parts completed from 9:54 PM to
+line. All twelve second parts completed from 9:54 PM to
 3:52 AM EST, each following its plan; each policy's rollout (1 GPU, 4 CPUs and 16 GB for up to 2
 hours; 15 to 76 minutes) and probe (3 to 9 minutes) followed, all twelve probes conform under D-PROBE
 amendment A1, and E10's cohort-X check found cohort X intact (RESEARCH_LEDGER.md, "Operations,

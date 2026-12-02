@@ -23,6 +23,65 @@ resolution here with the date; it is never deleted.
   session; both statements are recorded verbatim in SIGNATURE.md and bound to the addendum's
   SHA-256. GPU work may use 16 GPUs at once, 8 on each of `cai6734` and `cai5724`.
 
+## BLOCKED-003: E2's measured cost exceeds its allowance (opened December 1, 2026)
+
+- What waits: E2's main runs, all nine readers. Nothing else waits.
+- Why it is blocked: the bench (job 53713552, 0.492 GPU-hours) projects 257.1 GPU-hours against
+  an allowance of 200 (estimate 90): 194.5 for the logit readout of models 1 to 9 and 62.7 for the
+  verbalized readout of models 4 and 9. No model's tree scoring conforms to its plain scoring
+  (mean gap 0.053 to 0.140 nats against 0.05; largest gap 0.26 to 1.89 against 0.5), so every
+  model is scored on the plain path, which is the reference and the slower one. AUTHORIZATION.md
+  section 4 forbids a submission that would exceed the allowance. The bench's other checks pass:
+  no clock changes on any model; unread share 0.0016 for model 4 and 0 for model 9.
+- Choices:
+  1. Raise E2's allowance to 300 GPU-hours and run as benched (plain scoring throughout).
+     Recommended: the measurement is unchanged, and E4's projection of 210.6 against 400 leaves
+     the study total well inside 2,810.
+  2. Drop the verbalized readout of models 4 and 9: 194.5 GPU-hours, inside 200 with 5.5 to spare,
+     which a single failed job could consume. Loses E2's logit-versus-verbalized comparison.
+  3. Loosen the tree tolerance so tree scoring is used. Not recommended: the tree path moves
+     beliefs by up to 0.27 in total variation (model 2), which would enter every reading.
+- Status: CLOSED December 2, 2026, 3:37 PM EST. Daniel chose choice 1 ("do all recommendations
+  waiting on me", SIGNATURE.md). E2's allowance is 300 GPU-hours under AUTHORIZATION_ADDENDUM_2.md;
+  E2 card amendment A4 records it. E2 runs as benched.
+
+## BLOCKED-004: E7's measured cost exceeds its allowance (opened December 1, 2026)
+
+- What waits: E7's main runs, all six readers. Nothing else waits.
+- Why it is blocked: the six benches (1.000 GPU-hours together) project 2,093 GPU-hours against an
+  allowance of 300 (estimate 150). DDXPlus is almost all of it, because the reader-as-sampler
+  pairing scores every option of every remaining evidence question at every state: about 87,000
+  to 118,000 continuation tokens per state against about 400 to 530 for HCV or CKD, which cost
+  under 0.2 GPU-hours per reader together.
+
+  | Reader | DDXPlus measurement | DDXPlus rollouts | Total |
+  |---|---|---|---|
+  | m1 SmolLM2-1.7B | 29.6 | 59.3 | 89.0 |
+  | m2 granite-3.3-2b | 45.8 | 146.4 | 192.4 |
+  | m4 OLMo-2-7B | 60.4 | 199.6 | 260.1 |
+  | m6 granite-3.3-8b | 86.2 | 292.8 | 379.1 |
+  | m8 phi-4 | 92.0 | 311.8 | 404.1 |
+  | m9 OLMo-2-32B | 171.0 | 597.4 | 768.6 |
+  | Total | 485.0 | 1,607.3 | 2,093.3 |
+
+  Rollouts of m2 to m9 completed no patient in the bench and use the bound of 28 states per
+  patient; m1's completed patient used 19, so those rollout figures may be about a third high.
+  No model changed clocks.
+- Choices (each an amendment to the E7 card):
+  1. Score 200 of the 2,000 sampled DDXPlus patients (the first 200 of the seed-0 sample), for
+     measurement and rollouts: about 210 GPU-hours. Recommended: DDXPlus then has as many patients
+     as HCV (184) and CKD (120), the decision rule bootstraps datasets before patients, and every
+     cell and baseline is kept.
+  2. Measurement only on DDXPlus, rollouts kept on HCV and CKD: about 486 GPU-hours. Over the
+     allowance alone; fits with 1,000 patients (about 243).
+  3. Drop reader 9: about 1,325 GPU-hours. Over the allowance alone.
+  4. Raise the allowance to cover the full design (about 1,500 to 2,100 GPU-hours). Not
+     recommended: it would take most of the study's remaining 2,810.
+  5. Sample the outcome options instead of enumerating them: needs new code and its review.
+- Status: CLOSED December 2, 2026, 3:37 PM EST. Daniel chose choice 1 ("do all recommendations
+  waiting on me", SIGNATURE.md). E7 card amendment A4: the first 200 of the 2,000 sampled DDXPlus
+  patients are scored, about 210 GPU-hours within the allowance of 300.
+
 # Accepted gaps
 
 Limits Daniel has accepted for the study. Nothing waits on them and they are not requests; each is

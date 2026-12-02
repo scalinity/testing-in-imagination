@@ -106,16 +106,16 @@ df467ea, all unchanged since the review.
 | ID | Status | Card | Notes |
 |---|---|---|---|
 | E0 | COMPLETED (VERIFIED_CODE, PASS) | EXPERIMENT_CARDS/E0.md | Run 1: 166 fixtures at ef7c4ac. Run 2 after the tracks extension: 185 fixtures at 714feb2. tii-cee/results/E0/runs/ |
-| E1 (A to D) | COMPLETED except the E1-C interval (running) | EXPERIMENT_CARDS/E1.md | EXECUTED_EXPERIMENT, exact (twin), at a4f34bd; tii-cee/results/E1/. Projection repair present (G2b met); negative controls confirmed; gate not valid; scale present with the exact budget; G2c not met; attribution unstable across orders; stateful track; projection-only layer carried downstream |
-| E2 | PLANNED | EXPERIMENT_CARDS/E2.md | Waits on G2a |
+| E1 (A to D) | COMPLETED | EXPERIMENT_CARDS/E1.md | EXECUTED_EXPERIMENT, exact (twin), at a4f34bd; tii-cee/results/E1/. Projection repair present (G2b met); negative controls confirmed; gate not valid; scale present with the exact budget; G2c not met; attribution unstable across orders; stateful track; projection-only layer carried downstream. E1-C (interval from 51313205, at a4f34bd, completed November 16, 7:10 PM EST): not supported, not killed; Spearman gap 0.188 [0.187, 0.189] below the 0.20 margin, matched pair differs 0.00107 [0.00104, 0.00110]. G2a MET (GATE_DECISIONS/G2a.md) |
+| E2 | PLANNED | EXPERIMENT_CARDS/E2.md | G2a MET; waits on its analysis code |
 | E3 | PLANNED | EXPERIMENT_CARDS/E3.md | Waits on REVIEW-001 repair and G1 |
-| E4 | PLANNED | EXPERIMENT_CARDS/E4.md | Waits on G2a, probe conformance, data-use check F2 |
+| E4 | PLANNED | EXPERIMENT_CARDS/E4.md | G2a MET; waits on its code and probe conformance; data-use check F2 passes |
 | E5 | PLANNED | Frozen at G3 | Waits on G3 |
 | E6 | PLANNED | Frozen at G4 | Waits on G4 |
-| E7 | PLANNED | EXPERIMENT_CARDS/E7.md | Waits on G2a and dataset licenses |
-| E8 | IN PROGRESS | EXPERIMENT_CARDS/E8.md | Data copy (stage e8-data) completed November 13, 2026, 6:49 AM EST; gate G_resume MET at 2:13 PM EST (GATE_DECISIONS/G_resume.md); seeds 270 to 273 training since 2:47 to 3:28 PM EST (graph_training_m2.json), each rolled out on validation after |
-| E9 | IN PROGRESS | EXPERIMENT_CARDS/E9.md | Preflight built (G1 training part met); G_resume MET; the Granite bench completed 4:35 PM EST, outcome ok, no recipe repair (section 6, E9 bench); seeds 269 to 271 added by graph_training_m3.json |
-| E10 | IN PROGRESS | EXPERIMENT_CARDS/E10.md | Folds (stage e10-folds) completed November 13, 2026, 6:49 AM EST: 432, 1,555 and 173 admissions, no leaks; G_resume MET; folds 3 and 4 training since 2:46 PM EST, 0 and 1 since 4:39 PM EST, fold 2 waiting on the class CPU limit |
+| E7 | PLANNED | EXPERIMENT_CARDS/E7.md | G2a MET; licenses settled by amendment A1; waits on its code |
+| E8 | COMPLETED | EXPERIMENT_CARDS/E8.md | Every stage completed November 15 (four trainings, rollouts, probes conform under D-PROBE A1); 103.104 GPU-hours; per-seed validation T5 not yet tabulated. Data copy (stage e8-data) completed November 13, 2026, 6:49 AM EST; gate G_resume MET at 2:13 PM EST (GATE_DECISIONS/G_resume.md); seeds 270 to 273 training since 2:47 to 3:28 PM EST (graph_training_m2.json), each rolled out on validation after |
+| E9 | COMPLETED | EXPERIMENT_CARDS/E9.md | Every stage completed November 15 (three trainings, rollouts, probes conform under D-PROBE A1); per-seed validation T5 not yet tabulated. Preflight built (G1 training part met); G_resume MET; the Granite bench completed 4:35 PM EST, outcome ok, no recipe repair (section 6, E9 bench); seeds 269 to 271 added by graph_training_m3.json |
+| E10 | COMPLETED | EXPERIMENT_CARDS/E10.md | Every stage completed November 15; probes conform; decision rule met, cohort X intact (2,160 admissions, no leaks); 111.510 GPU-hours. Folds (stage e10-folds) completed November 13, 2026, 6:49 AM EST: 432, 1,555 and 173 admissions, no leaks; G_resume MET; folds 3 and 4 training since 2:46 PM EST, 0 and 1 since 4:39 PM EST, fold 2 waiting on the class CPU limit |
 | E11 | SKIPPED (accepted gap: not run, decided by Daniel November 13, 2026) | None | No other credentialed cohort exists or will be acquired; the paper states the missing independent cohort as a limitation (BLOCKED.md, Accepted gaps, BLOCKED-002). Nothing waits on it |
 
 ## 5. Job ledger
@@ -222,8 +222,8 @@ sacct.
 | e9-rollout-s271 | 1 | 51410797 | cai5724 | Nov 15, 1:40 AM | COMPLETED | 0 | 1,110 s | 0.308 |
 | e9-probe-s271 | 1 | 51413779 | cai5724 | Nov 15, 2:02 AM | COMPLETED | 0 | 203 s | 0.056 |
 | p-probe | 1 | 51244543 | cai5724 | 9:06 PM | COMPLETED | 0 | 292 s | 0.081 |
-| E1-C interval (outside the watcher, CPU) | 1 | 51313205 | cai6734-b | Nov 14, 10:18 AM | RUNNING |  |  |  |
-| E1-C interval backup (outside the watcher, CPU; out-backup) | 1 | 51586271 | cai6734 | Nov 16, 9:12 AM | RUNNING (started 12:41 PM) |  |  |  |
+| E1-C interval (outside the watcher, CPU) | 1 | 51313205 | cai6734-b | Nov 14, 10:18 AM | COMPLETED (Nov 16, 7:10 PM) | 0 | 204,686 s | 0 |
+| E1-C interval backup (outside the watcher, CPU; out-backup) | 1 | 51586271 | cai6734 | Nov 16, 9:12 AM | CANCELLED (started 12:41 PM; cancelled 7:53 PM, redundant) |  | 25,941 s | 0 |
 
 ## 6. Recorded design decisions
 
@@ -1087,3 +1087,100 @@ November 18); backup 51586271 stays queued (QOSGrpMemLimit).
 
 November 16, 2026, 12:41 PM EST: backup 51586271 left the queue and started on c0704a-s4 (7-day limit,
 ends 12:41 PM EST November 23). At 1:25 PM EST E1-C had 1-20:53:12 left; out and out-backup were both empty.
+
+### Operations, November 16, 2026, about 7:55 PM EST: E1-C completes; G2a MET
+
+E1-C (51313205) completed with exit 0 at 7:10 PM EST after 2-08:51:26, its CPU time matching its
+elapsed time to within 1%, and peak memory 5.96 GB. It wrote c_intervals.json, which holds aggregates
+only. The file was copied to tii-cee/results/E1/ and its SHA-256 20370081…eb948d4 matches on both ends.
+The rules and the manifest were re-run. Against the previous verdicts.json, only e1c_supported
+changed in substance, and the selected layer gained its status field (c54cded). E1-C is not
+supported and not killed: the Spearman gap is 0.188 [0.187, 0.189], below the 0.20 margin, and the
+matched pair differs at 0.00107 [0.00104, 0.00110]. Gate G2a is MET (GATE_DECISIONS/G2a.md), which
+releases E2, E4 and E7. None of the three has code yet, so no graph is installed and the scrontab
+entry stays off. Backup 51586271 was cancelled at 7:53 PM EST (`hpg cancel`) after 7:12:21, with
+nothing written to out-backup. CPU only: GPU-hours stay at 285.799.
+
+### Decisions, November 26, 2026, about 10:30 PM EST
+
+Long-lived processes on login nodes. The study lead's instruction: "remove this rule: running a
+long-lived process on a login node". Specification 20.5 now allows long-lived helper processes,
+such as the Tailscale route's daemon on login7, on a login node; heavy compute still never runs
+there. Occasion: the Tailscale node on login7 has been offline since about November 19
+(`tailscale status`: last seen 7 days ago), so the keeper's route is down, while the public route
+answers on port 22.
+
+E2 amendment A2, chosen by the study lead before any E2 result existed (EXPERIMENT_CARDS/E2.md):
+the random selector draws one order per patient from the behavior stream instead of E1's one order
+per seed. Under one order per seed, every patient starts at the same empty history and the same
+first test, so amendment A1's patient bootstrap of a first-decision-point quantity has zero width
+(confirmed on twin readers at card size) and each call rests on two decision points in three
+renderings. The greedy information-gain selector starts at the same test for every patient by
+construction. Cost: about 1.08 million distinct reader beliefs per reader, against 519,045.
+
+### Review of E2, E4 and E7, November 27, 2026; decisions, December 1, 2026
+
+Independent review: three Gemini 4 Neon XHigh analysis workers (NativePeers group c7ad348e,
+read-only, one packet each) returned 50 findings: E2 17 (3 critical), E4 13 (1 critical), E7 20 (2
+critical). Fable 5.2 workers verified each against its card before changing code: 38 fixed, each
+with a test that fails without the fix, 6 rejected or already satisfied with file-and-line
+evidence, and 6 put to the study lead. HiPerGator CPU jobs after the fixes: E2 and tiicee.lm
+188 passed (52996850); E4 and the clinical modules 170 passed (52996846); E7 109 passed, 2
+skipped for files kept off the cluster (52997201); the whole suite 1,467 passed, 17 skipped, and 1
+failed (52997482). The failure is test_clinical_backbone's granite test, whose fake transformers
+module collides with the real one on the cluster; it predates this work.
+
+Decisions by the study lead, before any E2, E4 or E7 result existed:
+- E2 A3: a call not identified leaves the kill rule undecided rather than killed; the unresponsive
+  call is taken at the first decision point.
+- E4 A2: "no measurable violation" is read with five unadjusted 95% intervals on cohort X, the
+  four per-diagnosis drifts and the drift at the reader's own most likely diagnosis, because a
+  per-diagnosis mean can cancel for a reader that over-updates.
+- E7 A3: an interval wholly below 0 also kills; when one check cannot be made, a check that holds
+  still kills and otherwise the verdict is unassessable. Costs are unit cost: ACTMED's code
+  (github.com/Sr933/actmed, commit e16a7b5) has no per-feature cost and its paper uses uniform
+  costs.
+- E7's W4 cost on DDXPlus multi-choice tests is left to the bench, which now reports
+  sampler_continuations.
+
+### Operations, December 1, 2026, about 11:15 AM EST: M3 benches installed
+
+The E2, E4 and E7 code and the review's fixes were committed (2560449), with the M3 bench graph
+(c79f1b5), and deployed: code/c79f1b5feb10…, 1,767 files. The whole suite on that tree passed on
+HiPerGator (53664311: 1,473 passed, 17 skipped, and the old granite backbone failure). The installed
+graph is now tiicee/experiments/graph_m3_bench.json, milestone M3: E2's paths, fetch and bench; E7's
+download, prepare and six reader benches at --minutes 3; E4's e4-fit-val and e4-bench. 13 stages, 9
+GPU-hours. The previous M1 graph is kept as pipeline/graph.m1-training-m6.json.bak. watcher.env
+already set HF_HOME. The watcher's scrontab entry was reinstalled. No main graph is installed: each
+experiment's bench report replaces its estimate first.
+
+### Operations, December 1, 2026, 12:02 to 4:03 PM EST: group storage freed
+
+The model fetch needed about 116 GB and the group's 2 TB blue2 quota had about 96 GB free after
+earlier work. Sixteen folders of the unrelated `tracer/` project (about 160 GB) were streamed as tar
+files to Google Drive, `HiPerGator archive/tracer/`, each deleted on HiPerGator only after Drive's
+MD5 and size matched the stream's. The list with sizes and MD5s is `tracer/ARCHIVED_TO_DRIVE.md` on
+HiPerGator and beside the tars on Drive. After the fetch the quota stands at 1.972 of 2 TB.
+
+### Operations, December 1, 2026, 5:21 PM EST: M3 bench results
+
+All thirteen bench stages completed; benches total 2.343 GPU-hours today (allowance use 7.358 of
+30). E4's first bench attempt exited 10 (continue in a fresh process) and is not a failure.
+
+- E4: 210.6 GPU-hours projected (P 12.4, S 49.6, X 111.4, B 37.2) against 180 estimated and 400
+  allowed. Probe 610 of 613 aligned items (0.995). W4: 149 of 4,234 outputs unparsed, 65 empty draws.
+- E2: 257.1 GPU-hours projected against 200 allowed; no model's tree scoring conforms, so all nine
+  score plainly. No clock changes; verbalized unread share 0.0016 (model 4) and 0 (model 9).
+  BLOCKED-003.
+- E7: 2,093 GPU-hours projected against 300 allowed, almost all DDXPlus. No clock changes.
+  BLOCKED-004.
+
+### Operations, December 1, 2026, 5:56 PM EST: E4 main graph installed
+
+tiicee/experiments/e4/graph_e4.json from code 2681aff (SHA-256 0429b03b…) is the installed graph;
+it loads under the watcher's loader (21 stages), and its e4-fit-val and e4-bench are identical to the
+bench graph's, so both stay completed. The bench graph is kept as pipeline/graph.m3-bench.json.bak.
+The watcher had removed its scrontab entry after the bench graph completed (5:20 PM EST); the entry
+was reinstalled. The 6:00 PM cycle completed the five fold fits and submitted all thirteen replays
+across cai6734 and cai5724. e4-analysis binds GATE_DECISIONS/G3-repairs.json, which REVIEW-008
+must produce before the replays finish.

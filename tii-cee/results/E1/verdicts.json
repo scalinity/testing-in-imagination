@@ -372,9 +372,41 @@
   "verdict": true
  },
  "e1c_supported": {
-  "status": "incomplete",
-  "verdict": null,
-  "note": "pending interval: part C's bootstrap (c-intervals) has not been run"
+  "status": "evaluated",
+  "verdict": false,
+  "margin_met": false,
+  "matched_pair_differs": true,
+  "killed": false,
+  "spearman_difference": {
+   "estimate": 0.18840543767163404,
+   "ci": [
+    0.18744075824023207,
+    0.1893661610090251
+   ],
+   "level": 0.95,
+   "n_boot": 10000,
+   "valid_resamples": 10000,
+   "status": "assessed",
+   "method": "percentile bootstrap of a difference of Spearman correlations, units resampled with all their rows within strata",
+   "rho_a": 0.21015200561254116,
+   "rho_b": 0.021746567940907124,
+   "n_units": 40000,
+   "n_rows": 35840000
+  },
+  "matched_pair": {
+   "estimate": 0.0010729265802548041,
+   "ci": [
+    0.0010441133345845562,
+    0.0011011851141720808
+   ],
+   "level": 0.95,
+   "n_boot": 10000,
+   "valid_resamples": 10000,
+   "status": "assessed",
+   "method": "paired percentile bootstrap over units within strata",
+   "n_units": 40000,
+   "n_rows": 5120000
+  }
  },
  "variant_selection": {
   "status": "evaluated",
@@ -531,6 +563,7 @@
   "interval_caveat": "The specified 95% percentile bootstrap over twenty seeds has simulated coverage of about 92% for normal and 90% for skewed differences, so a verdict that rests on it runs slightly liberal. The method is the card's and is not changed."
  },
  "selected_layer": {
+  "status": "evaluated",
   "track": "stateful",
   "scale": null,
   "budget": null,
@@ -1655,6 +1688,7 @@
      "interval_caveat": "The specified 95% percentile bootstrap over twenty seeds has simulated coverage of about 92% for normal and 90% for skewed differences, so a verdict that rests on it runs slightly liberal. The method is the card's and is not changed."
     },
     "selected_layer": {
+     "status": "evaluated",
      "track": "stateful",
      "scale": null,
      "budget": null,
@@ -2053,6 +2087,7 @@
      "interval_caveat": "The specified 95% percentile bootstrap over twenty seeds has simulated coverage of about 92% for normal and 90% for skewed differences, so a verdict that rests on it runs slightly liberal. The method is the card's and is not changed."
     },
     "selected_layer": {
+     "status": "evaluated",
      "track": "stateful",
      "scale": null,
      "budget": null,
@@ -2451,6 +2486,7 @@
      "interval_caveat": "The specified 95% percentile bootstrap over twenty seeds has simulated coverage of about 92% for normal and 90% for skewed differences, so a verdict that rests on it runs slightly liberal. The method is the card's and is not changed."
     },
     "selected_layer": {
+     "status": "evaluated",
      "track": "stateful",
      "scale": null,
      "budget": null,
