@@ -888,7 +888,7 @@ def test_status_json_has_the_shape_of_the_data_contract(study):
     assert status["experiments"] == [
         {"id": "benches", "status": "COMPLETED", "estimate_gpu_hours": 10, "allowance_gpu_hours": 30, "spent_gpu_hours": 0},
         {"id": "E8", "status": "RUNNING", "estimate_gpu_hours": 105, "allowance_gpu_hours": 210, "spent_gpu_hours": 1.0},
-        {"id": "E2", "status": "BLOCKED", "estimate_gpu_hours": 90, "allowance_gpu_hours": 200, "spent_gpu_hours": 0}]
+        {"id": "E2", "status": "BLOCKED", "estimate_gpu_hours": 90, "allowance_gpu_hours": 300, "spent_gpu_hours": 0}]
 
     rows = {row["id"]: row for row in status["stages"]}
     assert list(rows) == ["prep", "e8-seed1-part1", "e8-eval", "big"]

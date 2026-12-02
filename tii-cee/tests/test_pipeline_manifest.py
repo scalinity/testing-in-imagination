@@ -272,11 +272,12 @@ def test_allowances_file_mirrors_the_authorization():
     allowances = graphs.load_allowances(paths)
     whole = json.loads(paths.allowances.read_text())
     assert whole["authorization_sha256"] == BOUND_AUTHORIZATION_SHA
-    # The totals AUTHORIZATION.md section 4 states: 1,333 estimated and 2,810 allowed.
+    # The totals AUTHORIZATION.md section 4 states, 1,333 estimated and 2,810 allowed, with E2's
+    # allowance raised from 200 to 300 by AUTHORIZATION_ADDENDUM_2.md: 2,910 allowed.
     assert sum(entry["estimate_gpu_hours"] for entry in allowances.values()) == 1333
-    assert sum(entry["allowance_gpu_hours"] for entry in allowances.values()) == 2810
+    assert sum(entry["allowance_gpu_hours"] for entry in allowances.values()) == 2910
     assert [key for key, entry in allowances.items() if not entry["authorized"]] == ["E11"]
-    assert (allowances["E2"]["allowance_gpu_hours"], allowances["E5"]["allowance_gpu_hours"]) == (200, 800)
+    assert (allowances["E2"]["allowance_gpu_hours"], allowances["E5"]["allowance_gpu_hours"]) == (300, 800)
 
 
 def test_only_the_id_that_collides_with_the_watchers_job_is_refused(tmp_path):

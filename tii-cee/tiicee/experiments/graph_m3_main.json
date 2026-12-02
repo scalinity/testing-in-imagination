@@ -1,0 +1,1575 @@
+{
+ "study": "TII-CEE-1",
+ "milestone": "M3",
+ "notes": [
+  "M3 main graph: E4's graph (tiicee/experiments/e4/graph_e4.json) unchanged, then E2's main graph written by tiicee/experiments/e2/graph.py from e2-bench's report (bench.json on the cluster), so every E2 reader's estimate is the bench's. E2's paths, fetch and bench stages are identical to the bench graph's and stay completed. The allowance of E2 is 300 GPU-hours (AUTHORIZATION_ADDENDUM_2.md). E7's main stages are added in a later version. The loader ignores the keys 'notes' and 'note'.",
+  "E4 notes: E4, clinical evidence replay (EXPERIMENT_CARDS/E4.md, amendment A1). Written by the E4 implementation; NOT installed. The loader ignores 'notes' and 'note'. | It holds E4's stages only. Their inputs are outputs of the training graph's completed stages (graph_training_m6.json: e8-data, e10-folds, the trainings, rollouts and probes), named by path; those stages are not in this graph, so depends_on names E4 stages only. | stage_modules lists E4's four stage modules and nothing else. A stage that continues in a new job imports every listed module from its own code export, so this graph must be installed only with a code export that has them (RESEARCH_LEDGER.md, Operations, November 14, 2026). | One replay stage per policy, thirteen in all (P 1, S 4, X 5, B 3), so the replays run side by side: command ['e4_replay', '--cohort', C, '--policy', NAME] with that policy's roles bound. Each cohort's replay still runs once: every policy's admissions are sampled once and read once under its own manifest. | W3's index never holds an admission of the original validation split: every fit binds E8's val.csv as excluded_original_validation and leaves those admissions out of the index, while R3, the budget table and the class counts keep the fold's whole training file (experiments/e4/fit.py). | Every GPU job requests one gpu:rtx_pro_6000 (tiicee/pipeline/sbatch.py) and runs in the rollout's job environment (CUBLAS_WORKSPACE_CONFIG=:4096:8), as the probes did. OPENBLAS_NUM_THREADS is set to the job's CPUs: unbounded BLAS threads on a shared node made E1's reference-reader fit hundreds of times slower in local tests. | Estimates: 150 GPU-seconds per admission (specification 14.3), 10 GPU-hours for a policy on 240 admissions and 18 for a fold on 432, so P 10, S 40, X 90, B 30 as before, plus the 3 GPU-hour bench: 173 of E4's 180 estimated and 400 allowed. The bench's projected_gpu_hours replace them before the main run; every replay waits on e4-bench and on its fit stage. | The role 'repairs' of e4-analysis is a JSON record {\"section_8_3_verified\": bool, \"section_8_5_verified\": bool} that the lead session writes; it does not exist yet, and the path here is a proposal. | Seeds by purpose: sampler 2026112601 (W4's draws; the bench and the replays share it), fitting 2026112602 (R3's orders and bootstrap), analysis 2026112603 (every interval's stream).",
+  "E2 notes: Written by tiicee/experiments/e2/graph.py; see its docstring. The loader ignores the keys 'notes' and 'note'. | Reader estimates are e2-bench's, rounded up to a tenth of a GPU-hour."
+ ],
+ "stage_modules": [
+  "tiicee.experiments.e4.fit",
+  "tiicee.experiments.e4.replay",
+  "tiicee.experiments.e4.bench",
+  "tiicee.experiments.e4.analysis",
+  "tiicee.experiments.e2.stages"
+ ],
+ "stages": [
+  {
+   "id": "e4-fit-val",
+   "note": "E4 fit over E8's training split (cohorts P, S and B): R3 and the B-held-out table from the whole training file; W3's retrieval index from its original-training-split admissions only. The evaluated, monitored and original-validation files are read for fingerprints alone. CPU.",
+   "experiment": "E4",
+   "kind": "normal",
+   "command": [
+    "e4_fit"
+   ],
+   "resources": {
+    "gpus": 0,
+    "cpus": 4,
+    "mem_gb": 16,
+    "time_hours": 4
+   },
+   "depends_on": [],
+   "allowance_key": "E4",
+   "estimate_gpu_hours": 0,
+   "env": {
+    "OPENBLAS_NUM_THREADS": "4",
+    "OMP_NUM_THREADS": "4"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "train_csv": "$TII/private/stages/e8-data/out/train.csv",
+     "lab_test_mapping": "$TII/private/stages/e8-data/out/lab_test_mapping.csv",
+     "excluded_evaluated": "$TII/private/stages/e8-data/out/val.csv",
+     "excluded_monitored": "$TII/private/stages/e8-data/out/val.csv",
+     "excluded_original_validation": "$TII/private/stages/e8-data/out/val.csv"
+    },
+    "seeds": {
+     "fitting": 2026112602
+    },
+    "pairing_unit": "admission"
+   }
+  },
+  {
+   "id": "e4-fit-f0",
+   "note": "E4 fit over fold 0's training file (cohort X): R3 and the B-held-out table from the whole training file; W3's retrieval index from its original-training-split admissions only. The evaluated, monitored and original-validation files are read for fingerprints alone. CPU.",
+   "experiment": "E4",
+   "kind": "normal",
+   "command": [
+    "e4_fit"
+   ],
+   "resources": {
+    "gpus": 0,
+    "cpus": 4,
+    "mem_gb": 16,
+    "time_hours": 4
+   },
+   "depends_on": [],
+   "allowance_key": "E4",
+   "estimate_gpu_hours": 0,
+   "env": {
+    "OPENBLAS_NUM_THREADS": "4",
+    "OMP_NUM_THREADS": "4"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "train_csv": "$TII/private/stages/e10-folds/out/fold-0/train.csv",
+     "lab_test_mapping": "$TII/private/stages/e10-folds/out/fold-0/lab_test_mapping.csv",
+     "excluded_evaluated": "$TII/private/stages/e10-folds/out/fold-0/heldout.csv",
+     "excluded_monitored": "$TII/private/stages/e10-folds/out/fold-0/val.csv",
+     "excluded_original_validation": "$TII/private/stages/e8-data/out/val.csv"
+    },
+    "seeds": {
+     "fitting": 2026112602
+    },
+    "pairing_unit": "admission"
+   }
+  },
+  {
+   "id": "e4-fit-f1",
+   "note": "E4 fit over fold 1's training file (cohort X): R3 and the B-held-out table from the whole training file; W3's retrieval index from its original-training-split admissions only. The evaluated, monitored and original-validation files are read for fingerprints alone. CPU.",
+   "experiment": "E4",
+   "kind": "normal",
+   "command": [
+    "e4_fit"
+   ],
+   "resources": {
+    "gpus": 0,
+    "cpus": 4,
+    "mem_gb": 16,
+    "time_hours": 4
+   },
+   "depends_on": [],
+   "allowance_key": "E4",
+   "estimate_gpu_hours": 0,
+   "env": {
+    "OPENBLAS_NUM_THREADS": "4",
+    "OMP_NUM_THREADS": "4"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "train_csv": "$TII/private/stages/e10-folds/out/fold-1/train.csv",
+     "lab_test_mapping": "$TII/private/stages/e10-folds/out/fold-1/lab_test_mapping.csv",
+     "excluded_evaluated": "$TII/private/stages/e10-folds/out/fold-1/heldout.csv",
+     "excluded_monitored": "$TII/private/stages/e10-folds/out/fold-1/val.csv",
+     "excluded_original_validation": "$TII/private/stages/e8-data/out/val.csv"
+    },
+    "seeds": {
+     "fitting": 2026112602
+    },
+    "pairing_unit": "admission"
+   }
+  },
+  {
+   "id": "e4-fit-f2",
+   "note": "E4 fit over fold 2's training file (cohort X): R3 and the B-held-out table from the whole training file; W3's retrieval index from its original-training-split admissions only. The evaluated, monitored and original-validation files are read for fingerprints alone. CPU.",
+   "experiment": "E4",
+   "kind": "normal",
+   "command": [
+    "e4_fit"
+   ],
+   "resources": {
+    "gpus": 0,
+    "cpus": 4,
+    "mem_gb": 16,
+    "time_hours": 4
+   },
+   "depends_on": [],
+   "allowance_key": "E4",
+   "estimate_gpu_hours": 0,
+   "env": {
+    "OPENBLAS_NUM_THREADS": "4",
+    "OMP_NUM_THREADS": "4"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "train_csv": "$TII/private/stages/e10-folds/out/fold-2/train.csv",
+     "lab_test_mapping": "$TII/private/stages/e10-folds/out/fold-2/lab_test_mapping.csv",
+     "excluded_evaluated": "$TII/private/stages/e10-folds/out/fold-2/heldout.csv",
+     "excluded_monitored": "$TII/private/stages/e10-folds/out/fold-2/val.csv",
+     "excluded_original_validation": "$TII/private/stages/e8-data/out/val.csv"
+    },
+    "seeds": {
+     "fitting": 2026112602
+    },
+    "pairing_unit": "admission"
+   }
+  },
+  {
+   "id": "e4-fit-f3",
+   "note": "E4 fit over fold 3's training file (cohort X): R3 and the B-held-out table from the whole training file; W3's retrieval index from its original-training-split admissions only. The evaluated, monitored and original-validation files are read for fingerprints alone. CPU.",
+   "experiment": "E4",
+   "kind": "normal",
+   "command": [
+    "e4_fit"
+   ],
+   "resources": {
+    "gpus": 0,
+    "cpus": 4,
+    "mem_gb": 16,
+    "time_hours": 4
+   },
+   "depends_on": [],
+   "allowance_key": "E4",
+   "estimate_gpu_hours": 0,
+   "env": {
+    "OPENBLAS_NUM_THREADS": "4",
+    "OMP_NUM_THREADS": "4"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "train_csv": "$TII/private/stages/e10-folds/out/fold-3/train.csv",
+     "lab_test_mapping": "$TII/private/stages/e10-folds/out/fold-3/lab_test_mapping.csv",
+     "excluded_evaluated": "$TII/private/stages/e10-folds/out/fold-3/heldout.csv",
+     "excluded_monitored": "$TII/private/stages/e10-folds/out/fold-3/val.csv",
+     "excluded_original_validation": "$TII/private/stages/e8-data/out/val.csv"
+    },
+    "seeds": {
+     "fitting": 2026112602
+    },
+    "pairing_unit": "admission"
+   }
+  },
+  {
+   "id": "e4-fit-f4",
+   "note": "E4 fit over fold 4's training file (cohort X): R3 and the B-held-out table from the whole training file; W3's retrieval index from its original-training-split admissions only. The evaluated, monitored and original-validation files are read for fingerprints alone. CPU.",
+   "experiment": "E4",
+   "kind": "normal",
+   "command": [
+    "e4_fit"
+   ],
+   "resources": {
+    "gpus": 0,
+    "cpus": 4,
+    "mem_gb": 16,
+    "time_hours": 4
+   },
+   "depends_on": [],
+   "allowance_key": "E4",
+   "estimate_gpu_hours": 0,
+   "env": {
+    "OPENBLAS_NUM_THREADS": "4",
+    "OMP_NUM_THREADS": "4"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "train_csv": "$TII/private/stages/e10-folds/out/fold-4/train.csv",
+     "lab_test_mapping": "$TII/private/stages/e10-folds/out/fold-4/lab_test_mapping.csv",
+     "excluded_evaluated": "$TII/private/stages/e10-folds/out/fold-4/heldout.csv",
+     "excluded_monitored": "$TII/private/stages/e10-folds/out/fold-4/val.csv",
+     "excluded_original_validation": "$TII/private/stages/e8-data/out/val.csv"
+    },
+    "seeds": {
+     "fitting": 2026112602
+    },
+    "pairing_unit": "admission"
+   }
+  },
+  {
+   "id": "e4-bench",
+   "note": "E4 bench: the replay's two phases on the first 16 admissions of P's validation rollout, timed; the stage stops itself inside 3 GPU-hours (bench.BUDGET_SECONDS) and reports the GPU-hours each cohort would take.",
+   "experiment": "E4",
+   "kind": "normal",
+   "command": [
+    "e4_bench"
+   ],
+   "resources": {
+    "gpus": 1,
+    "cpus": 4,
+    "mem_gb": 24,
+    "time_hours": 1.5
+   },
+   "depends_on": [
+    "e4-fit-val"
+   ],
+   "allowance_key": "E4",
+   "estimate_gpu_hours": 3.0,
+   "env": {
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+    "OPENBLAS_NUM_THREADS": "4"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "split_p": "$TII/private/stages/e8-data/out/val.csv",
+     "lab_test_mapping_p": "$TII/private/stages/e8-data/out/lab_test_mapping.csv",
+     "adapter_p": "/blue/cai6734/daniel.escalante/private/cdm-work/mimic-v1.1-hpg-bw-7fcd9e5/models/parity/269/primary/adapter",
+     "steps_p": "$TII/private/stages/p-rollout-val/out/steps.jsonl",
+     "v0_rows_p": "$TII/private/stages/p-rollout-val/out/rows.jsonl",
+     "v1_rows_p": "$TII/private/stages/p-rollout-val/out/v1_rows.jsonl",
+     "probe_report_p": "$TII/export/approved/p-probe.json",
+     "probe_scores_p": "$TII/private/stages/p-probe/out/scores.jsonl",
+     "fit_p": "$TII/private/stages/e4-fit-val/out",
+     "card": "reports/research-advancement/EXPERIMENT_CARDS/E4.md",
+     "data_use_check": "reports/research-advancement/DATA_USE_CHECK.md",
+     "e1_verdicts": "tii-cee/results/E1/verdicts.json"
+    },
+    "seeds": {
+     "sampler": 2026112601
+    },
+    "pairing_unit": "admission"
+   }
+  },
+  {
+   "id": "e4-replay-p",
+   "note": "E4 replay of policy p (cohort P): 240 admissions; W4's draws by model 5, then the policy's readings; resumes from the last completed admission under this manifest. Estimate at 150 GPU-seconds per admission until the bench replaces it.",
+   "experiment": "E4",
+   "kind": "normal",
+   "command": [
+    "e4_replay",
+    "--cohort",
+    "P",
+    "--policy",
+    "p"
+   ],
+   "resources": {
+    "gpus": 1,
+    "cpus": 4,
+    "mem_gb": 24,
+    "time_hours": 24
+   },
+   "depends_on": [
+    "e4-fit-val",
+    "e4-bench"
+   ],
+   "allowance_key": "E4",
+   "estimate_gpu_hours": 10.0,
+   "env": {
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+    "OPENBLAS_NUM_THREADS": "4"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "card": "reports/research-advancement/EXPERIMENT_CARDS/E4.md",
+     "data_use_check": "reports/research-advancement/DATA_USE_CHECK.md",
+     "e1_verdicts": "tii-cee/results/E1/verdicts.json",
+     "split_p": "$TII/private/stages/e8-data/out/val.csv",
+     "lab_test_mapping_p": "$TII/private/stages/e8-data/out/lab_test_mapping.csv",
+     "adapter_p": "/blue/cai6734/daniel.escalante/private/cdm-work/mimic-v1.1-hpg-bw-7fcd9e5/models/parity/269/primary/adapter",
+     "steps_p": "$TII/private/stages/p-rollout-val/out/steps.jsonl",
+     "v0_rows_p": "$TII/private/stages/p-rollout-val/out/rows.jsonl",
+     "v1_rows_p": "$TII/private/stages/p-rollout-val/out/v1_rows.jsonl",
+     "probe_report_p": "$TII/export/approved/p-probe.json",
+     "probe_scores_p": "$TII/private/stages/p-probe/out/scores.jsonl",
+     "fit_p": "$TII/private/stages/e4-fit-val/out"
+    },
+    "seeds": {
+     "sampler": 2026112601
+    },
+    "pairing_unit": "admission"
+   }
+  },
+  {
+   "id": "e4-replay-s270",
+   "note": "E4 replay of policy s270 (cohort S): 240 admissions; W4's draws by model 5, then the policy's readings; resumes from the last completed admission under this manifest. Estimate at 150 GPU-seconds per admission until the bench replaces it.",
+   "experiment": "E4",
+   "kind": "normal",
+   "command": [
+    "e4_replay",
+    "--cohort",
+    "S",
+    "--policy",
+    "s270"
+   ],
+   "resources": {
+    "gpus": 1,
+    "cpus": 4,
+    "mem_gb": 24,
+    "time_hours": 24
+   },
+   "depends_on": [
+    "e4-fit-val",
+    "e4-bench"
+   ],
+   "allowance_key": "E4",
+   "estimate_gpu_hours": 10.0,
+   "env": {
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+    "OPENBLAS_NUM_THREADS": "4"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "card": "reports/research-advancement/EXPERIMENT_CARDS/E4.md",
+     "data_use_check": "reports/research-advancement/DATA_USE_CHECK.md",
+     "e1_verdicts": "tii-cee/results/E1/verdicts.json",
+     "split_s270": "$TII/private/stages/e8-data/out/val.csv",
+     "lab_test_mapping_s270": "$TII/private/stages/e8-data/out/lab_test_mapping.csv",
+     "adapter_s270": "$TII/private/stages/e8-train-s270/out/model/adapter",
+     "steps_s270": "$TII/private/stages/e8-rollout-s270/out/steps.jsonl",
+     "v0_rows_s270": "$TII/private/stages/e8-rollout-s270/out/rows.jsonl",
+     "v1_rows_s270": "$TII/private/stages/e8-rollout-s270/out/v1_rows.jsonl",
+     "probe_report_s270": "$TII/export/approved/e8-probe-s270.json",
+     "probe_scores_s270": "$TII/private/stages/e8-probe-s270/out/scores.jsonl",
+     "fit_s270": "$TII/private/stages/e4-fit-val/out"
+    },
+    "seeds": {
+     "sampler": 2026112601
+    },
+    "pairing_unit": "admission"
+   }
+  },
+  {
+   "id": "e4-replay-s271",
+   "note": "E4 replay of policy s271 (cohort S): 240 admissions; W4's draws by model 5, then the policy's readings; resumes from the last completed admission under this manifest. Estimate at 150 GPU-seconds per admission until the bench replaces it.",
+   "experiment": "E4",
+   "kind": "normal",
+   "command": [
+    "e4_replay",
+    "--cohort",
+    "S",
+    "--policy",
+    "s271"
+   ],
+   "resources": {
+    "gpus": 1,
+    "cpus": 4,
+    "mem_gb": 24,
+    "time_hours": 24
+   },
+   "depends_on": [
+    "e4-fit-val",
+    "e4-bench"
+   ],
+   "allowance_key": "E4",
+   "estimate_gpu_hours": 10.0,
+   "env": {
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+    "OPENBLAS_NUM_THREADS": "4"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "card": "reports/research-advancement/EXPERIMENT_CARDS/E4.md",
+     "data_use_check": "reports/research-advancement/DATA_USE_CHECK.md",
+     "e1_verdicts": "tii-cee/results/E1/verdicts.json",
+     "split_s271": "$TII/private/stages/e8-data/out/val.csv",
+     "lab_test_mapping_s271": "$TII/private/stages/e8-data/out/lab_test_mapping.csv",
+     "adapter_s271": "$TII/private/stages/e8-train-s271/out/model/adapter",
+     "steps_s271": "$TII/private/stages/e8-rollout-s271/out/steps.jsonl",
+     "v0_rows_s271": "$TII/private/stages/e8-rollout-s271/out/rows.jsonl",
+     "v1_rows_s271": "$TII/private/stages/e8-rollout-s271/out/v1_rows.jsonl",
+     "probe_report_s271": "$TII/export/approved/e8-probe-s271.json",
+     "probe_scores_s271": "$TII/private/stages/e8-probe-s271/out/scores.jsonl",
+     "fit_s271": "$TII/private/stages/e4-fit-val/out"
+    },
+    "seeds": {
+     "sampler": 2026112601
+    },
+    "pairing_unit": "admission"
+   }
+  },
+  {
+   "id": "e4-replay-s272",
+   "note": "E4 replay of policy s272 (cohort S): 240 admissions; W4's draws by model 5, then the policy's readings; resumes from the last completed admission under this manifest. Estimate at 150 GPU-seconds per admission until the bench replaces it.",
+   "experiment": "E4",
+   "kind": "normal",
+   "command": [
+    "e4_replay",
+    "--cohort",
+    "S",
+    "--policy",
+    "s272"
+   ],
+   "resources": {
+    "gpus": 1,
+    "cpus": 4,
+    "mem_gb": 24,
+    "time_hours": 24
+   },
+   "depends_on": [
+    "e4-fit-val",
+    "e4-bench"
+   ],
+   "allowance_key": "E4",
+   "estimate_gpu_hours": 10.0,
+   "env": {
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+    "OPENBLAS_NUM_THREADS": "4"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "card": "reports/research-advancement/EXPERIMENT_CARDS/E4.md",
+     "data_use_check": "reports/research-advancement/DATA_USE_CHECK.md",
+     "e1_verdicts": "tii-cee/results/E1/verdicts.json",
+     "split_s272": "$TII/private/stages/e8-data/out/val.csv",
+     "lab_test_mapping_s272": "$TII/private/stages/e8-data/out/lab_test_mapping.csv",
+     "adapter_s272": "$TII/private/stages/e8-train-s272/out/model/adapter",
+     "steps_s272": "$TII/private/stages/e8-rollout-s272/out/steps.jsonl",
+     "v0_rows_s272": "$TII/private/stages/e8-rollout-s272/out/rows.jsonl",
+     "v1_rows_s272": "$TII/private/stages/e8-rollout-s272/out/v1_rows.jsonl",
+     "probe_report_s272": "$TII/export/approved/e8-probe-s272.json",
+     "probe_scores_s272": "$TII/private/stages/e8-probe-s272/out/scores.jsonl",
+     "fit_s272": "$TII/private/stages/e4-fit-val/out"
+    },
+    "seeds": {
+     "sampler": 2026112601
+    },
+    "pairing_unit": "admission"
+   }
+  },
+  {
+   "id": "e4-replay-s273",
+   "note": "E4 replay of policy s273 (cohort S): 240 admissions; W4's draws by model 5, then the policy's readings; resumes from the last completed admission under this manifest. Estimate at 150 GPU-seconds per admission until the bench replaces it.",
+   "experiment": "E4",
+   "kind": "normal",
+   "command": [
+    "e4_replay",
+    "--cohort",
+    "S",
+    "--policy",
+    "s273"
+   ],
+   "resources": {
+    "gpus": 1,
+    "cpus": 4,
+    "mem_gb": 24,
+    "time_hours": 24
+   },
+   "depends_on": [
+    "e4-fit-val",
+    "e4-bench"
+   ],
+   "allowance_key": "E4",
+   "estimate_gpu_hours": 10.0,
+   "env": {
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+    "OPENBLAS_NUM_THREADS": "4"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "card": "reports/research-advancement/EXPERIMENT_CARDS/E4.md",
+     "data_use_check": "reports/research-advancement/DATA_USE_CHECK.md",
+     "e1_verdicts": "tii-cee/results/E1/verdicts.json",
+     "split_s273": "$TII/private/stages/e8-data/out/val.csv",
+     "lab_test_mapping_s273": "$TII/private/stages/e8-data/out/lab_test_mapping.csv",
+     "adapter_s273": "$TII/private/stages/e8-train-s273/out/model/adapter",
+     "steps_s273": "$TII/private/stages/e8-rollout-s273/out/steps.jsonl",
+     "v0_rows_s273": "$TII/private/stages/e8-rollout-s273/out/rows.jsonl",
+     "v1_rows_s273": "$TII/private/stages/e8-rollout-s273/out/v1_rows.jsonl",
+     "probe_report_s273": "$TII/export/approved/e8-probe-s273.json",
+     "probe_scores_s273": "$TII/private/stages/e8-probe-s273/out/scores.jsonl",
+     "fit_s273": "$TII/private/stages/e4-fit-val/out"
+    },
+    "seeds": {
+     "sampler": 2026112601
+    },
+    "pairing_unit": "admission"
+   }
+  },
+  {
+   "id": "e4-replay-f0",
+   "note": "E4 replay of policy f0 (cohort X): 432 admissions; W4's draws by model 5, then the policy's readings; resumes from the last completed admission under this manifest. Estimate at 150 GPU-seconds per admission until the bench replaces it.",
+   "experiment": "E4",
+   "kind": "normal",
+   "command": [
+    "e4_replay",
+    "--cohort",
+    "X",
+    "--policy",
+    "f0"
+   ],
+   "resources": {
+    "gpus": 1,
+    "cpus": 4,
+    "mem_gb": 24,
+    "time_hours": 24
+   },
+   "depends_on": [
+    "e4-fit-f0",
+    "e4-bench"
+   ],
+   "allowance_key": "E4",
+   "estimate_gpu_hours": 18.0,
+   "env": {
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+    "OPENBLAS_NUM_THREADS": "4"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "card": "reports/research-advancement/EXPERIMENT_CARDS/E4.md",
+     "data_use_check": "reports/research-advancement/DATA_USE_CHECK.md",
+     "e1_verdicts": "tii-cee/results/E1/verdicts.json",
+     "split_f0": "$TII/private/stages/e10-folds/out/fold-0/heldout.csv",
+     "lab_test_mapping_f0": "$TII/private/stages/e10-folds/out/fold-0/lab_test_mapping.csv",
+     "adapter_f0": "$TII/private/stages/e10-train-f0/out/model/adapter",
+     "steps_f0": "$TII/private/stages/e10-rollout-f0/out/steps.jsonl",
+     "v0_rows_f0": "$TII/private/stages/e10-rollout-f0/out/rows.jsonl",
+     "v1_rows_f0": "$TII/private/stages/e10-rollout-f0/out/v1_rows.jsonl",
+     "probe_report_f0": "$TII/export/approved/e10-probe-f0.json",
+     "probe_scores_f0": "$TII/private/stages/e10-probe-f0/out/scores.jsonl",
+     "fit_f0": "$TII/private/stages/e4-fit-f0/out"
+    },
+    "seeds": {
+     "sampler": 2026112601
+    },
+    "pairing_unit": "admission"
+   }
+  },
+  {
+   "id": "e4-replay-f1",
+   "note": "E4 replay of policy f1 (cohort X): 432 admissions; W4's draws by model 5, then the policy's readings; resumes from the last completed admission under this manifest. Estimate at 150 GPU-seconds per admission until the bench replaces it.",
+   "experiment": "E4",
+   "kind": "normal",
+   "command": [
+    "e4_replay",
+    "--cohort",
+    "X",
+    "--policy",
+    "f1"
+   ],
+   "resources": {
+    "gpus": 1,
+    "cpus": 4,
+    "mem_gb": 24,
+    "time_hours": 24
+   },
+   "depends_on": [
+    "e4-fit-f1",
+    "e4-bench"
+   ],
+   "allowance_key": "E4",
+   "estimate_gpu_hours": 18.0,
+   "env": {
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+    "OPENBLAS_NUM_THREADS": "4"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "card": "reports/research-advancement/EXPERIMENT_CARDS/E4.md",
+     "data_use_check": "reports/research-advancement/DATA_USE_CHECK.md",
+     "e1_verdicts": "tii-cee/results/E1/verdicts.json",
+     "split_f1": "$TII/private/stages/e10-folds/out/fold-1/heldout.csv",
+     "lab_test_mapping_f1": "$TII/private/stages/e10-folds/out/fold-1/lab_test_mapping.csv",
+     "adapter_f1": "$TII/private/stages/e10-train-f1/out/model/adapter",
+     "steps_f1": "$TII/private/stages/e10-rollout-f1/out/steps.jsonl",
+     "v0_rows_f1": "$TII/private/stages/e10-rollout-f1/out/rows.jsonl",
+     "v1_rows_f1": "$TII/private/stages/e10-rollout-f1/out/v1_rows.jsonl",
+     "probe_report_f1": "$TII/export/approved/e10-probe-f1.json",
+     "probe_scores_f1": "$TII/private/stages/e10-probe-f1/out/scores.jsonl",
+     "fit_f1": "$TII/private/stages/e4-fit-f1/out"
+    },
+    "seeds": {
+     "sampler": 2026112601
+    },
+    "pairing_unit": "admission"
+   }
+  },
+  {
+   "id": "e4-replay-f2",
+   "note": "E4 replay of policy f2 (cohort X): 432 admissions; W4's draws by model 5, then the policy's readings; resumes from the last completed admission under this manifest. Estimate at 150 GPU-seconds per admission until the bench replaces it.",
+   "experiment": "E4",
+   "kind": "normal",
+   "command": [
+    "e4_replay",
+    "--cohort",
+    "X",
+    "--policy",
+    "f2"
+   ],
+   "resources": {
+    "gpus": 1,
+    "cpus": 4,
+    "mem_gb": 24,
+    "time_hours": 24
+   },
+   "depends_on": [
+    "e4-fit-f2",
+    "e4-bench"
+   ],
+   "allowance_key": "E4",
+   "estimate_gpu_hours": 18.0,
+   "env": {
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+    "OPENBLAS_NUM_THREADS": "4"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "card": "reports/research-advancement/EXPERIMENT_CARDS/E4.md",
+     "data_use_check": "reports/research-advancement/DATA_USE_CHECK.md",
+     "e1_verdicts": "tii-cee/results/E1/verdicts.json",
+     "split_f2": "$TII/private/stages/e10-folds/out/fold-2/heldout.csv",
+     "lab_test_mapping_f2": "$TII/private/stages/e10-folds/out/fold-2/lab_test_mapping.csv",
+     "adapter_f2": "$TII/private/stages/e10-train-f2/out/model/adapter",
+     "steps_f2": "$TII/private/stages/e10-rollout-f2/out/steps.jsonl",
+     "v0_rows_f2": "$TII/private/stages/e10-rollout-f2/out/rows.jsonl",
+     "v1_rows_f2": "$TII/private/stages/e10-rollout-f2/out/v1_rows.jsonl",
+     "probe_report_f2": "$TII/export/approved/e10-probe-f2.json",
+     "probe_scores_f2": "$TII/private/stages/e10-probe-f2/out/scores.jsonl",
+     "fit_f2": "$TII/private/stages/e4-fit-f2/out"
+    },
+    "seeds": {
+     "sampler": 2026112601
+    },
+    "pairing_unit": "admission"
+   }
+  },
+  {
+   "id": "e4-replay-f3",
+   "note": "E4 replay of policy f3 (cohort X): 432 admissions; W4's draws by model 5, then the policy's readings; resumes from the last completed admission under this manifest. Estimate at 150 GPU-seconds per admission until the bench replaces it.",
+   "experiment": "E4",
+   "kind": "normal",
+   "command": [
+    "e4_replay",
+    "--cohort",
+    "X",
+    "--policy",
+    "f3"
+   ],
+   "resources": {
+    "gpus": 1,
+    "cpus": 4,
+    "mem_gb": 24,
+    "time_hours": 24
+   },
+   "depends_on": [
+    "e4-fit-f3",
+    "e4-bench"
+   ],
+   "allowance_key": "E4",
+   "estimate_gpu_hours": 18.0,
+   "env": {
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+    "OPENBLAS_NUM_THREADS": "4"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "card": "reports/research-advancement/EXPERIMENT_CARDS/E4.md",
+     "data_use_check": "reports/research-advancement/DATA_USE_CHECK.md",
+     "e1_verdicts": "tii-cee/results/E1/verdicts.json",
+     "split_f3": "$TII/private/stages/e10-folds/out/fold-3/heldout.csv",
+     "lab_test_mapping_f3": "$TII/private/stages/e10-folds/out/fold-3/lab_test_mapping.csv",
+     "adapter_f3": "$TII/private/stages/e10-train-f3/out/model/adapter",
+     "steps_f3": "$TII/private/stages/e10-rollout-f3/out/steps.jsonl",
+     "v0_rows_f3": "$TII/private/stages/e10-rollout-f3/out/rows.jsonl",
+     "v1_rows_f3": "$TII/private/stages/e10-rollout-f3/out/v1_rows.jsonl",
+     "probe_report_f3": "$TII/export/approved/e10-probe-f3.json",
+     "probe_scores_f3": "$TII/private/stages/e10-probe-f3/out/scores.jsonl",
+     "fit_f3": "$TII/private/stages/e4-fit-f3/out"
+    },
+    "seeds": {
+     "sampler": 2026112601
+    },
+    "pairing_unit": "admission"
+   }
+  },
+  {
+   "id": "e4-replay-f4",
+   "note": "E4 replay of policy f4 (cohort X): 432 admissions; W4's draws by model 5, then the policy's readings; resumes from the last completed admission under this manifest. Estimate at 150 GPU-seconds per admission until the bench replaces it.",
+   "experiment": "E4",
+   "kind": "normal",
+   "command": [
+    "e4_replay",
+    "--cohort",
+    "X",
+    "--policy",
+    "f4"
+   ],
+   "resources": {
+    "gpus": 1,
+    "cpus": 4,
+    "mem_gb": 24,
+    "time_hours": 24
+   },
+   "depends_on": [
+    "e4-fit-f4",
+    "e4-bench"
+   ],
+   "allowance_key": "E4",
+   "estimate_gpu_hours": 18.0,
+   "env": {
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+    "OPENBLAS_NUM_THREADS": "4"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "card": "reports/research-advancement/EXPERIMENT_CARDS/E4.md",
+     "data_use_check": "reports/research-advancement/DATA_USE_CHECK.md",
+     "e1_verdicts": "tii-cee/results/E1/verdicts.json",
+     "split_f4": "$TII/private/stages/e10-folds/out/fold-4/heldout.csv",
+     "lab_test_mapping_f4": "$TII/private/stages/e10-folds/out/fold-4/lab_test_mapping.csv",
+     "adapter_f4": "$TII/private/stages/e10-train-f4/out/model/adapter",
+     "steps_f4": "$TII/private/stages/e10-rollout-f4/out/steps.jsonl",
+     "v0_rows_f4": "$TII/private/stages/e10-rollout-f4/out/rows.jsonl",
+     "v1_rows_f4": "$TII/private/stages/e10-rollout-f4/out/v1_rows.jsonl",
+     "probe_report_f4": "$TII/export/approved/e10-probe-f4.json",
+     "probe_scores_f4": "$TII/private/stages/e10-probe-f4/out/scores.jsonl",
+     "fit_f4": "$TII/private/stages/e4-fit-f4/out"
+    },
+    "seeds": {
+     "sampler": 2026112601
+    },
+    "pairing_unit": "admission"
+   }
+  },
+  {
+   "id": "e4-replay-b269",
+   "note": "E4 replay of policy b269 (cohort B): 240 admissions; W4's draws by model 5, then the policy's readings; resumes from the last completed admission under this manifest. Estimate at 150 GPU-seconds per admission until the bench replaces it.",
+   "experiment": "E4",
+   "kind": "normal",
+   "command": [
+    "e4_replay",
+    "--cohort",
+    "B",
+    "--policy",
+    "b269"
+   ],
+   "resources": {
+    "gpus": 1,
+    "cpus": 4,
+    "mem_gb": 24,
+    "time_hours": 24
+   },
+   "depends_on": [
+    "e4-fit-val",
+    "e4-bench"
+   ],
+   "allowance_key": "E4",
+   "estimate_gpu_hours": 10.0,
+   "env": {
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+    "OPENBLAS_NUM_THREADS": "4"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "card": "reports/research-advancement/EXPERIMENT_CARDS/E4.md",
+     "data_use_check": "reports/research-advancement/DATA_USE_CHECK.md",
+     "e1_verdicts": "tii-cee/results/E1/verdicts.json",
+     "split_b269": "$TII/private/stages/e8-data/out/val.csv",
+     "lab_test_mapping_b269": "$TII/private/stages/e8-data/out/lab_test_mapping.csv",
+     "adapter_b269": "$TII/private/stages/e9-train-s269/out/model/adapter",
+     "steps_b269": "$TII/private/stages/e9-rollout-s269/out/steps.jsonl",
+     "v0_rows_b269": "$TII/private/stages/e9-rollout-s269/out/rows.jsonl",
+     "v1_rows_b269": "$TII/private/stages/e9-rollout-s269/out/v1_rows.jsonl",
+     "probe_report_b269": "$TII/export/approved/e9-probe-s269.json",
+     "probe_scores_b269": "$TII/private/stages/e9-probe-s269/out/scores.jsonl",
+     "fit_b269": "$TII/private/stages/e4-fit-val/out",
+     "backbone_overlay": "tii-cee/clinical_configs/backbone/granite_3_3_8b.yaml"
+    },
+    "seeds": {
+     "sampler": 2026112601
+    },
+    "pairing_unit": "admission"
+   }
+  },
+  {
+   "id": "e4-replay-b270",
+   "note": "E4 replay of policy b270 (cohort B): 240 admissions; W4's draws by model 5, then the policy's readings; resumes from the last completed admission under this manifest. Estimate at 150 GPU-seconds per admission until the bench replaces it.",
+   "experiment": "E4",
+   "kind": "normal",
+   "command": [
+    "e4_replay",
+    "--cohort",
+    "B",
+    "--policy",
+    "b270"
+   ],
+   "resources": {
+    "gpus": 1,
+    "cpus": 4,
+    "mem_gb": 24,
+    "time_hours": 24
+   },
+   "depends_on": [
+    "e4-fit-val",
+    "e4-bench"
+   ],
+   "allowance_key": "E4",
+   "estimate_gpu_hours": 10.0,
+   "env": {
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+    "OPENBLAS_NUM_THREADS": "4"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "card": "reports/research-advancement/EXPERIMENT_CARDS/E4.md",
+     "data_use_check": "reports/research-advancement/DATA_USE_CHECK.md",
+     "e1_verdicts": "tii-cee/results/E1/verdicts.json",
+     "split_b270": "$TII/private/stages/e8-data/out/val.csv",
+     "lab_test_mapping_b270": "$TII/private/stages/e8-data/out/lab_test_mapping.csv",
+     "adapter_b270": "$TII/private/stages/e9-train-s270/out/model/adapter",
+     "steps_b270": "$TII/private/stages/e9-rollout-s270/out/steps.jsonl",
+     "v0_rows_b270": "$TII/private/stages/e9-rollout-s270/out/rows.jsonl",
+     "v1_rows_b270": "$TII/private/stages/e9-rollout-s270/out/v1_rows.jsonl",
+     "probe_report_b270": "$TII/export/approved/e9-probe-s270.json",
+     "probe_scores_b270": "$TII/private/stages/e9-probe-s270/out/scores.jsonl",
+     "fit_b270": "$TII/private/stages/e4-fit-val/out",
+     "backbone_overlay": "tii-cee/clinical_configs/backbone/granite_3_3_8b.yaml"
+    },
+    "seeds": {
+     "sampler": 2026112601
+    },
+    "pairing_unit": "admission"
+   }
+  },
+  {
+   "id": "e4-replay-b271",
+   "note": "E4 replay of policy b271 (cohort B): 240 admissions; W4's draws by model 5, then the policy's readings; resumes from the last completed admission under this manifest. Estimate at 150 GPU-seconds per admission until the bench replaces it.",
+   "experiment": "E4",
+   "kind": "normal",
+   "command": [
+    "e4_replay",
+    "--cohort",
+    "B",
+    "--policy",
+    "b271"
+   ],
+   "resources": {
+    "gpus": 1,
+    "cpus": 4,
+    "mem_gb": 24,
+    "time_hours": 24
+   },
+   "depends_on": [
+    "e4-fit-val",
+    "e4-bench"
+   ],
+   "allowance_key": "E4",
+   "estimate_gpu_hours": 10.0,
+   "env": {
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+    "OPENBLAS_NUM_THREADS": "4"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "card": "reports/research-advancement/EXPERIMENT_CARDS/E4.md",
+     "data_use_check": "reports/research-advancement/DATA_USE_CHECK.md",
+     "e1_verdicts": "tii-cee/results/E1/verdicts.json",
+     "split_b271": "$TII/private/stages/e8-data/out/val.csv",
+     "lab_test_mapping_b271": "$TII/private/stages/e8-data/out/lab_test_mapping.csv",
+     "adapter_b271": "$TII/private/stages/e9-train-s271/out/model/adapter",
+     "steps_b271": "$TII/private/stages/e9-rollout-s271/out/steps.jsonl",
+     "v0_rows_b271": "$TII/private/stages/e9-rollout-s271/out/rows.jsonl",
+     "v1_rows_b271": "$TII/private/stages/e9-rollout-s271/out/v1_rows.jsonl",
+     "probe_report_b271": "$TII/export/approved/e9-probe-s271.json",
+     "probe_scores_b271": "$TII/private/stages/e9-probe-s271/out/scores.jsonl",
+     "fit_b271": "$TII/private/stages/e4-fit-val/out",
+     "backbone_overlay": "tii-cee/clinical_configs/backbone/granite_3_3_8b.yaml"
+    },
+    "seeds": {
+     "sampler": 2026112601
+    },
+    "pairing_unit": "admission"
+   }
+  },
+  {
+   "id": "e4-analysis",
+   "note": "E4 analysis: cross-fitted calibration and gate bounds, the arms by replay, every interval from tiicee.stats, the card's decision rules. CPU; aggregates approved through export.approve.",
+   "experiment": "E4",
+   "kind": "normal",
+   "command": [
+    "e4_analysis"
+   ],
+   "resources": {
+    "gpus": 0,
+    "cpus": 4,
+    "mem_gb": 16,
+    "time_hours": 6
+   },
+   "depends_on": [
+    "e4-fit-f0",
+    "e4-fit-f1",
+    "e4-fit-f2",
+    "e4-fit-f3",
+    "e4-fit-f4",
+    "e4-fit-val",
+    "e4-replay-p",
+    "e4-replay-s270",
+    "e4-replay-s271",
+    "e4-replay-s272",
+    "e4-replay-s273",
+    "e4-replay-f0",
+    "e4-replay-f1",
+    "e4-replay-f2",
+    "e4-replay-f3",
+    "e4-replay-f4",
+    "e4-replay-b269",
+    "e4-replay-b270",
+    "e4-replay-b271"
+   ],
+   "allowance_key": "E4",
+   "estimate_gpu_hours": 0,
+   "env": {
+    "OPENBLAS_NUM_THREADS": "4",
+    "OMP_NUM_THREADS": "4"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "card": "reports/research-advancement/EXPERIMENT_CARDS/E4.md",
+     "data_use_check": "reports/research-advancement/DATA_USE_CHECK.md",
+     "e1_verdicts": "tii-cee/results/E1/verdicts.json",
+     "repairs": "reports/research-advancement/GATE_DECISIONS/G3-repairs.json",
+     "replay_p": "$TII/private/stages/e4-replay-p/out",
+     "fit_p": "$TII/private/stages/e4-fit-val/out",
+     "replay_s270": "$TII/private/stages/e4-replay-s270/out",
+     "fit_s270": "$TII/private/stages/e4-fit-val/out",
+     "replay_s271": "$TII/private/stages/e4-replay-s271/out",
+     "fit_s271": "$TII/private/stages/e4-fit-val/out",
+     "replay_s272": "$TII/private/stages/e4-replay-s272/out",
+     "fit_s272": "$TII/private/stages/e4-fit-val/out",
+     "replay_s273": "$TII/private/stages/e4-replay-s273/out",
+     "fit_s273": "$TII/private/stages/e4-fit-val/out",
+     "replay_f0": "$TII/private/stages/e4-replay-f0/out",
+     "fit_f0": "$TII/private/stages/e4-fit-f0/out",
+     "replay_f1": "$TII/private/stages/e4-replay-f1/out",
+     "fit_f1": "$TII/private/stages/e4-fit-f1/out",
+     "replay_f2": "$TII/private/stages/e4-replay-f2/out",
+     "fit_f2": "$TII/private/stages/e4-fit-f2/out",
+     "replay_f3": "$TII/private/stages/e4-replay-f3/out",
+     "fit_f3": "$TII/private/stages/e4-fit-f3/out",
+     "replay_f4": "$TII/private/stages/e4-replay-f4/out",
+     "fit_f4": "$TII/private/stages/e4-fit-f4/out",
+     "replay_b269": "$TII/private/stages/e4-replay-b269/out",
+     "fit_b269": "$TII/private/stages/e4-fit-val/out",
+     "replay_b270": "$TII/private/stages/e4-replay-b270/out",
+     "fit_b270": "$TII/private/stages/e4-fit-val/out",
+     "replay_b271": "$TII/private/stages/e4-replay-b271/out",
+     "fit_b271": "$TII/private/stages/e4-fit-val/out"
+    },
+    "seeds": {
+     "analysis": 2026112603
+    },
+    "pairing_unit": "admission"
+   }
+  },
+  {
+   "id": "e2-paths",
+   "experiment": "E2",
+   "kind": "normal",
+   "command": [
+    "e2_paths"
+   ],
+   "resources": {
+    "gpus": 0,
+    "cpus": 1,
+    "mem_gb": 8,
+    "time_hours": 0.5
+   },
+   "depends_on": [],
+   "allowance_key": "E2",
+   "estimate_gpu_hours": 0,
+   "env": {},
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {},
+    "seeds": {
+     "environment": 0,
+     "analysis": 20261113
+    },
+    "pairing_unit": "patient"
+   }
+  },
+  {
+   "id": "e2-fetch",
+   "experiment": "E2",
+   "kind": "normal",
+   "command": [
+    "e2_fetch"
+   ],
+   "resources": {
+    "gpus": 0,
+    "cpus": 2,
+    "mem_gb": 8,
+    "time_hours": 8
+   },
+   "depends_on": [],
+   "allowance_key": "E2",
+   "estimate_gpu_hours": 0,
+   "env": {},
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {},
+    "seeds": {
+     "environment": 0,
+     "analysis": 20261113
+    },
+    "pairing_unit": "patient"
+   }
+  },
+  {
+   "id": "e2-bench",
+   "experiment": "E2",
+   "kind": "normal",
+   "command": [
+    "e2_bench"
+   ],
+   "resources": {
+    "gpus": 1,
+    "cpus": 4,
+    "mem_gb": 48,
+    "time_hours": 3.0
+   },
+   "depends_on": [
+    "e2-paths",
+    "e2-fetch"
+   ],
+   "allowance_key": "E2",
+   "estimate_gpu_hours": 3.0,
+   "env": {
+    "HF_HUB_OFFLINE": "1"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "paths": "$TII/private/stages/e2-paths/out/paths.json",
+     "fetch": "$TII/private/stages/e2-fetch/out/fetch.json"
+    },
+    "seeds": {
+     "environment": 0,
+     "analysis": 20261113
+    },
+    "pairing_unit": "patient"
+   }
+  },
+  {
+   "id": "e2-m1",
+   "experiment": "E2",
+   "kind": "normal",
+   "command": [
+    "e2_reader",
+    "--reader",
+    "m1"
+   ],
+   "resources": {
+    "gpus": 1,
+    "cpus": 4,
+    "mem_gb": 16,
+    "time_hours": 8
+   },
+   "depends_on": [
+    "e2-paths",
+    "e2-bench"
+   ],
+   "allowance_key": "E2",
+   "estimate_gpu_hours": 4.4,
+   "env": {
+    "HF_HUB_OFFLINE": "1"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "paths": "$TII/private/stages/e2-paths/out/paths.json",
+     "bench": "$TII/private/stages/e2-bench/out/bench.json"
+    },
+    "seeds": {
+     "environment": 0,
+     "analysis": 20261113
+    },
+    "pairing_unit": "patient"
+   }
+  },
+  {
+   "id": "e2-m2",
+   "experiment": "E2",
+   "kind": "normal",
+   "command": [
+    "e2_reader",
+    "--reader",
+    "m2"
+   ],
+   "resources": {
+    "gpus": 1,
+    "cpus": 4,
+    "mem_gb": 16,
+    "time_hours": 13
+   },
+   "depends_on": [
+    "e2-paths",
+    "e2-bench"
+   ],
+   "allowance_key": "E2",
+   "estimate_gpu_hours": 7.7,
+   "env": {
+    "HF_HUB_OFFLINE": "1"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "paths": "$TII/private/stages/e2-paths/out/paths.json",
+     "bench": "$TII/private/stages/e2-bench/out/bench.json"
+    },
+    "seeds": {
+     "environment": 0,
+     "analysis": 20261113
+    },
+    "pairing_unit": "patient"
+   }
+  },
+  {
+   "id": "e2-m3",
+   "experiment": "E2",
+   "kind": "normal",
+   "command": [
+    "e2_reader",
+    "--reader",
+    "m3"
+   ],
+   "resources": {
+    "gpus": 1,
+    "cpus": 4,
+    "mem_gb": 16,
+    "time_hours": 14
+   },
+   "depends_on": [
+    "e2-paths",
+    "e2-bench"
+   ],
+   "allowance_key": "E2",
+   "estimate_gpu_hours": 8.6,
+   "env": {
+    "HF_HUB_OFFLINE": "1"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "paths": "$TII/private/stages/e2-paths/out/paths.json",
+     "bench": "$TII/private/stages/e2-bench/out/bench.json"
+    },
+    "seeds": {
+     "environment": 0,
+     "analysis": 20261113
+    },
+    "pairing_unit": "patient"
+   }
+  },
+  {
+   "id": "e2-m4",
+   "experiment": "E2",
+   "kind": "normal",
+   "command": [
+    "e2_reader",
+    "--reader",
+    "m4"
+   ],
+   "resources": {
+    "gpus": 1,
+    "cpus": 4,
+    "mem_gb": 16,
+    "time_hours": 24
+   },
+   "depends_on": [
+    "e2-paths",
+    "e2-bench"
+   ],
+   "allowance_key": "E2",
+   "estimate_gpu_hours": 17.9,
+   "env": {
+    "HF_HUB_OFFLINE": "1"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "paths": "$TII/private/stages/e2-paths/out/paths.json",
+     "bench": "$TII/private/stages/e2-bench/out/bench.json"
+    },
+    "seeds": {
+     "environment": 0,
+     "analysis": 20261113
+    },
+    "pairing_unit": "patient"
+   }
+  },
+  {
+   "id": "e2-m5",
+   "experiment": "E2",
+   "kind": "normal",
+   "command": [
+    "e2_reader",
+    "--reader",
+    "m5"
+   ],
+   "resources": {
+    "gpus": 1,
+    "cpus": 4,
+    "mem_gb": 16,
+    "time_hours": 24
+   },
+   "depends_on": [
+    "e2-paths",
+    "e2-bench"
+   ],
+   "allowance_key": "E2",
+   "estimate_gpu_hours": 16.2,
+   "env": {
+    "HF_HUB_OFFLINE": "1"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "paths": "$TII/private/stages/e2-paths/out/paths.json",
+     "bench": "$TII/private/stages/e2-bench/out/bench.json"
+    },
+    "seeds": {
+     "environment": 0,
+     "analysis": 20261113
+    },
+    "pairing_unit": "patient"
+   }
+  },
+  {
+   "id": "e2-m6",
+   "experiment": "E2",
+   "kind": "normal",
+   "command": [
+    "e2_reader",
+    "--reader",
+    "m6"
+   ],
+   "resources": {
+    "gpus": 1,
+    "cpus": 4,
+    "mem_gb": 16,
+    "time_hours": 24
+   },
+   "depends_on": [
+    "e2-paths",
+    "e2-bench"
+   ],
+   "allowance_key": "E2",
+   "estimate_gpu_hours": 21.9,
+   "env": {
+    "HF_HUB_OFFLINE": "1"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "paths": "$TII/private/stages/e2-paths/out/paths.json",
+     "bench": "$TII/private/stages/e2-bench/out/bench.json"
+    },
+    "seeds": {
+     "environment": 0,
+     "analysis": 20261113
+    },
+    "pairing_unit": "patient"
+   }
+  },
+  {
+   "id": "e2-m7",
+   "experiment": "E2",
+   "kind": "normal",
+   "command": [
+    "e2_reader",
+    "--reader",
+    "m7"
+   ],
+   "resources": {
+    "gpus": 1,
+    "cpus": 4,
+    "mem_gb": 24,
+    "time_hours": 24
+   },
+   "depends_on": [
+    "e2-paths",
+    "e2-bench"
+   ],
+   "allowance_key": "E2",
+   "estimate_gpu_hours": 31.6,
+   "env": {
+    "HF_HUB_OFFLINE": "1"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "paths": "$TII/private/stages/e2-paths/out/paths.json",
+     "bench": "$TII/private/stages/e2-bench/out/bench.json"
+    },
+    "seeds": {
+     "environment": 0,
+     "analysis": 20261113
+    },
+    "pairing_unit": "patient"
+   }
+  },
+  {
+   "id": "e2-m8",
+   "experiment": "E2",
+   "kind": "normal",
+   "command": [
+    "e2_reader",
+    "--reader",
+    "m8"
+   ],
+   "resources": {
+    "gpus": 1,
+    "cpus": 4,
+    "mem_gb": 24,
+    "time_hours": 24
+   },
+   "depends_on": [
+    "e2-paths",
+    "e2-bench"
+   ],
+   "allowance_key": "E2",
+   "estimate_gpu_hours": 29.3,
+   "env": {
+    "HF_HUB_OFFLINE": "1"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "paths": "$TII/private/stages/e2-paths/out/paths.json",
+     "bench": "$TII/private/stages/e2-bench/out/bench.json"
+    },
+    "seeds": {
+     "environment": 0,
+     "analysis": 20261113
+    },
+    "pairing_unit": "patient"
+   }
+  },
+  {
+   "id": "e2-m9",
+   "experiment": "E2",
+   "kind": "normal",
+   "command": [
+    "e2_reader",
+    "--reader",
+    "m9"
+   ],
+   "resources": {
+    "gpus": 1,
+    "cpus": 4,
+    "mem_gb": 48,
+    "time_hours": 24
+   },
+   "depends_on": [
+    "e2-paths",
+    "e2-bench"
+   ],
+   "allowance_key": "E2",
+   "estimate_gpu_hours": 57.2,
+   "env": {
+    "HF_HUB_OFFLINE": "1"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "paths": "$TII/private/stages/e2-paths/out/paths.json",
+     "bench": "$TII/private/stages/e2-bench/out/bench.json"
+    },
+    "seeds": {
+     "environment": 0,
+     "analysis": 20261113
+    },
+    "pairing_unit": "patient"
+   }
+  },
+  {
+   "id": "e2-m4v",
+   "experiment": "E2",
+   "kind": "normal",
+   "command": [
+    "e2_reader",
+    "--reader",
+    "m4v"
+   ],
+   "resources": {
+    "gpus": 1,
+    "cpus": 4,
+    "mem_gb": 16,
+    "time_hours": 24
+   },
+   "depends_on": [
+    "e2-paths",
+    "e2-bench"
+   ],
+   "allowance_key": "E2",
+   "estimate_gpu_hours": 15.3,
+   "env": {
+    "HF_HUB_OFFLINE": "1"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "paths": "$TII/private/stages/e2-paths/out/paths.json",
+     "bench": "$TII/private/stages/e2-bench/out/bench.json"
+    },
+    "seeds": {
+     "environment": 0,
+     "analysis": 20261113
+    },
+    "pairing_unit": "patient"
+   }
+  },
+  {
+   "id": "e2-m9v",
+   "experiment": "E2",
+   "kind": "normal",
+   "command": [
+    "e2_reader",
+    "--reader",
+    "m9v"
+   ],
+   "resources": {
+    "gpus": 1,
+    "cpus": 4,
+    "mem_gb": 48,
+    "time_hours": 24
+   },
+   "depends_on": [
+    "e2-paths",
+    "e2-bench"
+   ],
+   "allowance_key": "E2",
+   "estimate_gpu_hours": 47.5,
+   "env": {
+    "HF_HUB_OFFLINE": "1"
+   },
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "paths": "$TII/private/stages/e2-paths/out/paths.json",
+     "bench": "$TII/private/stages/e2-bench/out/bench.json"
+    },
+    "seeds": {
+     "environment": 0,
+     "analysis": 20261113
+    },
+    "pairing_unit": "patient"
+   }
+  },
+  {
+   "id": "e2-analysis",
+   "experiment": "E2",
+   "kind": "normal",
+   "command": [
+    "e2_analysis",
+    "--readers",
+    "m1",
+    "m2",
+    "m3",
+    "m4",
+    "m5",
+    "m6",
+    "m7",
+    "m8",
+    "m9",
+    "m4v",
+    "m9v"
+   ],
+   "resources": {
+    "gpus": 0,
+    "cpus": 2,
+    "mem_gb": 8,
+    "time_hours": 2
+   },
+   "depends_on": [
+    "e2-paths",
+    "e2-m1",
+    "e2-m2",
+    "e2-m3",
+    "e2-m4",
+    "e2-m5",
+    "e2-m6",
+    "e2-m7",
+    "e2-m8",
+    "e2-m9",
+    "e2-m4v",
+    "e2-m9v"
+   ],
+   "allowance_key": "E2",
+   "estimate_gpu_hours": 0,
+   "env": {},
+   "manifest": {
+    "intervention": "new intervention",
+    "bind": {
+     "paths": "$TII/private/stages/e2-paths/out/paths.json",
+     "reader_m1": "$TII/private/stages/e2-m1/out",
+     "reader_m2": "$TII/private/stages/e2-m2/out",
+     "reader_m3": "$TII/private/stages/e2-m3/out",
+     "reader_m4": "$TII/private/stages/e2-m4/out",
+     "reader_m5": "$TII/private/stages/e2-m5/out",
+     "reader_m6": "$TII/private/stages/e2-m6/out",
+     "reader_m7": "$TII/private/stages/e2-m7/out",
+     "reader_m8": "$TII/private/stages/e2-m8/out",
+     "reader_m9": "$TII/private/stages/e2-m9/out",
+     "reader_m4v": "$TII/private/stages/e2-m4v/out",
+     "reader_m9v": "$TII/private/stages/e2-m9v/out"
+    },
+    "seeds": {
+     "environment": 0,
+     "analysis": 20261113
+    },
+    "pairing_unit": "patient"
+   }
+  }
+ ],
+ "gates": []
+}

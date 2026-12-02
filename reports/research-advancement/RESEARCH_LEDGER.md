@@ -1184,3 +1184,21 @@ The watcher had removed its scrontab entry after the bench graph completed (5:20
 was reinstalled. The 6:00 PM cycle completed the five fold fits and submitted all thirteen replays
 across cai6734 and cai5724. e4-analysis binds GATE_DECISIONS/G3-repairs.json, which REVIEW-008
 must produce before the replays finish.
+
+### Decisions, December 2, 2026, 3:37 PM EST: BLOCKED-003, BLOCKED-004, REVIEW-008
+
+Daniel chose every pending recommendation ("do all recommendations waiting on me", SIGNATURE.md).
+
+- E2: allowance 300 GPU-hours (AUTHORIZATION_ADDENDUM_2.md, committed 4a317c1, bound in 1f3d260);
+  card amendment A4. Plain scoring for every reader; the bench projects 257.1.
+- E7: card amendment A4. The first 200 of the 2,000 prepared DDXPlus patients are scored for
+  measurement and rollouts; e7-prepare's output is unchanged. Projection about 209 GPU-hours
+  (the bench's DDXPlus figures divided by ten): m1 8.9, m2 19.2, m4 26.0, m6 37.9, m8 40.4, m9 76.9.
+- REVIEW-008 (section 8.5) and the section 8.3 verification started, so that
+  GATE_DECISIONS/G3-repairs.json exists before e4-analysis runs.
+- The E2 and E7 main graphs are installed with E4's once the code change is reviewed and the
+  cluster is reachable; the SSH session expired at 2:08 PM EST.
+- Not committed: an edit of SPEC_RESEARCH_ADVANCEMENT.md section 20.5 (login nodes may run
+  long-lived helpers). The specification is bound by SHA-256 in AUTHORIZATION.md section 12, and
+  changing it would void the authorization by that section's terms, so the rule stands in
+  memory and this ledger, not in the specification.
