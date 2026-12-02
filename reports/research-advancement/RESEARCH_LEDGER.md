@@ -1218,3 +1218,15 @@ Daniel chose every pending recommendation ("do all recommendations waiting on me
   draws of 200; the file is not sorted by pathology. Main-stage estimates are the benches'
   projections under A4 (213.8 GPU-hours). 1121d5d deployed and graph_m3_main.json reinstalled with
   E7's main graph (51 stages); E7's download, prepare and six benches stay completed.
+
+### Decisions, December 2, 2026, about 4:45 PM EST: G3 repairs recorded
+
+GATE_DECISIONS/G3-repairs.json = {"section_8_3_verified": true, "section_8_5_verified": true},
+with its evidence in G3-repairs.md, committed b6c8e77 and deployed, so e4-analysis binds it from
+the export. Section 8.3 holds clause by clause in the reading G1-training.md applied to "verify the
+bytes consumed" (contents hashed before every start and resume); within one attempt a stage reads
+its inputs after the check, and a post-run verification before publishing is the fix to review
+before E5's graph. Section 8.5: clinical/replacement.py gives a replaced test the fixed thought "I
+will choose the next step." and nothing else; a diagnosis replacement is refused until E5's card
+fixes its thought (tim's G2 text, "I must now give my final diagnosis.", is the candidate). Suite:
+1,495 passed, 44 skipped; replication-stack replacement tests 33 passed.
