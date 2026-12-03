@@ -109,7 +109,7 @@ df467ea, all unchanged since the review.
 | E1 (A to D) | COMPLETED | EXPERIMENT_CARDS/E1.md | EXECUTED_EXPERIMENT, exact (twin), at a4f34bd; tii-cee/results/E1/. Projection repair present (G2b met); negative controls confirmed; gate not valid; scale present with the exact budget; G2c not met; attribution unstable across orders; stateful track; projection-only layer carried downstream. E1-C (interval from 51313205, at a4f34bd, completed November 16, 7:10 PM EST): not supported, not killed; Spearman gap 0.188 [0.187, 0.189] below the 0.20 margin, matched pair differs 0.00107 [0.00104, 0.00110]. G2a MET (GATE_DECISIONS/G2a.md) |
 | E2 | PLANNED | EXPERIMENT_CARDS/E2.md | G2a MET; waits on its analysis code |
 | E3 | PLANNED | EXPERIMENT_CARDS/E3.md | Waits on REVIEW-001 repair and G1 |
-| E4 | COMPLETED (claim killed) | EXPERIMENT_CARDS/E4.md | e4-analysis at b6c8e77, completed December 3, 2026, 10:35 AM EST; 176.409 GPU-hours (allowance 400). Primary (cohort X, W3, A1 minus raw final-belief log loss) +0.235 [0.209, 0.263], harmful; A1's T5 8.03 below V1's; violation measurable. G3 NOT MET (GATE_DECISIONS/G3.md) |
+| E4 | COMPLETED (claim killed) | EXPERIMENT_CARDS/E4.md | e4-analysis at b6c8e77, completed December 3, 2026, 10:35 AM EST; 257.997 GPU-hours (estimate 180, allowance 400). Primary (cohort X, W3, A1 minus raw final-belief log loss) +0.235 [0.209, 0.263], harmful; A1's T5 8.03 below V1's; violation measurable. G3 NOT MET (GATE_DECISIONS/G3.md) |
 | E5 | SKIPPED BY GATE G3 | Never frozen | G3 not met December 3, 2026 |
 | E6 | SKIPPED BY GATE G3 | Never frozen | G4 requires G3; the test split stays untouched |
 | E7 | PLANNED | EXPERIMENT_CARDS/E7.md | G2a MET; licenses settled by amendment A1; waits on its code |
@@ -1233,7 +1233,7 @@ fixes its thought (tim's G2 text, "I must now give my final diagnosis.", is the 
 
 ### Decisions, December 3, 2026, about 10:45 AM EST: E4 complete; G3 NOT MET
 
-E4's five replays completed; replay F3, the last, finished at 10:16 AM EST. E4 used 176.409 GPU-hours, measured: s272 14.590, F0 32.677, F1 32.921, F2 34.148, F3 32.554, F4 29.519. e4-analysis (b6c8e77, one attempt) completed at 10:35 AM EST and wrote the patient-free export e4-analysis.json (SHA-256 7b67ffd9…94e2b36); it bound G3-repairs.json byte for byte. The rules return G3 not met and the claim killed.
+E4's five replays completed; replay F3, the last, finished at 10:16 AM EST. E4 used 257.997 GPU-hours, as the watcher measures it (estimate 180, allowance 400): bench 0.881, P 12.996, S 52.539, X 161.819 (F0 32.677, F1 32.921, F2 34.148, F3 32.554, F4 29.519), B 29.762. An earlier version of this entry gave 176.409, which summed only s272 and cohort X. e4-analysis (b6c8e77, one attempt) completed at 10:35 AM EST and wrote the patient-free export e4-analysis.json (SHA-256 7b67ffd9…94e2b36); it bound G3-repairs.json byte for byte. The rules return G3 not met and the claim killed.
 - Primary, on cohort X under W3: the change in final-belief log loss, A1 minus raw, is +0.235 [0.209, 0.263], which is harmful.
 - T5 on cohort X: A1 72.69, V1 80.72.
 - The same signs hold on every cohort (P, S, X, B) and under both world models.
