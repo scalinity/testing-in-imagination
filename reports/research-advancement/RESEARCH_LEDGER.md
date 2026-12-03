@@ -109,9 +109,9 @@ df467ea, all unchanged since the review.
 | E1 (A to D) | COMPLETED | EXPERIMENT_CARDS/E1.md | EXECUTED_EXPERIMENT, exact (twin), at a4f34bd; tii-cee/results/E1/. Projection repair present (G2b met); negative controls confirmed; gate not valid; scale present with the exact budget; G2c not met; attribution unstable across orders; stateful track; projection-only layer carried downstream. E1-C (interval from 51313205, at a4f34bd, completed November 16, 7:10 PM EST): not supported, not killed; Spearman gap 0.188 [0.187, 0.189] below the 0.20 margin, matched pair differs 0.00107 [0.00104, 0.00110]. G2a MET (GATE_DECISIONS/G2a.md) |
 | E2 | PLANNED | EXPERIMENT_CARDS/E2.md | G2a MET; waits on its analysis code |
 | E3 | PLANNED | EXPERIMENT_CARDS/E3.md | Waits on REVIEW-001 repair and G1 |
-| E4 | PLANNED | EXPERIMENT_CARDS/E4.md | G2a MET; waits on its code and probe conformance; data-use check F2 passes |
-| E5 | PLANNED | Frozen at G3 | Waits on G3 |
-| E6 | PLANNED | Frozen at G4 | Waits on G4 |
+| E4 | COMPLETED (claim killed) | EXPERIMENT_CARDS/E4.md | e4-analysis at b6c8e77, completed December 3, 2026, 10:35 AM EST; 176.409 GPU-hours (allowance 400). Primary (cohort X, W3, A1 minus raw final-belief log loss) +0.235 [0.209, 0.263], harmful; A1's T5 8.03 below V1's; violation measurable. G3 NOT MET (GATE_DECISIONS/G3.md) |
+| E5 | SKIPPED BY GATE G3 | Never frozen | G3 not met December 3, 2026 |
+| E6 | SKIPPED BY GATE G3 | Never frozen | G4 requires G3; the test split stays untouched |
 | E7 | PLANNED | EXPERIMENT_CARDS/E7.md | G2a MET; licenses settled by amendment A1; waits on its code |
 | E8 | COMPLETED | EXPERIMENT_CARDS/E8.md | Every stage completed November 15 (four trainings, rollouts, probes conform under D-PROBE A1); 103.104 GPU-hours; per-seed validation T5 not yet tabulated. Data copy (stage e8-data) completed November 13, 2026, 6:49 AM EST; gate G_resume MET at 2:13 PM EST (GATE_DECISIONS/G_resume.md); seeds 270 to 273 training since 2:47 to 3:28 PM EST (graph_training_m2.json), each rolled out on validation after |
 | E9 | COMPLETED | EXPERIMENT_CARDS/E9.md | Every stage completed November 15 (three trainings, rollouts, probes conform under D-PROBE A1); per-seed validation T5 not yet tabulated. Preflight built (G1 training part met); G_resume MET; the Granite bench completed 4:35 PM EST, outcome ok, no recipe repair (section 6, E9 bench); seeds 269 to 271 added by graph_training_m3.json |
@@ -1230,3 +1230,14 @@ before E5's graph. Section 8.5: clinical/replacement.py gives a replaced test th
 will choose the next step." and nothing else; a diagnosis replacement is refused until E5's card
 fixes its thought (tim's G2 text, "I must now give my final diagnosis.", is the candidate). Suite:
 1,495 passed, 44 skipped; replication-stack replacement tests 33 passed.
+
+### Decisions, December 3, 2026, about 10:45 AM EST: E4 complete; G3 NOT MET
+
+E4's five replays completed; replay F3, the last, finished at 10:16 AM EST. E4 used 176.409 GPU-hours, measured: s272 14.590, F0 32.677, F1 32.921, F2 34.148, F3 32.554, F4 29.519. e4-analysis (b6c8e77, one attempt) completed at 10:35 AM EST and wrote the patient-free export e4-analysis.json (SHA-256 7b67ffd9…94e2b36); it bound G3-repairs.json byte for byte. The rules return G3 not met and the claim killed.
+- Primary, on cohort X under W3: the change in final-belief log loss, A1 minus raw, is +0.235 [0.209, 0.263], which is harmful.
+- T5 on cohort X: A1 72.69, V1 80.72.
+- The same signs hold on every cohort (P, S, X, B) and under both world models.
+- The violation is measurable: four of the five A2 intervals exclude 0, and the drift at the reader's most likely diagnosis is −0.085 [−0.090, −0.079].
+- A4 triggered (harmful share 0.382), with no consequence.
+
+GATE_DECISIONS/G3.md records the decision. E5 and E6 are skipped, and the test split stays untouched. The work held for E5's graph (the post-run 8.3 re-verification, the 8.5 diagnosis thought, REVIEW-008) has no consumer. E2 and E7 continue.
