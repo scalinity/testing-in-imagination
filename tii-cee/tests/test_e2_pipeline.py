@@ -549,7 +549,7 @@ def test_before_the_bench_the_estimates_are_the_cards_hours_scaled_for_the_enume
     unrounded = graph.BENCH_GPU_HOURS + sum(hours.values())
     assert unrounded <= total <= unrounded + 0.1 * len(card.readers)                      # each reader's rounded up to a tenth
     assert total == pytest.approx(185.2)
-    assert total <= graphs.load_allowances(Paths(code=PACKAGE.parent))["E2"]["allowance_gpu_hours"] == 300                     # AUTHORIZATION_ADDENDUM_2.md
+    assert total <= graphs.load_allowances(Paths(code=PACKAGE.parent))["E2"]["allowance_gpu_hours"] == 370                     # AUTHORIZATION_ADDENDUM_3.md
     assert (stages_["e2-m1"]["resources"]["mem_gb"], stages_["e2-m8"]["resources"]["mem_gb"], stages_["e2-m9"]["resources"]["mem_gb"]) == (16, 24, 48)
 
 
