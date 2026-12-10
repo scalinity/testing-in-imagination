@@ -107,12 +107,12 @@ df467ea, all unchanged since the review.
 |---|---|---|---|
 | E0 | COMPLETED (VERIFIED_CODE, PASS) | EXPERIMENT_CARDS/E0.md | Run 1: 166 fixtures at ef7c4ac. Run 2 after the tracks extension: 185 fixtures at 714feb2. tii-cee/results/E0/runs/ |
 | E1 (A to D) | COMPLETED | EXPERIMENT_CARDS/E1.md | EXECUTED_EXPERIMENT, exact (twin), at a4f34bd; tii-cee/results/E1/. Projection repair present (G2b met); negative controls confirmed; gate not valid; scale present with the exact budget; G2c not met; attribution unstable across orders; stateful track; projection-only layer carried downstream. E1-C (interval from 51313205, at a4f34bd, completed November 16, 7:10 PM EST): not supported, not killed; Spearman gap 0.188 [0.187, 0.189] below the 0.20 margin, matched pair differs 0.00107 [0.00104, 0.00110]. G2a MET (GATE_DECISIONS/G2a.md) |
-| E2 | PLANNED | EXPERIMENT_CARDS/E2.md | G2a MET; waits on its analysis code |
+| E2 | COMPLETED (claim not killed) | EXPERIMENT_CARDS/E2.md | e2-analysis (job 55163922) completed December 10, 2026, 5:45 PM EST; export/approved/E2/verdicts.json on HiPerGator, SHA-256 e823f44f…de2005. Kill rule evaluated, not killed: all eleven reader readouts (models 1 to 9, plus verbalized 4 and 9; 1,000 units each) are distinguishable from R0. The scale call is not identified for any reader. Drift under W0 in 9 of 11 readouts (m4 and m9 null) and under W4 in 9 of 11 (m2 and m6 null); m5 unresponsive under W4. Limits reported: history-dependent distortion not seen; result-dependent distortion follows outcome frequencies. 341.781 GPU-hours (estimate 90, allowance 370 under AUTHORIZATION_ADDENDUM_3.md) |
 | E3 | PLANNED | EXPERIMENT_CARDS/E3.md | Waits on REVIEW-001 repair and G1 |
 | E4 | COMPLETED (claim killed) | EXPERIMENT_CARDS/E4.md | e4-analysis at b6c8e77, completed December 3, 2026, 10:35 AM EST; 257.997 GPU-hours (estimate 180, allowance 400). Primary (cohort X, W3, A1 minus raw final-belief log loss) +0.235 [0.209, 0.263], harmful; A1's T5 8.03 below V1's; violation measurable. G3 NOT MET (GATE_DECISIONS/G3.md) |
 | E5 | SKIPPED BY GATE G3 | Never frozen | G3 not met December 3, 2026 |
 | E6 | SKIPPED BY GATE G3 | Never frozen | G4 requires G3; the test split stays untouched |
-| E7 | PLANNED | EXPERIMENT_CARDS/E7.md | G2a MET; licenses settled by amendment A1; waits on its code |
+| E7 | COMPLETED (claim killed) | EXPERIMENT_CARDS/E7.md | e7-analysis (job 54359724) completed December 5, 2026, 6:12 PM EST; export/approved/E7/verdict.json on HiPerGator, SHA-256 a88703d6…ab36b8. 36 of 36 cells. Rank correlation between predicted and realized gain −0.115 [−0.820, 0.574], which includes 0; sign agreement 13 of 36 (0.361). The accounting does not transfer. Scale layer skipped (G2c not met); stateful track. 142.645 GPU-hours (estimate 150, allowance 300) |
 | E8 | COMPLETED | EXPERIMENT_CARDS/E8.md | Every stage completed November 15 (four trainings, rollouts, probes conform under D-PROBE A1); 103.104 GPU-hours; per-seed validation T5 not yet tabulated. Data copy (stage e8-data) completed November 13, 2026, 6:49 AM EST; gate G_resume MET at 2:13 PM EST (GATE_DECISIONS/G_resume.md); seeds 270 to 273 training since 2:47 to 3:28 PM EST (graph_training_m2.json), each rolled out on validation after |
 | E9 | COMPLETED | EXPERIMENT_CARDS/E9.md | Every stage completed November 15 (three trainings, rollouts, probes conform under D-PROBE A1); per-seed validation T5 not yet tabulated. Preflight built (G1 training part met); G_resume MET; the Granite bench completed 4:35 PM EST, outcome ok, no recipe repair (section 6, E9 bench); seeds 269 to 271 added by graph_training_m3.json |
 | E10 | COMPLETED | EXPERIMENT_CARDS/E10.md | Every stage completed November 15; probes conform; decision rule met, cohort X intact (2,160 admissions, no leaks); 111.510 GPU-hours. Folds (stage e10-folds) completed November 13, 2026, 6:49 AM EST: 432, 1,555 and 173 admissions, no leaks; G_resume MET; folds 3 and 4 training since 2:46 PM EST, 0 and 1 since 4:39 PM EST, fold 2 waiting on the class CPU limit |
@@ -224,6 +224,107 @@ sacct.
 | p-probe | 1 | 51244543 | cai5724 | 9:06 PM | COMPLETED | 0 | 292 s | 0.081 |
 | E1-C interval (outside the watcher, CPU) | 1 | 51313205 | cai6734-b | Nov 14, 10:18 AM | COMPLETED (Nov 16, 7:10 PM) | 0 | 204,686 s | 0 |
 | E1-C interval backup (outside the watcher, CPU; out-backup) | 1 | 51586271 | cai6734 | Nov 16, 9:12 AM | CANCELLED (started 12:41 PM; cancelled 7:53 PM, redundant) |  | 25,941 s | 0 |
+
+### E2 and E7 attempts, mirrored December 10, 2026, 5:51 PM EST
+
+Source: the watcher's stage records (state/stages/<stage>.json on HiPerGator), whose GPU-hours are
+elapsed seconds times GPUs from the scheduler. They were checked the same minute against `sacct -X`
+for each stage's last job: all 30 last jobs are COMPLETED with exit 0:0, and their ElapsedRaw and
+AllocTRES agree with the records. Times are EST. Exit 10 is a planned continuation, as above.
+e2-fetch's first attempt exited 1 and was retried by the watcher; it used no GPU.
+
+| Stage | Attempt | Job ID | Account | Started | State | Exit | Elapsed | GPU-hours |
+|---|---|---|---|---|---|---|---|---|
+| e2-paths | 1 | 53667102 | cai6734 | Dec 1, 11:20 AM | COMPLETED | 0 | 10 s | 0.000 |
+| e2-fetch | 1 | 53667112 | cai6734 | Dec 1, 11:20 AM | FAILED (other; retried) | 1 | 1,363 s | 0.000 |
+| e2-fetch | 2 | 53671315 | cai6734 | Dec 1, 4:06 PM | COMPLETED | 0 | 1,617 s | 0.000 |
+| e2-bench | 1 | 53713552 | cai6734 | Dec 1, 4:50 PM | COMPLETED | 0 | 1,771 s | 0.492 |
+| e2-m1 | 1 | 53891555 | cai6734 | Dec 2, 4:05 PM | COMPLETED | 0 | 18,274 s | 5.076 |
+| e2-m2 | 1 | 53891556 | cai6734 | Dec 2, 4:05 PM | COMPLETED | 0 | 32,774 s | 9.104 |
+| e2-m3 | 1 | 53891557 | cai6734 | Dec 2, 4:05 PM | COMPLETED | 0 | 35,992 s | 9.998 |
+| e2-m4 | 1 | 53891558 | cai6734 | Dec 2, 4:20 PM | COMPLETED | 0 | 73,496 s | 20.416 |
+| e2-m4v | 1 | 53891591 | cai5724 | Dec 2, 4:20 PM | COMPLETED | 0 | 61,018 s | 16.949 |
+| e2-m5 | 1 | 53891561 | cai6734 | Dec 2, 4:20 PM | COMPLETED | 0 | 67,304 s | 18.696 |
+| e2-m6 | 1 | 53891567 | cai6734 | Dec 2, 4:40 PM | FAILED (planned continuation) | 10 | 85,803 s | 23.834 |
+| e2-m6 | 2 | 54043015 | cai6734 | Dec 3, 4:38 PM | COMPLETED | 0 | 14,457 s | 4.016 |
+| e2-m7 | 1 | 53891569 | cai6734 | Dec 2, 5:20 PM | FAILED (planned continuation) | 10 | 85,800 s | 23.833 |
+| e2-m7 | 2 | 54048476 | cai6734 | Dec 3, 5:19 PM | COMPLETED | 0 | 56,049 s | 15.569 |
+| e2-m8 | 1 | 53891589 | cai6734 | Dec 2, 5:26 PM | FAILED (planned continuation) | 10 | 85,917 s | 23.866 |
+| e2-m8 | 2 | 54051132 | cai6734 | Dec 3, 5:36 PM | COMPLETED | 0 | 45,148 s | 12.541 |
+| e2-m9 | 1 | 53891590 | cai5724 | Dec 2, 5:56 PM | FAILED (planned continuation) | 10 | 85,949 s | 23.875 |
+| e2-m9 | 2 | 54056673 | cai6734 | Dec 3, 8:41 PM | FAILED (planned continuation) | 10 | 86,049 s | 23.902 |
+| e2-m9 | 3 | 54279057 | cai6734 | Dec 4, 8:47 PM | FAILED (planned continuation) | 10 | 85,946 s | 23.874 |
+| e2-m9 | 4 | 54963189 | cai6734 | Dec 9, 11:56 PM | COMPLETED | 0 | 62,910 s | 17.475 |
+| e2-m9v | 1 | 53891593 | cai5724 | Dec 2, 10:21 PM | FAILED (planned continuation) | 10 | 85,868 s | 23.852 |
+| e2-m9v | 2 | 54094978 | cai6734 | Dec 3, 10:21 PM | FAILED (planned continuation) | 10 | 85,923 s | 23.867 |
+| e2-m9v | 3 | 54284842 | cai6734 | Dec 5, 8:45 AM | COMPLETED | 0 | 73,964 s | 20.546 |
+| e2-analysis | 1 | 55163922 | cai6734 | Dec 10, 5:34 PM | COMPLETED | 0 | 668 s | 0.000 |
+| e7-download | 1 | 53667113 | cai6734 | Dec 1, 11:20 AM | COMPLETED | 0 | 15 s | 0.000 |
+| e7-prepare | 1 | 53677400 | cai6734 | Dec 1, 12:37 PM | COMPLETED | 0 | 1,856 s | 0.000 |
+| e7-bench-m1 | 1 | 53683994 | cai5724 | Dec 1, 1:20 PM | COMPLETED | 0 | 466 s | 0.129 |
+| e7-bench-m2 | 1 | 53683995 | cai5724 | Dec 1, 1:20 PM | COMPLETED | 0 | 588 s | 0.163 |
+| e7-bench-m4 | 1 | 53684101 | cai5724 | Dec 1, 1:28 PM | COMPLETED | 0 | 661 s | 0.184 |
+| e7-bench-m6 | 1 | 53684146 | cai5724 | Dec 1, 1:33 PM | COMPLETED | 0 | 591 s | 0.164 |
+| e7-bench-m8 | 1 | 53713585 | cai6734 | Dec 1, 4:59 PM | COMPLETED | 0 | 584 s | 0.162 |
+| e7-bench-m9 | 1 | 53713708 | cai6734 | Dec 1, 5:10 PM | COMPLETED | 0 | 602 s | 0.167 |
+| e7-main-m1 | 1 | 53939810 | cai6734 | Dec 2, 9:22 PM | COMPLETED | 0 | 33,847 s | 9.402 |
+| e7-main-m2 | 1 | 53960549 | cai5724 | Dec 3, 1:24 AM | COMPLETED | 0 | 43,698 s | 12.138 |
+| e7-main-m4 | 1 | 53964423 | cai6734 | Dec 3, 2:20 AM | COMPLETED | 0 | 52,054 s | 14.459 |
+| e7-main-m6 | 1 | 53974566 | cai5724 | Dec 3, 7:28 AM | COMPLETED | 0 | 83,171 s | 23.103 |
+| e7-main-m8 | 1 | 53983138 | cai6734 | Dec 3, 7:28 AM | FAILED (planned continuation) | 10 | 85,785 s | 23.829 |
+| e7-main-m8 | 2 | 54144543 | cai6734 | Dec 4, 8:29 AM | COMPLETED | 0 | 21,308 s | 5.919 |
+| e7-main-m9 | 1 | 53983179 | cai6734 | Dec 3, 8:38 AM | FAILED (planned continuation) | 10 | 85,781 s | 23.828 |
+| e7-main-m9 | 2 | 54149498 | cai6734 | Dec 4, 8:54 AM | FAILED (planned continuation) | 10 | 85,804 s | 23.834 |
+| e7-main-m9 | 3 | 54319803 | cai6734 | Dec 5, 12:48 PM | COMPLETED | 0 | 18,581 s | 5.161 |
+| e7-analysis | 1 | 54359724 | cai6734 | Dec 5, 6:04 PM | COMPLETED | 0 | 489 s | 0.000 |
+
+Per stage, at the same time:
+
+| Stage | Attempts | Last job | Final state | Ended | GPU-hours |
+|---|---|---|---|---|---|
+| e2-paths | 1 | 53667102 | COMPLETED | Dec 1, 11:20 AM | 0.000 |
+| e2-fetch | 2 | 53671315 | COMPLETED | Dec 1, 4:33 PM | 0.000 |
+| e2-bench | 1 | 53713552 | COMPLETED | Dec 1, 5:20 PM | 0.492 |
+| e2-m1 | 1 | 53891555 | COMPLETED | Dec 2, 9:10 PM | 5.076 |
+| e2-m2 | 1 | 53891556 | COMPLETED | Dec 3, 1:12 AM | 9.104 |
+| e2-m3 | 1 | 53891557 | COMPLETED | Dec 3, 2:05 AM | 9.998 |
+| e2-m4 | 1 | 53891558 | COMPLETED | Dec 3, 12:45 PM | 20.416 |
+| e2-m4v | 1 | 53891591 | COMPLETED | Dec 3, 9:17 AM | 16.949 |
+| e2-m5 | 1 | 53891561 | COMPLETED | Dec 3, 11:02 AM | 18.696 |
+| e2-m6 | 2 | 54043015 | COMPLETED | Dec 3, 8:39 PM | 27.850 |
+| e2-m7 | 2 | 54048476 | COMPLETED | Dec 4, 8:53 AM | 39.403 |
+| e2-m8 | 2 | 54051132 | COMPLETED | Dec 4, 6:09 AM | 36.407 |
+| e2-m9 | 4 | 54963189 | COMPLETED | Dec 10, 5:25 PM | 89.126 |
+| e2-m9v | 3 | 54284842 | COMPLETED | Dec 6, 5:18 AM | 68.265 |
+| e2-analysis | 1 | 55163922 | COMPLETED | Dec 10, 5:45 PM | 0.000 |
+| e7-download | 1 | 53667113 | COMPLETED | Dec 1, 11:20 AM | 0.000 |
+| e7-prepare | 1 | 53677400 | COMPLETED | Dec 1, 1:07 PM | 0.000 |
+| e7-bench-m1 | 1 | 53683994 | COMPLETED | Dec 1, 1:27 PM | 0.129 |
+| e7-bench-m2 | 1 | 53683995 | COMPLETED | Dec 1, 1:29 PM | 0.163 |
+| e7-bench-m4 | 1 | 53684101 | COMPLETED | Dec 1, 1:39 PM | 0.184 |
+| e7-bench-m6 | 1 | 53684146 | COMPLETED | Dec 1, 1:43 PM | 0.164 |
+| e7-bench-m8 | 1 | 53713585 | COMPLETED | Dec 1, 5:09 PM | 0.162 |
+| e7-bench-m9 | 1 | 53713708 | COMPLETED | Dec 1, 5:20 PM | 0.167 |
+| e7-main-m1 | 1 | 53939810 | COMPLETED | Dec 3, 6:46 AM | 9.402 |
+| e7-main-m2 | 1 | 53960549 | COMPLETED | Dec 3, 1:32 PM | 12.138 |
+| e7-main-m4 | 1 | 53964423 | COMPLETED | Dec 3, 4:48 PM | 14.459 |
+| e7-main-m6 | 1 | 53974566 | COMPLETED | Dec 4, 6:34 AM | 23.103 |
+| e7-main-m8 | 2 | 54144543 | COMPLETED | Dec 4, 2:24 PM | 29.748 |
+| e7-main-m9 | 3 | 54319803 | COMPLETED | Dec 5, 5:58 PM | 52.824 |
+| e7-analysis | 1 | 54359724 | COMPLETED | Dec 5, 6:12 PM | 0.000 |
+
+| Experiment | GPU-hours | Estimate | Allowance |
+|---|---|---|---|
+| E2 | 341.781 | 90 | 370 (AUTHORIZATION_ADDENDUM_3.md) |
+| E7 | 142.645 | 150 | 300 |
+
+Both include their benches (E2 0.492, E7 0.970), which the watcher charges to the experiment.
+
+Time queued, not counted in GPU-hours (queue time uses none). Measured from each attempt's
+eligibility to its start, on attempts whose pending reason was the class memory limit
+(QOSGrpMemLimit): E2 13 h 47 min 15 s; E7 8 h 52 min 53 s, of which 4 h 02 min 46 s was E7's last GPU
+attempt. Separately, e2-m9's fourth attempt waited 41 min 18 s on the class GPU limit (QOSGrpGRES),
+from 11:15:17 PM to 11:56:35 PM EST December 9; neither account had a free GPU then.
 
 ## 6. Recorded design decisions
 
@@ -1241,3 +1342,51 @@ E4's five replays completed; replay F3, the last, finished at 10:16 AM EST. E4 u
 - A4 triggered (harmful share 0.382), with no consequence.
 
 GATE_DECISIONS/G3.md records the decision. E5 and E6 are skipped, and the test split stays untouched. The work held for E5's graph (the post-run 8.3 re-verification, the 8.5 diagnosis thought, REVIEW-008) has no consumer. E2 and E7 continue.
+
+### Operations, December 5 and 6, 2026: E7 complete; E2's reader 9 stopped at its allowance
+
+- E7: e7-main-m9 completed at 5:58 PM EST December 5 after three attempts (52.824 GPU-hours), and
+  e7-analysis (job 54359724, CPU) completed at 6:12 PM EST. Every E7 stage completed; 142.645
+  GPU-hours against 300. Verdict: killed (section 4).
+- E2: e2-m9's third attempt ended with exit 10 at 8:39 PM EST December 5, having scored 807 of
+  1,000 units. At 8:46:47 PM the watcher opened BLOCKED-W001 (key allowance:E2): E2 had spent
+  315.776 GPU-hours, already above
+  its allowance of 300, so no further E2 attempt could be submitted. e2-m9v completed at 5:30 AM EST December 6 (three attempts, 68.265). At
+  5:30:46 AM the watcher recorded "all remaining items blocked" (49 of 51 completed, 1 blocked,
+  1 waiting) and removed its scrontab entry; its job 53732893 completed at 5:30:47 AM. E2 then
+  stood at 324.306 GPU-hours.
+- BLOCKED-W001 is the watcher's own item in state/blocked.json, separate from BLOCKED.md's
+  BLOCKED-001 to -004.
+
+### Decisions, December 9, 2026, about 10:55 PM EST: E2's allowance raised to 370
+
+Daniel's instruction, verbatim in SIGNATURE.md: "I approve using the gpu hours, get this study done".
+
+- AUTHORIZATION_ADDENDUM_3.md (commit 80afe84, SHA-256 ee5852cf…c708836) raises E2's allowance
+  from 300 to 370; the section 4 total becomes 2,980. The figure: e2-m9 had used 71.651
+  GPU-hours for 807 units, about 11.26 units per GPU-hour, so the remaining 193 units needed about
+  17.1, plus one 24-hour attempt in reserve, 365.4 rounded up. Failures still count against the
+  allowance; E5 and E6 stay skipped.
+- Bound in SIGNATURE.md at abe5e0a; tii-cee/tiicee/pipeline/allowances.json changed with the
+  addendum; the three tests that mirror the allowance updated (80afe84, 4a25ab2).
+- abe5e0a deployed as the cluster's code/current before 11:09 PM EST, through the public SSH host
+  because the Tailscale node was offline. Checked on the cluster at 11:09:55 PM: authorization ok,
+  the addendum's hash in SIGNATURE.md, E2's allowance read as 370 by the watcher's loader, and
+  only allowances.json differs from b6c8e77 under tiicee/. e2-m9 keeps its manifest's export,
+  03143dc.
+- The scrontab entry was reinstalled from scrontab_entry.txt. Cycle 610 at 11:15:17 PM EST
+  closed BLOCKED-W001 and submitted e2-m9's fourth attempt (job 54963189, cai6734).
+
+### Operations, December 10, 2026, 5:51 PM EST: E2 complete; the study graph complete
+
+- e2-m9's fourth attempt ran from 11:56:35 PM EST December 9 to 5:25:05 PM EST December 10
+  (62,910 s, 17.475 GPU-hours, exit 0) and finished units 808 to 1,000, so the stage totals
+  89.126 over four attempts. The rate rose from 9 units in the first 68 minutes after the restart
+  to 9 to 12 an hour for the rest.
+- e2-analysis (job 55163922, CPU, 668 s) completed at 5:45:41 PM EST. At 5:46:11 PM the watcher
+  recorded "study completed" (51 of 51 stages; none skipped, failed, refused or blocked) and
+  removed its scrontab entry; `scrontab -l` was empty and no job of this study was queued at
+  5:51 PM.
+- E2 used 341.781 GPU-hours against 370; about 28.2 of the allowance is unused. Verdict: not
+  killed (section 4). Every attempt is in section 5.
+- E2, E4 and E7 are complete. E5 and E6 stay skipped by G3; the test split is untouched.
