@@ -66,3 +66,20 @@ it to that file as committed:
 | File | Commit | SHA-256 |
 | --- | --- | --- |
 | reports/research-advancement/AUTHORIZATION_ADDENDUM_2.md | 4a317c168346917d6c8676fccaba7e6b7d6c9d1a | 089373b9c68f6a0fae3d2e9ecff50636e7ca3392786f1885b2600e0a975750b6 |
+
+## Authorization of AUTHORIZATION_ADDENDUM_3.md (E2's allowance to finish reader 9)
+
+Daniel Escalante's statement in the session of December 9, 2026, at about 10:55 PM EST,
+recorded verbatim:
+
+> I approve using the gpu hours, get this study done
+
+It answers the choice stated in the session immediately before it, after the watcher's
+BLOCKED-W001 (allowance:E2, stage e2-m9): stop E2 as incomplete, or resume E2 under a higher
+allowance set from the measured remaining work. The statement does not quote a hash. It authorizes
+resuming E2 under the allowance that reports/research-advancement/AUTHORIZATION_ADDENDUM_3.md
+writes down, 370 GPU-hours, and the executing agent binds it to that file as committed:
+
+| File | Commit | SHA-256 |
+| --- | --- | --- |
+| reports/research-advancement/AUTHORIZATION_ADDENDUM_3.md | 80afe84e5ebd5f1c047a9572a9a6000ca69fdc4f | ee5852cf178acef9be59c339dcd163f91d8c44a5631ef8f62f3eaad81c708836 |
