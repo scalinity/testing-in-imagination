@@ -1,5 +1,5 @@
 {
-  "source": "reports/research-advancement/AUTHORIZATION.md section 4, as changed for E2 by AUTHORIZATION_ADDENDUM_2.md",
+  "source": "reports/research-advancement/AUTHORIZATION.md section 4, as changed for E2 by AUTHORIZATION_ADDENDUM_2.md and AUTHORIZATION_ADDENDUM_3.md",
   "authorization_sha256": "72ccc89c8a825c82578c8efdf942025e3ce60d72f179b8b13489737ee37221ae",
   "unit": "GPU-hours",
   "experiments": {
@@ -7,7 +7,7 @@
     "E1": {"authorized": true, "estimate_gpu_hours": 0, "allowance_gpu_hours": 0},
     "E3": {"authorized": true, "estimate_gpu_hours": 0, "allowance_gpu_hours": 0},
     "reader_opportunity_audit": {"authorized": true, "estimate_gpu_hours": 0, "allowance_gpu_hours": 0},
-    "E2": {"authorized": true, "estimate_gpu_hours": 90, "allowance_gpu_hours": 300},
+    "E2": {"authorized": true, "estimate_gpu_hours": 90, "allowance_gpu_hours": 370},
     "E4": {"authorized": true, "estimate_gpu_hours": 180, "allowance_gpu_hours": 400},
     "E5": {"authorized": true, "estimate_gpu_hours": 400, "allowance_gpu_hours": 800},
     "E6": {"authorized": true, "estimate_gpu_hours": 145, "allowance_gpu_hours": 300},
