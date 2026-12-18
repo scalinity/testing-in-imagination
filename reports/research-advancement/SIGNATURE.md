@@ -83,3 +83,15 @@ writes down, 370 GPU-hours, and the executing agent binds it to that file as com
 | File | Commit | SHA-256 |
 | --- | --- | --- |
 | reports/research-advancement/AUTHORIZATION_ADDENDUM_3.md | 80afe84e5ebd5f1c047a9572a9a6000ca69fdc4f | ee5852cf178acef9be59c339dcd163f91d8c44a5631ef8f62f3eaad81c708836 |
+
+## Authorization of the push of December 18, 2026
+
+Daniel Escalante's statement in the session of December 18, 2026, at about 4:10 PM EST,
+recorded verbatim:
+
+> wait push the work onto github so that it has access
+
+It authorizes pushing the committed study branch tii-cee-1/2026-11-13 to origin, a fast-forward of
+the existing remote branch, and nothing else in section 9 or 11: no merge, force-push, tag or release,
+and no untracked or ignored file. Before the push the commits it adds were checked for patient
+identifiers and secrets; none was found. They hold code, tests, study records and aggregate results.
