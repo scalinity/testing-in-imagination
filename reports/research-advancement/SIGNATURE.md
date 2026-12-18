@@ -95,3 +95,16 @@ It authorizes pushing the committed study branch tii-cee-1/2026-11-13 to origin,
 the existing remote branch, and nothing else in section 9 or 11: no merge, force-push, tag or release,
 and no untracked or ignored file. Before the push the commits it adds were checked for patient
 identifiers and secrets; none was found. They hold code, tests, study records and aggregate results.
+
+## Authorization of publishing the E2 and E7 summaries and of a backup copy on HiPerGator
+
+Daniel Escalante's statement in the session of December 18, 2026, at about 4:17 PM EST,
+recorded verbatim:
+
+> yes to both
+
+It answers the two questions stated in the session immediately before it: add the E2 and E7 summary
+files to the public repository, and copy the raw E2 and E7 outputs from the class folder to the
+HiPerGator home folder. It authorizes committing those summaries under tii-cee/results/, pushing them
+to tii-cee-1/2026-11-13 as a fast-forward, and that copy. It covers nothing of E4, no file derived
+from hospital records, and nothing else in section 9 or 11.
