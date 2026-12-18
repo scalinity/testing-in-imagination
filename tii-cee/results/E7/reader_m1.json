@@ -1,0 +1,19 @@
+{
+  "model": {
+    "batch_tokens": 8192,
+    "chat_probe_sha256": "219bd8e4a53deb5fde2e88a4f8ce80c70adce193b583cce1db341e59d45143b0",
+    "chat_template_sha256": "872be49dbb638044ad01b60388f48d469ff2980e5f0dccdc22ec907db54d0788",
+    "clock_changes": false,
+    "dtype": "bfloat16",
+    "mode": "tree",
+    "model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    "parameters": 1711376384,
+    "revision": "31b70e2e869a7173562077fd711b654946d38674",
+    "tree_tokens": 4096,
+    "vocabulary": 49152
+  },
+  "n_units": 504,
+  "reader": "m1",
+  "requests": 4087481,
+  "states": 8290
+}

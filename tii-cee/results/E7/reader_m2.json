@@ -1,0 +1,19 @@
+{
+  "model": {
+    "batch_tokens": 8192,
+    "chat_probe_sha256": "22381963d6d9404f4ac65dc1e533bdb7cec539c0547b00ca27b701682abd03e6",
+    "chat_template_sha256": "0bea7711316005a1c37c9941a7ee2a26311d223c979abee416aab0a402fc5b56",
+    "clock_changes": false,
+    "dtype": "bfloat16",
+    "mode": "tree",
+    "model_id": "ibm-granite/granite-3.3-2b-instruct",
+    "parameters": 2533539840,
+    "revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0",
+    "tree_tokens": 4096,
+    "vocabulary": 49159
+  },
+  "n_units": 504,
+  "reader": "m2",
+  "requests": 3519942,
+  "states": 7297
+}

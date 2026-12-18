@@ -1,0 +1,169 @@
+{
+  "datasets": {
+    "ckd": {
+      "horizon": 5,
+      "measurement": {
+        "basis": "completed_units",
+        "projected_gpu_hours": 0.03838875792147655,
+        "requests": 61629,
+        "seconds": 112.86294828914106,
+        "seconds_per_state": 0.23033254752885932,
+        "states": 490,
+        "states_per_unit": 5.0,
+        "states_per_unit_bound": 5,
+        "tokens_per_second": 25853.976386692946,
+        "units_completed": 98
+      },
+      "n_scored": 120,
+      "prefix_sharing": {
+        "class_continuations": 12,
+        "reads": {
+          "differing_mean": 36.9375,
+          "differing_total": 4137,
+          "longest": 105,
+          "requests": 112,
+          "shared": 55
+        },
+        "sampler": {
+          "differing_mean": 57.041666666666664,
+          "differing_total": 1369,
+          "longest": 137,
+          "requests": 24,
+          "shared": 45
+        },
+        "sampler_continuations": 534,
+        "unit": "tokens"
+      },
+      "projected_gpu_hours": 0.06133560549603787,
+      "rollout_share": 0.37411952468690685,
+      "rollouts": {
+        "basis": "completed_units",
+        "projected_gpu_hours": 0.02294684757456132,
+        "requests": 37461,
+        "seconds": 67.23078058473766,
+        "seconds_per_state": 0.2147948261493216,
+        "states": 313,
+        "states_per_unit": 3.2061855670103094,
+        "states_per_unit_bound": 16,
+        "tokens_per_second": 25497.0117123576,
+        "units_completed": 97
+      }
+    },
+    "ddxplus": {
+      "horizon": 8,
+      "measurement": {
+        "basis": "completed_units",
+        "projected_gpu_hours": 45.82910216309958,
+        "requests": 6160,
+        "seconds": 82.49238389357924,
+        "seconds_per_state": 10.311547986697406,
+        "states": 8,
+        "states_per_unit": 8.0,
+        "states_per_unit_bound": 8,
+        "tokens_per_second": 18242.73865016928,
+        "units_completed": 1
+      },
+      "n_scored": 2000,
+      "prefix_sharing": {
+        "class_continuations": 260,
+        "reads": {
+          "differing_mean": 41.74021352313167,
+          "differing_total": 23458,
+          "longest": 458,
+          "requests": 562,
+          "shared": 372
+        },
+        "sampler": {
+          "differing_mean": 42.42152466367713,
+          "differing_total": 9460,
+          "longest": 131,
+          "requests": 223,
+          "shared": 56
+        },
+        "sampler_continuations": 118364,
+        "unit": "tokens"
+      },
+      "projected_gpu_hours": 192.2714632322466,
+      "rollout_share": 0.7616437645364869,
+      "rollouts": {
+        "basis": "states_bound",
+        "projected_gpu_hours": 146.442361069147,
+        "requests": 8315,
+        "seconds": 103.55566961318254,
+        "seconds_per_state": 9.414151783016594,
+        "states": 11,
+        "states_per_unit": null,
+        "states_per_unit_bound": 28,
+        "tokens_per_second": 18871.936295714124,
+        "units_completed": 0
+      }
+    },
+    "hcv": {
+      "horizon": 5,
+      "measurement": {
+        "basis": "completed_units",
+        "projected_gpu_hours": 0.033888959245328545,
+        "requests": 46509,
+        "seconds": 99.45672821998596,
+        "seconds_per_state": 0.13260897095998128,
+        "states": 750,
+        "states_per_unit": 5.0,
+        "states_per_unit_bound": 5,
+        "tokens_per_second": 27686.19126409856,
+        "units_completed": 150
+      },
+      "n_scored": 184,
+      "prefix_sharing": {
+        "class_continuations": 17,
+        "reads": {
+          "differing_mean": 41.42622950819672,
+          "differing_total": 2527,
+          "longest": 111,
+          "requests": 61,
+          "shared": 61
+        },
+        "sampler": {
+          "differing_mean": 78.91666666666667,
+          "differing_total": 947,
+          "longest": 141,
+          "requests": 12,
+          "shared": 45
+        },
+        "sampler_continuations": 508,
+        "unit": "tokens"
+      },
+      "projected_gpu_hours": 0.061374721445281194,
+      "rollout_share": 0.44783522519866187,
+      "rollouts": {
+        "basis": "completed_units",
+        "projected_gpu_hours": 0.027485762199952645,
+        "requests": 33687,
+        "seconds": 80.66473689116538,
+        "seconds_per_state": 0.1335508888926579,
+        "states": 604,
+        "states_per_unit": 4.026666666666666,
+        "states_per_unit_bound": 16,
+        "tokens_per_second": 24189.26875857328,
+        "units_completed": 150
+      }
+    },
+    "projected_gpu_hours": 192.39417355918792,
+    "projected_measurement_gpu_hours": 45.90137988026638,
+    "projected_rollouts_gpu_hours": 146.49279367892152
+  },
+  "minutes": 3.0,
+  "model": {
+    "batch_tokens": 8192,
+    "chat_probe_sha256": "22381963d6d9404f4ac65dc1e533bdb7cec539c0547b00ca27b701682abd03e6",
+    "chat_template_sha256": "0bea7711316005a1c37c9941a7ee2a26311d223c979abee416aab0a402fc5b56",
+    "clock_changes": false,
+    "dtype": "bfloat16",
+    "mode": "tree",
+    "model_id": "ibm-granite/granite-3.3-2b-instruct",
+    "parameters": 2533539840,
+    "revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0",
+    "tree_tokens": 4096,
+    "vocabulary": 49159
+  },
+  "reader": "m2"
+}

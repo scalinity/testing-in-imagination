@@ -1,0 +1,44 @@
+{
+  "baselines": {
+    "arbitrage": "approximation_of_arbitrage_style_patching_after_paleka_et_al",
+    "bed": "approximation_of_bed_llm_style_prior_times_likelihood_information_gain",
+    "content_free": "approximation_of_content_free_calibration",
+    "raw": "approximation_of_actmed_style_simulate_and_requery_scoring",
+    "temperature": "approximation_of_labeled_evidence_temperature_cross_fitted",
+    "threshold_commit": "approximation_of_mediq_style_confidence_threshold_commit",
+    "uniform": "approximation_of_uniform_weight_projection"
+  },
+  "complete": true,
+  "experiment": "E7",
+  "interval_above_zero": false,
+  "interval_includes_zero": true,
+  "killed": true,
+  "n_cells": 36,
+  "n_expected_cells": 36,
+  "rank_correlation": {
+    "estimate": -0.11454311454311454,
+    "hi": 0.5737580437580436,
+    "lo": -0.8200772200772201,
+    "n_cells": 36,
+    "status": "assessed"
+  },
+  "scale_layer": "skipped_g2c_not_met",
+  "secondary": {
+    "decides": false,
+    "rank_correlation": {
+      "estimate": 1.0,
+      "hi": 0.9976833976833976,
+      "lo": 0.958037323037323,
+      "n_cells": 36,
+      "status": "assessed"
+    }
+  },
+  "sign": {
+    "agreeing_cells": 13,
+    "agreement": 0.3611111111111111,
+    "qualifying_cells": 36
+  },
+  "track": "stateful",
+  "transfers": false,
+  "verdict": "killed"
+}

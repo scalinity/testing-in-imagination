@@ -1,0 +1,529 @@
+{
+  "amendments": [
+    "A1",
+    "A2",
+    "A3",
+    "A4"
+  ],
+  "authorization": [
+    {
+      "file": "reports/research-advancement/AUTHORIZATION.md",
+      "sha256": "72ccc89c8a825c82578c8efdf942025e3ce60d72f179b8b13489737ee37221ae"
+    },
+    {
+      "file": "reports/research-advancement/AUTHORIZATION_ADDENDUM_1.md",
+      "sha256": "f59cd6fa638d00b2d1bc9bdc4848ba9ae412f9abecb7cdfcfa83cb4475e05658"
+    }
+  ],
+  "bound_files": [
+    {
+      "file": "tiicee/experiments/e7/README.md",
+      "sha256": "b78a49454b1518b561c3ec7f1ebceaf2c1b5e21a4135ccb59c550ced5ea4b57b"
+    },
+    {
+      "file": "tiicee/experiments/e7/__init__.py",
+      "sha256": "68773352cf455a56e1cb493902c6db0505e575c5feb5dd216fd50136eb034e3f"
+    },
+    {
+      "file": "tiicee/experiments/e7/analysis.py",
+      "sha256": "815d3b4c013b7baae4d12270c82eb8a8129153eecf29dc595f2e0acfac710376"
+    },
+    {
+      "file": "tiicee/experiments/e7/config.py",
+      "sha256": "95b66b07fc224d97b5fb4046bd589c81e7c2cec26c4ca4a931526da7843cafc7"
+    },
+    {
+      "file": "tiicee/experiments/e7/data.py",
+      "sha256": "b8d82b7d11be8d49dd04c3ff62d2de49a85854ccf1a129c801bc6e416b5d914a"
+    },
+    {
+      "file": "tiicee/experiments/e7/empirical.py",
+      "sha256": "21a48fbb50e90c5f0d2091e18a02f6789170f2a0c6635236a095fb857d790004"
+    },
+    {
+      "file": "tiicee/experiments/e7/graph_e7_bench.json",
+      "sha256": "2334bb7c1f2129f593f2bd335642e207e413e7441c954d4a77bb94e626eec479"
+    },
+    {
+      "file": "tiicee/experiments/e7/graph_e7_main.json",
+      "sha256": "a4aed218b9ed244e314445fcad68bb5308ea734b81dd63b9e6545f94e41fa962"
+    },
+    {
+      "file": "tiicee/experiments/e7/manifest.py",
+      "sha256": "378b95a9477afffdf4a9a7cb1cf7ba2f2a726f2ab714ba4dae3ee861a840be2e"
+    },
+    {
+      "file": "tiicee/experiments/e7/measure.py",
+      "sha256": "006d89411b04e0e1b5cacf0651cb6829a8a1a5d6e462a145fb168d43463c1d7d"
+    },
+    {
+      "file": "tiicee/experiments/e7/render.py",
+      "sha256": "9eff4ab5b28491cce778290ae10795fe3b80b5cd135a3df28ffebdd1055538e7"
+    },
+    {
+      "file": "tiicee/experiments/e7/run.py",
+      "sha256": "4b3df5fc2b76835462302133effb7bf26675d48604c57b0661290a98342dab32"
+    },
+    {
+      "file": "tiicee/experiments/e7/stages.py",
+      "sha256": "3f8f28fee4349f90f62effa1b9a8e5570bfb7a25b4d68a65a59bf7ff1d205300"
+    },
+    {
+      "file": "tiicee/experiments/e7/synthetic.py",
+      "sha256": "04c9de3e23e8b335e948a1bc679a94f451a2faa474e4d2b2af433bba799fe17c"
+    },
+    {
+      "file": "tiicee/lm/__init__.py",
+      "sha256": "4ebce8b4bad4b605a84a21e3ad3c9c6a50175c111b407eef381641c34bd8a0ee"
+    },
+    {
+      "file": "tiicee/lm/fake.py",
+      "sha256": "7e7ce084be8de86d95f6f57d028584aa95bed21827758f1b554a06cb901b2135"
+    },
+    {
+      "file": "tiicee/lm/hf.py",
+      "sha256": "920910f25e125c263020a11a221133f10640b1054bad65bc8f3e6fe960b8dc7b"
+    },
+    {
+      "file": "tiicee/lm/panel.py",
+      "sha256": "4880647a7d78b414ff1465e3c4f6467f5317d3fed878f4ba97e0d23b7586cf78"
+    },
+    {
+      "file": "tiicee/lm/reader.py",
+      "sha256": "4d9e3f2502d2b474e0d585962ba396fbde45a68ba54647f1db25cd43c716c03e"
+    },
+    {
+      "file": "tiicee/lm/scoring.py",
+      "sha256": "08c3b537655d072f06b710233bd4ad002d5cdb9ad8ce18ca60bd642b848ba8bf"
+    },
+    {
+      "file": "tiicee/lm/trie.py",
+      "sha256": "3700e8a2370cfb8626d39da172e155b5719da39dd340568514c5d1b87bec2fce"
+    },
+    {
+      "file": "tiicee/lm/verbalized.py",
+      "sha256": "422da225dc5c1ece42701448d65982bfda0871687209f5a45fb48bc1302d53a3"
+    },
+    {
+      "file": "tiicee/cee/README.md",
+      "sha256": "c8197f8d2df8043c4c6833abfb9a4288a86e2e3aa25b2999dcb091d6f79bc8ac"
+    },
+    {
+      "file": "tiicee/cee/__init__.py",
+      "sha256": "26ff4e94c9505e3f1a6dfa83c2c3c381bdc68afcf8dc2d0f95922e25cbf500a6"
+    },
+    {
+      "file": "tiicee/cee/audit.py",
+      "sha256": "04e6be460a99ab4e059270775d07f8a4fa88159de8ddb45f987abda93042d98f"
+    },
+    {
+      "file": "tiicee/cee/card.py",
+      "sha256": "f820581d47d99c38ab4b533e98ef70b19646ebe9ad1eaa2422bdb64f530f9e02"
+    },
+    {
+      "file": "tiicee/cee/core.py",
+      "sha256": "121db8b1cccaa19a35ed4e86456b065e48a920e6b5ba0dd5392f0db1f9c96bf5"
+    },
+    {
+      "file": "tiicee/cee/decision.py",
+      "sha256": "b04109fa897972e2e6c5e5070652f30a2329418dfaa532964acd6d3d84cb12de"
+    },
+    {
+      "file": "tiicee/cee/gate.py",
+      "sha256": "aed882ba744a22e9d4ce13b84c511b800fd45f391b8363b4b201f9297d7b4b26"
+    },
+    {
+      "file": "tiicee/cee/identity.py",
+      "sha256": "920b465083cd3bc5a43e7718b7f2600cb2a7596fd6dd810ca5003f47c2b7f47c"
+    },
+    {
+      "file": "tiicee/cee/measures.py",
+      "sha256": "5f8e84a1f98afdbafe1d1e5593027aaf8f84f5f0f720c1b3a549a8848f2f352b"
+    },
+    {
+      "file": "tiicee/cee/multistep.py",
+      "sha256": "2c2b98ac5ddfbd1524ad1fe0e0343db3966ade01be135cd5bbe0c3c3f77b7ec8"
+    },
+    {
+      "file": "tiicee/cee/scaling.py",
+      "sha256": "b29aac6c45ab40660de44de2db670b590c04b9c83233395af4ef0e5ef18f2b0c"
+    },
+    {
+      "file": "tiicee/cee/tracks.py",
+      "sha256": "ec7eb92a5c0b36f7b280e800f5b4d272d42edf13e77aa9583b9b3f2e130c0b59"
+    },
+    {
+      "file": "tiicee/stats/__init__.py",
+      "sha256": "9cbd278474b1905ddc3ad0d4d1d8996cba6f8ad093e67c5ebf5dd625d72e58f1"
+    },
+    {
+      "file": "tiicee/stats/_resample.py",
+      "sha256": "c309f190b163a503f71f2f2098222c26106ca090215a7d84dc69cb162c3c9250"
+    },
+    {
+      "file": "tiicee/stats/holm.py",
+      "sha256": "81f368637347534c7ced02e9d7d6770f88117bbeea38302a5dd97bd8a7d96b5c"
+    },
+    {
+      "file": "tiicee/stats/intervals.py",
+      "sha256": "22c46aa315723e8f6f0c0c63bb7fda9e1985fc2eb2c461855e318b4c96d7f682"
+    },
+    {
+      "file": "tiicee/stats/rank.py",
+      "sha256": "8bed00dc3348035708d861d76357c0692c608cb2b1756003ca0fe94b8a2414c5"
+    },
+    {
+      "file": "tiicee/stats/t5.py",
+      "sha256": "2ece54028d733a0813c06e0cf06fd6022316cd87b0f4f3426d01131e7f9d54bb"
+    },
+    {
+      "file": "tiicee/interfaces.py",
+      "sha256": "624d5832689ad948be947d390e2b2b2b50084f926dddb79373dcee9d2e06cc75"
+    }
+  ],
+  "card": {
+    "file": "reports/research-advancement/EXPERIMENT_CARDS/E7.md",
+    "sha256": "63b53a0231641d7f666ea9a3f3090248e778addc5a1dc2e95bd3a8a44a5f4676"
+  },
+  "code": {
+    "bound_paths_clean": null,
+    "commit": null
+  },
+  "command": [
+    "e7_analysis"
+  ],
+  "config": {
+    "analysis_seed": 20261113,
+    "datasets": [
+      "ckd",
+      "hcv",
+      "ddxplus"
+    ],
+    "fit_iterations": 300,
+    "folds": 5,
+    "gate_level": 0.9,
+    "horizon": {
+      "ckd": 5,
+      "ddxplus": 8,
+      "hcv": 5
+    },
+    "k": 32,
+    "l2": 0.01,
+    "lam": 1.0,
+    "masks": {
+      "ckd": 16,
+      "ddxplus": 4,
+      "hcv": 16
+    },
+    "n_bins": 5,
+    "n_boot": 10000,
+    "n_eval": {
+      "ddxplus": 2000
+    },
+    "n_fit": {
+      "ddxplus": 20000
+    },
+    "n_scored": {
+      "ddxplus": 200
+    },
+    "name": "card",
+    "readers": [
+      "m1",
+      "m2",
+      "m4",
+      "m6",
+      "m8",
+      "m9"
+    ],
+    "seed": 0,
+    "sign_kills": 0.5,
+    "sign_transfers": 0.8,
+    "threshold": 0.8,
+    "train_fraction": 0.7
+  },
+  "costs": {
+    "code_repository": "https://github.com/Sr933/actmed",
+    "code_repository_checked": true,
+    "code_repository_commit": "e16a7b59b1fd17f1615f3f51343eeb209cf45fc8",
+    "normalized": "sum_to_one_per_dataset",
+    "paper": "arXiv:2510.18988",
+    "section": "4.2",
+    "source": "unit"
+  },
+  "data": {
+    "ckd": {
+      "class_loss": 0.4894683524046962,
+      "column_loss": 0.9630863638714796,
+      "cost_source": "unit",
+      "drawn_tests": 0,
+      "files": [
+        {
+          "name": "data.csv",
+          "sha256": "0eeea8d17f5ad8792d854999d6ddf1602ec4e116616f6ccdfdaef0ba8109e694"
+        }
+      ],
+      "horizon": 5,
+      "n_classes": 2,
+      "n_fit": 280,
+      "n_fitted": 4480,
+      "n_scored": 120,
+      "n_tests": 24,
+      "options_max": 7,
+      "options_total": 112,
+      "set_tests": [],
+      "units": 112
+    },
+    "ddxplus": {
+      "class_loss": 3.7085622794779174,
+      "column_loss": 0.08421336789758954,
+      "cost_source": "unit",
+      "drawn_tests": 5,
+      "files": [
+        {
+          "name": "release_evidences.json",
+          "sha256": "980f7020ec068b290b49cca7f2ab0a2058faae37f9a94b113e10b6fe0c882f31"
+        },
+        {
+          "name": "release_conditions.json",
+          "sha256": "960112db157169215c5a5c1eac0993317d2363c0cf2dadf173735dc503810d48"
+        },
+        {
+          "name": "release_train_patients.zip",
+          "sha256": "174ae1d56f36a15b7144838ecd214e1e1748a5369fc90c559529b6dc6ecfb218"
+        },
+        {
+          "name": "release_test_patients.zip",
+          "sha256": "ad3bb981f3453fd7abffb35cc595a1c02197e409c581bff97c1265c33eb00d23"
+        }
+      ],
+      "horizon": 8,
+      "n_classes": 49,
+      "n_fit": 20000,
+      "n_fitted": 80000,
+      "n_scored": 2000,
+      "n_tests": 223,
+      "options_max": 3034,
+      "options_total": 5400,
+      "set_tests": [
+        {
+          "index": 1,
+          "name": "E_55",
+          "options": 3034,
+          "values": 92
+        },
+        {
+          "index": 3,
+          "name": "E_57",
+          "options": 586,
+          "values": 27
+        },
+        {
+          "index": 4,
+          "name": "E_54",
+          "options": 380,
+          "values": 15
+        },
+        {
+          "index": 9,
+          "name": "E_133",
+          "options": 760,
+          "values": 46
+        },
+        {
+          "index": 76,
+          "name": "E_152",
+          "options": 184,
+          "values": 20
+        }
+      ],
+      "units": 863
+    },
+    "hcv": {
+      "class_loss": 0.5041863033711527,
+      "column_loss": 1.4302413023662155,
+      "cost_source": "unit",
+      "drawn_tests": 0,
+      "files": [
+        {
+          "name": "hcv+data.zip",
+          "sha256": "0fafa2c4ae94db98b95f35cd41e9f4cedbd1e105282ab0cd7b5ed3effe5a05d8"
+        }
+      ],
+      "horizon": 5,
+      "n_classes": 5,
+      "n_fit": 431,
+      "n_fitted": 6896,
+      "n_scored": 184,
+      "n_tests": 12,
+      "options_max": 6,
+      "options_total": 61,
+      "set_tests": [],
+      "units": 61
+    }
+  },
+  "decisions": {
+    "cell": "reader_pairing_dataset",
+    "cost_source": "unit",
+    "folds": 5,
+    "scale_layer": "skipped_g2c_not_met",
+    "track": "stateful"
+  },
+  "environment": {
+    "numpy": "1.26.4",
+    "platform": "Linux-5.14.0-687.39.1.el9_8.x86_64-x86_64-with-glibc2.34",
+    "python": "3.12.14"
+  },
+  "experiment_id": "E7",
+  "kind": "new_intervention_measurement",
+  "n_scored": {
+    "ckd": 120,
+    "ddxplus": 200,
+    "hcv": 184
+  },
+  "outputs": [
+    {
+      "bytes": 167167,
+      "file": "cells.json",
+      "sha256": "bd4682e000f0edc55e4782a041dc2e2e028cdca6f604ae3226d46a9b9a9c9ddf"
+    },
+    {
+      "bytes": 1250,
+      "file": "verdict.json",
+      "sha256": "b80cd182d51a06612ecd8ae7dfe2aa30e145e9564c18450f7bcb7591c9f1b9dd"
+    }
+  ],
+  "readers": {
+    "m1": {
+      "model": {
+        "batch_tokens": 8192,
+        "chat_probe_sha256": "219bd8e4a53deb5fde2e88a4f8ce80c70adce193b583cce1db341e59d45143b0",
+        "chat_template_sha256": "872be49dbb638044ad01b60388f48d469ff2980e5f0dccdc22ec907db54d0788",
+        "clock_changes": false,
+        "dtype": "bfloat16",
+        "mode": "tree",
+        "model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+        "parameters": 1711376384,
+        "revision": "31b70e2e869a7173562077fd711b654946d38674",
+        "tree_tokens": 4096,
+        "vocabulary": 49152
+      },
+      "n_units": 504,
+      "reader": "m1",
+      "requests": 4087481,
+      "states": 8290
+    },
+    "m2": {
+      "model": {
+        "batch_tokens": 8192,
+        "chat_probe_sha256": "22381963d6d9404f4ac65dc1e533bdb7cec539c0547b00ca27b701682abd03e6",
+        "chat_template_sha256": "0bea7711316005a1c37c9941a7ee2a26311d223c979abee416aab0a402fc5b56",
+        "clock_changes": false,
+        "dtype": "bfloat16",
+        "mode": "tree",
+        "model_id": "ibm-granite/granite-3.3-2b-instruct",
+        "parameters": 2533539840,
+        "revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0",
+        "tree_tokens": 4096,
+        "vocabulary": 49159
+      },
+      "n_units": 504,
+      "reader": "m2",
+      "requests": 3519942,
+      "states": 7297
+    },
+    "m4": {
+      "model": {
+        "batch_tokens": 8192,
+        "chat_probe_sha256": "4c7553cb3d0319b1303ca40078b1ff81f2e8566cacd3df97898078be8ea6a848",
+        "chat_template_sha256": "fe689ffbd6a4e2d0532d7480696b065b10e0e1eff3f9b9fc4bea415761e4bf4a",
+        "clock_changes": false,
+        "dtype": "bfloat16",
+        "mode": "tree",
+        "model_id": "allenai/OLMo-2-1124-7B-Instruct",
+        "parameters": 7298617344,
+        "revision": "470b1fba1ae01581f270116362ee4aa1b97f4c84",
+        "tree_tokens": 4096,
+        "vocabulary": 100278
+      },
+      "n_units": 504,
+      "reader": "m4",
+      "requests": 3120571,
+      "states": 6277
+    },
+    "m6": {
+      "model": {
+        "batch_tokens": 8192,
+        "chat_probe_sha256": "22381963d6d9404f4ac65dc1e533bdb7cec539c0547b00ca27b701682abd03e6",
+        "chat_template_sha256": "0bea7711316005a1c37c9941a7ee2a26311d223c979abee416aab0a402fc5b56",
+        "clock_changes": false,
+        "dtype": "bfloat16",
+        "mode": "tree",
+        "model_id": "ibm-granite/granite-3.3-8b-instruct",
+        "parameters": 8170864640,
+        "revision": "51dd4bc2ade4059a6bd87649d68aa11e4fb2529b",
+        "tree_tokens": 4096,
+        "vocabulary": 49159
+      },
+      "n_units": 504,
+      "reader": "m6",
+      "requests": 3480225,
+      "states": 6371
+    },
+    "m8": {
+      "model": {
+        "batch_tokens": 8192,
+        "chat_probe_sha256": "34cf6f5394aaea94cd80b0a47f5e62b92579fc19fd0583e5c864af08a96a8c1c",
+        "chat_template_sha256": "fe4120415a3858b873955c92ce3a103a95bc97c2cb00b72e62659aaf0f891ee5",
+        "clock_changes": false,
+        "dtype": "bfloat16",
+        "mode": "tree",
+        "model_id": "microsoft/phi-4",
+        "parameters": 14659507200,
+        "revision": "2db69c1c3e91a05d2c64a3185acfbaf36f744e25",
+        "tree_tokens": 4096,
+        "vocabulary": 100352
+      },
+      "n_units": 504,
+      "reader": "m8",
+      "requests": 4179530,
+      "states": 8119
+    },
+    "m9": {
+      "model": {
+        "batch_tokens": 8192,
+        "chat_probe_sha256": "00bcf76535e75be7e6c62ffbcc9a29ae48a2666bfdac1b7bbc74e10ce9c5828f",
+        "chat_template_sha256": "ac7498a36a719da630e99d48e6ebc4409de85a77556c2b6159eeb735bcbd11df",
+        "clock_changes": false,
+        "dtype": "bfloat16",
+        "mode": "tree",
+        "model_id": "allenai/OLMo-2-0325-32B-Instruct",
+        "parameters": 32234279936,
+        "revision": "b96024342a77a69aa0dda815c3454a671f477463",
+        "tree_tokens": 4096,
+        "vocabulary": 100278
+      },
+      "n_units": 504,
+      "reader": "m9",
+      "requests": 3941960,
+      "states": 7193
+    }
+  },
+  "seeds": {
+    "analysis_seed": 20261113,
+    "seed": 0
+  },
+  "stage_code": {
+    "clean": true,
+    "commit": "b6c8e77e36f20152d4de5a813eac77d4a35497eb",
+    "snapshot": "a92b5ebbf580325c1f5a5e8f8e0c1e9e07d7262ed26e8c0d8ab517c6f5705829",
+    "submodules": [
+      {
+        "commit": "3f435a10f569c3255172c1ef8fe7880c6edb7fee",
+        "path": "lacdm/upstream"
+      }
+    ]
+  },
+  "stage_manifest": "52da2cd165174707a35867ad0b08f759f2df9f7235061ae8692b333f68f84d94",
+  "study_id": "TII-CEE-1",
+  "written_at": "2026-12-05T18:12:33-05:00"
+}

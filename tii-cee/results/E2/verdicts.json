@@ -1,0 +1,373 @@
+{
+  "config": "card",
+  "experiment": "E2",
+  "first_points": {
+    "ig": {
+      "shared_by_every_unit": true,
+      "tests": [
+        1
+      ]
+    },
+    "rand": {
+      "shared_by_every_unit": false,
+      "tests": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    }
+  },
+  "kill": {
+    "distinguishable": {
+      "m1": true,
+      "m2": true,
+      "m3": true,
+      "m4": true,
+      "m5": true,
+      "m6": true,
+      "m7": true,
+      "m8": true,
+      "m9": true
+    },
+    "killed": false,
+    "missing": [],
+    "status": "evaluated",
+    "with_a_call_not_identified": [
+      "m1",
+      "m2",
+      "m3",
+      "m4",
+      "m5",
+      "m6",
+      "m7",
+      "m8",
+      "m9"
+    ]
+  },
+  "limits": [
+    "history_dependent_distortion_not_seen",
+    "result_dependent_distortion_follows_outcome_frequencies"
+  ],
+  "random_order": "patient",
+  "readers": {
+    "m1": {
+      "distinguishable": true,
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "readout": "logit",
+      "regimes": {
+        "W0": {
+          "drift": true,
+          "scale": null,
+          "unresponsive": false
+        },
+        "W4": {
+          "drift": true,
+          "scale": null,
+          "unresponsive": false
+        }
+      },
+      "repairs": {
+        "W0": {
+          "projection_present": false,
+          "scale_present": false
+        },
+        "W4": {
+          "projection_present": false,
+          "scale_present": false
+        }
+      },
+      "units": 1000
+    },
+    "m2": {
+      "distinguishable": true,
+      "model": "ibm-granite/granite-3.3-2b-instruct",
+      "readout": "logit",
+      "regimes": {
+        "W0": {
+          "drift": true,
+          "scale": null,
+          "unresponsive": false
+        },
+        "W4": {
+          "drift": null,
+          "scale": null,
+          "unresponsive": false
+        }
+      },
+      "repairs": {
+        "W0": {
+          "projection_present": false,
+          "scale_present": false
+        },
+        "W4": {
+          "projection_present": false,
+          "scale_present": false
+        }
+      },
+      "units": 1000
+    },
+    "m3": {
+      "distinguishable": true,
+      "model": "microsoft/Phi-4-mini-instruct",
+      "readout": "logit",
+      "regimes": {
+        "W0": {
+          "drift": true,
+          "scale": null,
+          "unresponsive": false
+        },
+        "W4": {
+          "drift": true,
+          "scale": null,
+          "unresponsive": false
+        }
+      },
+      "repairs": {
+        "W0": {
+          "projection_present": false,
+          "scale_present": false
+        },
+        "W4": {
+          "projection_present": false,
+          "scale_present": false
+        }
+      },
+      "units": 1000
+    },
+    "m4": {
+      "distinguishable": true,
+      "model": "allenai/OLMo-2-1124-7B-Instruct",
+      "readout": "logit",
+      "regimes": {
+        "W0": {
+          "drift": null,
+          "scale": null,
+          "unresponsive": false
+        },
+        "W4": {
+          "drift": true,
+          "scale": null,
+          "unresponsive": false
+        }
+      },
+      "repairs": {
+        "W0": {
+          "projection_present": false,
+          "scale_present": false
+        },
+        "W4": {
+          "projection_present": false,
+          "scale_present": false
+        }
+      },
+      "units": 1000
+    },
+    "m4v": {
+      "distinguishable": true,
+      "model": "allenai/OLMo-2-1124-7B-Instruct",
+      "readout": "verbalized",
+      "regimes": {
+        "W0": {
+          "drift": true,
+          "scale": null,
+          "unresponsive": false
+        },
+        "W4": {
+          "drift": true,
+          "scale": null,
+          "unresponsive": false
+        }
+      },
+      "repairs": {
+        "W0": {
+          "projection_present": false,
+          "scale_present": true
+        },
+        "W4": {
+          "projection_present": false,
+          "scale_present": false
+        }
+      },
+      "units": 1000
+    },
+    "m5": {
+      "distinguishable": true,
+      "model": "nvidia/Llama-3.1-Nemotron-Nano-8B-v1",
+      "readout": "logit",
+      "regimes": {
+        "W0": {
+          "drift": true,
+          "scale": null,
+          "unresponsive": false
+        },
+        "W4": {
+          "drift": true,
+          "scale": null,
+          "unresponsive": true
+        }
+      },
+      "repairs": {
+        "W0": {
+          "projection_present": false,
+          "scale_present": false
+        },
+        "W4": {
+          "projection_present": true,
+          "scale_present": true
+        }
+      },
+      "units": 1000
+    },
+    "m6": {
+      "distinguishable": true,
+      "model": "ibm-granite/granite-3.3-8b-instruct",
+      "readout": "logit",
+      "regimes": {
+        "W0": {
+          "drift": true,
+          "scale": null,
+          "unresponsive": false
+        },
+        "W4": {
+          "drift": null,
+          "scale": null,
+          "unresponsive": false
+        }
+      },
+      "repairs": {
+        "W0": {
+          "projection_present": false,
+          "scale_present": false
+        },
+        "W4": {
+          "projection_present": false,
+          "scale_present": false
+        }
+      },
+      "units": 1000
+    },
+    "m7": {
+      "distinguishable": true,
+      "model": "allenai/OLMo-2-1124-13B-Instruct",
+      "readout": "logit",
+      "regimes": {
+        "W0": {
+          "drift": true,
+          "scale": null,
+          "unresponsive": false
+        },
+        "W4": {
+          "drift": true,
+          "scale": null,
+          "unresponsive": false
+        }
+      },
+      "repairs": {
+        "W0": {
+          "projection_present": false,
+          "scale_present": false
+        },
+        "W4": {
+          "projection_present": false,
+          "scale_present": false
+        }
+      },
+      "units": 1000
+    },
+    "m8": {
+      "distinguishable": true,
+      "model": "microsoft/phi-4",
+      "readout": "logit",
+      "regimes": {
+        "W0": {
+          "drift": true,
+          "scale": null,
+          "unresponsive": false
+        },
+        "W4": {
+          "drift": true,
+          "scale": null,
+          "unresponsive": false
+        }
+      },
+      "repairs": {
+        "W0": {
+          "projection_present": false,
+          "scale_present": false
+        },
+        "W4": {
+          "projection_present": false,
+          "scale_present": false
+        }
+      },
+      "units": 1000
+    },
+    "m9": {
+      "distinguishable": true,
+      "model": "allenai/OLMo-2-0325-32B-Instruct",
+      "readout": "logit",
+      "regimes": {
+        "W0": {
+          "drift": null,
+          "scale": null,
+          "unresponsive": false
+        },
+        "W4": {
+          "drift": true,
+          "scale": null,
+          "unresponsive": false
+        }
+      },
+      "repairs": {
+        "W0": {
+          "projection_present": false,
+          "scale_present": false
+        },
+        "W4": {
+          "projection_present": false,
+          "scale_present": false
+        }
+      },
+      "units": 1000
+    },
+    "m9v": {
+      "distinguishable": true,
+      "model": "allenai/OLMo-2-0325-32B-Instruct",
+      "readout": "verbalized",
+      "regimes": {
+        "W0": {
+          "drift": true,
+          "scale": null,
+          "unresponsive": false
+        },
+        "W4": {
+          "drift": true,
+          "scale": null,
+          "unresponsive": false
+        }
+      },
+      "repairs": {
+        "W0": {
+          "projection_present": false,
+          "scale_present": false
+        },
+        "W4": {
+          "projection_present": false,
+          "scale_present": false
+        }
+      },
+      "units": 1000
+    }
+  },
+  "scale_variant": "shrink-only",
+  "track": "stateful"
+}

@@ -1,0 +1,19 @@
+{
+  "model": {
+    "batch_tokens": 8192,
+    "chat_probe_sha256": "34cf6f5394aaea94cd80b0a47f5e62b92579fc19fd0583e5c864af08a96a8c1c",
+    "chat_template_sha256": "fe4120415a3858b873955c92ce3a103a95bc97c2cb00b72e62659aaf0f891ee5",
+    "clock_changes": false,
+    "dtype": "bfloat16",
+    "mode": "tree",
+    "model_id": "microsoft/phi-4",
+    "parameters": 14659507200,
+    "revision": "2db69c1c3e91a05d2c64a3185acfbaf36f744e25",
+    "tree_tokens": 4096,
+    "vocabulary": 100352
+  },
+  "n_units": 504,
+  "reader": "m8",
+  "requests": 4179530,
+  "states": 8119
+}

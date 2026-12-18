@@ -1,0 +1,111 @@
+{
+  "ckd": {
+    "class_loss": 0.4894683524046962,
+    "column_loss": 0.9630863638714796,
+    "cost_source": "unit",
+    "drawn_tests": 0,
+    "files": [
+      {
+        "name": "data.csv",
+        "sha256": "0eeea8d17f5ad8792d854999d6ddf1602ec4e116616f6ccdfdaef0ba8109e694"
+      }
+    ],
+    "horizon": 5,
+    "n_classes": 2,
+    "n_fit": 280,
+    "n_fitted": 4480,
+    "n_scored": 120,
+    "n_tests": 24,
+    "options_max": 7,
+    "options_total": 112,
+    "set_tests": [],
+    "units": 112
+  },
+  "ddxplus": {
+    "class_loss": 3.7085622794779174,
+    "column_loss": 0.08421336789758954,
+    "cost_source": "unit",
+    "drawn_tests": 5,
+    "files": [
+      {
+        "name": "release_evidences.json",
+        "sha256": "980f7020ec068b290b49cca7f2ab0a2058faae37f9a94b113e10b6fe0c882f31"
+      },
+      {
+        "name": "release_conditions.json",
+        "sha256": "960112db157169215c5a5c1eac0993317d2363c0cf2dadf173735dc503810d48"
+      },
+      {
+        "name": "release_train_patients.zip",
+        "sha256": "174ae1d56f36a15b7144838ecd214e1e1748a5369fc90c559529b6dc6ecfb218"
+      },
+      {
+        "name": "release_test_patients.zip",
+        "sha256": "ad3bb981f3453fd7abffb35cc595a1c02197e409c581bff97c1265c33eb00d23"
+      }
+    ],
+    "horizon": 8,
+    "n_classes": 49,
+    "n_fit": 20000,
+    "n_fitted": 80000,
+    "n_scored": 2000,
+    "n_tests": 223,
+    "options_max": 3034,
+    "options_total": 5400,
+    "set_tests": [
+      {
+        "index": 1,
+        "name": "E_55",
+        "options": 3034,
+        "values": 92
+      },
+      {
+        "index": 3,
+        "name": "E_57",
+        "options": 586,
+        "values": 27
+      },
+      {
+        "index": 4,
+        "name": "E_54",
+        "options": 380,
+        "values": 15
+      },
+      {
+        "index": 9,
+        "name": "E_133",
+        "options": 760,
+        "values": 46
+      },
+      {
+        "index": 76,
+        "name": "E_152",
+        "options": 184,
+        "values": 20
+      }
+    ],
+    "units": 863
+  },
+  "hcv": {
+    "class_loss": 0.5041863033711527,
+    "column_loss": 1.4302413023662155,
+    "cost_source": "unit",
+    "drawn_tests": 0,
+    "files": [
+      {
+        "name": "hcv+data.zip",
+        "sha256": "0fafa2c4ae94db98b95f35cd41e9f4cedbd1e105282ab0cd7b5ed3effe5a05d8"
+      }
+    ],
+    "horizon": 5,
+    "n_classes": 5,
+    "n_fit": 431,
+    "n_fitted": 6896,
+    "n_scored": 184,
+    "n_tests": 12,
+    "options_max": 6,
+    "options_total": 61,
+    "set_tests": [],
+    "units": 61
+  }
+}

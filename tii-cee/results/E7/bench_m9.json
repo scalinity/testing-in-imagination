@@ -1,0 +1,169 @@
+{
+  "datasets": {
+    "ckd": {
+      "horizon": 5,
+      "measurement": {
+        "basis": "completed_units",
+        "projected_gpu_hours": 0.19677047061099523,
+        "requests": 14442,
+        "seconds": 135.7716247215867,
+        "seconds_per_state": 1.1806228236659713,
+        "states": 115,
+        "states_per_unit": 5.0,
+        "states_per_unit_bound": 5,
+        "tokens_per_second": 4074.8425978881105,
+        "units_completed": 23
+      },
+      "n_scored": 120,
+      "prefix_sharing": {
+        "class_continuations": 8,
+        "reads": {
+          "differing_mean": 31.830357142857142,
+          "differing_total": 3565,
+          "longest": 88,
+          "requests": 112,
+          "shared": 46
+        },
+        "sampler": {
+          "differing_mean": 50.125,
+          "differing_total": 1203,
+          "longest": 124,
+          "requests": 24,
+          "shared": 45
+        },
+        "sampler_continuations": 432,
+        "unit": "tokens"
+      },
+      "projected_gpu_hours": 0.26083018686242,
+      "rollout_share": 0.24559931893624848,
+      "rollouts": {
+        "basis": "completed_units",
+        "projected_gpu_hours": 0.06405971625142477,
+        "requests": 4861,
+        "seconds": 44.61080535501242,
+        "seconds_per_state": 1.173968561974011,
+        "states": 38,
+        "states_per_unit": 1.6363636363636365,
+        "states_per_unit_bound": 16,
+        "tokens_per_second": 4147.896423914459,
+        "units_completed": 22
+      }
+    },
+    "ddxplus": {
+      "horizon": 8,
+      "measurement": {
+        "basis": "states_bound",
+        "projected_gpu_hours": 170.69656174547143,
+        "requests": 3877,
+        "seconds": 192.03363196365535,
+        "seconds_per_state": 38.40672639273107,
+        "states": 5,
+        "states_per_unit": null,
+        "states_per_unit_bound": 8,
+        "tokens_per_second": 3643.794021103722,
+        "units_completed": 0
+      },
+      "n_scored": 2000,
+      "prefix_sharing": {
+        "class_continuations": 216,
+        "reads": {
+          "differing_mean": 36.03552397868561,
+          "differing_total": 20288,
+          "longest": 374,
+          "requests": 563,
+          "shared": 308
+        },
+        "sampler": {
+          "differing_mean": 38.01345291479821,
+          "differing_total": 8477,
+          "longest": 121,
+          "requests": 223,
+          "shared": 54
+        },
+        "sampler_continuations": 87324,
+        "unit": "tokens"
+      },
+      "projected_gpu_hours": 768.1345278546215,
+      "rollout_share": 0.7777777777777778,
+      "rollouts": {
+        "basis": "states_bound",
+        "projected_gpu_hours": 597.4379661091501,
+        "requests": 0,
+        "seconds": 0.0,
+        "seconds_per_state": null,
+        "states": 0,
+        "states_per_unit": null,
+        "states_per_unit_bound": 28,
+        "tokens_per_second": null,
+        "units_completed": 0
+      }
+    },
+    "hcv": {
+      "horizon": 5,
+      "measurement": {
+        "basis": "completed_units",
+        "projected_gpu_hours": 0.18993154144362995,
+        "requests": 15045,
+        "seconds": 180.0082913581282,
+        "seconds_per_state": 0.743835914703009,
+        "states": 242,
+        "states_per_unit": 5.0,
+        "states_per_unit_bound": 5,
+        "tokens_per_second": 4145.503489699696,
+        "units_completed": 48
+      },
+      "n_scored": 184,
+      "prefix_sharing": {
+        "class_continuations": 14,
+        "reads": {
+          "differing_mean": 36.57377049180328,
+          "differing_total": 2231,
+          "longest": 97,
+          "requests": 61,
+          "shared": 53
+        },
+        "sampler": {
+          "differing_mean": 68.33333333333333,
+          "differing_total": 820,
+          "longest": 125,
+          "requests": 12,
+          "shared": 45
+        },
+        "sampler_continuations": 406,
+        "unit": "tokens"
+      },
+      "projected_gpu_hours": 0.19007472531757905,
+      "rollout_share": 0.0007533030691474433,
+      "rollouts": {
+        "basis": "completed_units",
+        "projected_gpu_hours": 0.00014318387394908954,
+        "requests": 0,
+        "seconds": 0.1344683337956667,
+        "seconds_per_state": null,
+        "states": 0,
+        "states_per_unit": 0.0,
+        "states_per_unit_bound": 16,
+        "tokens_per_second": 0.0,
+        "units_completed": 48
+      }
+    },
+    "projected_gpu_hours": 768.5854327668015,
+    "projected_measurement_gpu_hours": 171.08326375752605,
+    "projected_rollouts_gpu_hours": 597.5021690092755
+  },
+  "minutes": 3.0,
+  "model": {
+    "batch_tokens": 8192,
+    "chat_probe_sha256": "00bcf76535e75be7e6c62ffbcc9a29ae48a2666bfdac1b7bbc74e10ce9c5828f",
+    "chat_template_sha256": "ac7498a36a719da630e99d48e6ebc4409de85a77556c2b6159eeb735bcbd11df",
+    "clock_changes": false,
+    "dtype": "bfloat16",
+    "mode": "tree",
+    "model_id": "allenai/OLMo-2-0325-32B-Instruct",
+    "parameters": 32234279936,
+    "revision": "b96024342a77a69aa0dda815c3454a671f477463",
+    "tree_tokens": 4096,
+    "vocabulary": 100278
+  },
+  "reader": "m9"
+}

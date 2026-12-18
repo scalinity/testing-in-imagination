@@ -1,0 +1,19 @@
+{
+  "model": {
+    "batch_tokens": 8192,
+    "chat_probe_sha256": "4c7553cb3d0319b1303ca40078b1ff81f2e8566cacd3df97898078be8ea6a848",
+    "chat_template_sha256": "fe689ffbd6a4e2d0532d7480696b065b10e0e1eff3f9b9fc4bea415761e4bf4a",
+    "clock_changes": false,
+    "dtype": "bfloat16",
+    "mode": "tree",
+    "model_id": "allenai/OLMo-2-1124-7B-Instruct",
+    "parameters": 7298617344,
+    "revision": "470b1fba1ae01581f270116362ee4aa1b97f4c84",
+    "tree_tokens": 4096,
+    "vocabulary": 100278
+  },
+  "n_units": 504,
+  "reader": "m4",
+  "requests": 3120571,
+  "states": 6277
+}

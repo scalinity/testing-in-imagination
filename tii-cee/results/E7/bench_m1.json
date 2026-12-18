@@ -1,0 +1,169 @@
+{
+  "datasets": {
+    "ckd": {
+      "horizon": 5,
+      "measurement": {
+        "basis": "completed_units",
+        "projected_gpu_hours": 0.022487426180289025,
+        "requests": 75502,
+        "seconds": 80.95473424904048,
+        "seconds_per_state": 0.13492455708173415,
+        "states": 600,
+        "states_per_unit": 5.0,
+        "states_per_unit_bound": 5,
+        "tokens_per_second": 37972.949062413056,
+        "units_completed": 120
+      },
+      "n_scored": 120,
+      "prefix_sharing": {
+        "class_continuations": 7,
+        "reads": {
+          "differing_mean": 33.875,
+          "differing_total": 3794,
+          "longest": 92,
+          "requests": 112,
+          "shared": 46
+        },
+        "sampler": {
+          "differing_mean": 56.791666666666664,
+          "differing_total": 1363,
+          "longest": 137,
+          "requests": 24,
+          "shared": 44
+        },
+        "sampler_continuations": 533,
+        "unit": "tokens"
+      },
+      "projected_gpu_hours": 0.02261237467949589,
+      "rollout_share": 0.005525669062974019,
+      "rollouts": {
+        "basis": "completed_units",
+        "projected_gpu_hours": 0.0001249484992068675,
+        "requests": 0,
+        "seconds": 0.44981459714472294,
+        "seconds_per_state": null,
+        "states": 0,
+        "states_per_unit": 0.0,
+        "states_per_unit_bound": 16,
+        "tokens_per_second": 0.0,
+        "units_completed": 120
+      }
+    },
+    "ddxplus": {
+      "horizon": 8,
+      "measurement": {
+        "basis": "completed_units",
+        "projected_gpu_hours": 29.618148376337356,
+        "requests": 9320,
+        "seconds": 78.15585219673812,
+        "seconds_per_state": 6.51298768306151,
+        "states": 12,
+        "states_per_unit": 8.0,
+        "states_per_unit_bound": 8,
+        "tokens_per_second": 20677.47909564023,
+        "units_completed": 1
+      },
+      "n_scored": 2000,
+      "prefix_sharing": {
+        "class_continuations": 194,
+        "reads": {
+          "differing_mean": 36.893048128342244,
+          "differing_total": 20697,
+          "longest": 352,
+          "requests": 561,
+          "shared": 279
+        },
+        "sampler": {
+          "differing_mean": 40.52466367713004,
+          "differing_total": 9037,
+          "longest": 125,
+          "requests": 223,
+          "shared": 54
+        },
+        "sampler_continuations": 99561,
+        "unit": "tokens"
+      },
+      "projected_gpu_hours": 88.88456706888974,
+      "rollout_share": 0.6667796294335113,
+      "rollouts": {
+        "basis": "completed_units",
+        "projected_gpu_hours": 59.26641869255238,
+        "requests": 12464,
+        "seconds": 106.67955364659429,
+        "seconds_per_state": 5.614713349820752,
+        "states": 19,
+        "states_per_unit": 19.0,
+        "states_per_unit_bound": 28,
+        "tokens_per_second": 19800.167209149487,
+        "units_completed": 1
+      }
+    },
+    "hcv": {
+      "horizon": 5,
+      "measurement": {
+        "basis": "completed_units",
+        "projected_gpu_hours": 0.021596870398045413,
+        "requests": 57058,
+        "seconds": 77.74873343296349,
+        "seconds_per_state": 0.08450949286191684,
+        "states": 920,
+        "states_per_unit": 5.0,
+        "states_per_unit_bound": 5,
+        "tokens_per_second": 39550.13624307209,
+        "units_completed": 184
+      },
+      "n_scored": 184,
+      "prefix_sharing": {
+        "class_continuations": 13,
+        "reads": {
+          "differing_mean": 39.08196721311475,
+          "differing_total": 2384,
+          "longest": 96,
+          "requests": 61,
+          "shared": 50
+        },
+        "sampler": {
+          "differing_mean": 79.58333333333333,
+          "differing_total": 955,
+          "longest": 140,
+          "requests": 12,
+          "shared": 44
+        },
+        "sampler_continuations": 508,
+        "unit": "tokens"
+      },
+      "projected_gpu_hours": 0.045021557994186875,
+      "rollout_share": 0.5202993552370184,
+      "rollouts": {
+        "basis": "completed_units",
+        "projected_gpu_hours": 0.023424687596141466,
+        "requests": 53986,
+        "seconds": 84.32887534610927,
+        "seconds_per_state": 0.08561307141736982,
+        "states": 985,
+        "states_per_unit": 5.353260869565218,
+        "states_per_unit_bound": 16,
+        "tokens_per_second": 34673.81710000365,
+        "units_completed": 184
+      }
+    },
+    "projected_gpu_hours": 88.95220100156342,
+    "projected_measurement_gpu_hours": 29.66223267291569,
+    "projected_rollouts_gpu_hours": 59.289968328647724
+  },
+  "minutes": 3.0,
+  "model": {
+    "batch_tokens": 8192,
+    "chat_probe_sha256": "219bd8e4a53deb5fde2e88a4f8ce80c70adce193b583cce1db341e59d45143b0",
+    "chat_template_sha256": "872be49dbb638044ad01b60388f48d469ff2980e5f0dccdc22ec907db54d0788",
+    "clock_changes": false,
+    "dtype": "bfloat16",
+    "mode": "tree",
+    "model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    "parameters": 1711376384,
+    "revision": "31b70e2e869a7173562077fd711b654946d38674",
+    "tree_tokens": 4096,
+    "vocabulary": 49152
+  },
+  "reader": "m1"
+}
